@@ -409,7 +409,7 @@ class _HomePageState extends State<HomePage> {
                       _statRow('Location', profile.location),
                       _statRow('Flagship', 'WeedGuard AI & Hydro IQ'),
                       _statRow('Public Repos', '${data.projects.length}+ Featured'),
-                      _statRow('Domain', 'nithrium.publicvm.com'),
+                      _statRow('Domain', 'nithrium.work.gd'),
                       const SizedBox(height: 12),
                       Wrap(
                         spacing: 10,
