@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
@@ -15,42 +16,68 @@ class SectionHeader extends StatelessWidget {
   final String tag;
   final String title;
   final String? subtitle;
+  final bool centered;
 
   const SectionHeader({
     super.key,
     required this.tag,
     required this.title,
     this.subtitle,
+    this.centered = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment:
+          centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.1),
+            gradient: LinearGradient(
+              colors: [
+                AppColors.primary.withValues(alpha: 0.18),
+                AppColors.secondary.withValues(alpha: 0.14),
+              ],
+            ),
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.35),
+              color: AppColors.primary.withValues(alpha: 0.45),
             ),
           ),
           child: Text(
             tag,
-            style: AppTheme.mono(fontSize: 12, color: AppColors.primary),
+            style: AppTheme.mono(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.accent,
+            ),
           ),
         ),
-        const SizedBox(height: 14),
-        Text(title, style: Theme.of(context).textTheme.headlineMedium),
+        const SizedBox(height: 16),
+        ShaderMask(
+          shaderCallback: (bounds) => const LinearGradient(
+            colors: [AppColors.textPrimary, Color(0xFFCBD5E1)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ).createShader(bounds),
+          child: Text(
+            title,
+            textAlign: centered ? TextAlign.center : TextAlign.start,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+        ),
         if (subtitle != null && subtitle!.isNotEmpty) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 680),
             child: Text(
               subtitle!,
-              style: Theme.of(context).textTheme.bodyLarge,
+              textAlign: centered ? TextAlign.center : TextAlign.start,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: AppColors.textMuted,
+                  ),
             ),
           ),
         ],
@@ -66,7 +93,7 @@ class TechBadge extends StatelessWidget {
   const TechBadge({
     super.key,
     required this.label,
-    this.color = AppColors.secondary,
+    this.color = AppColors.accent,
   });
 
   @override
@@ -74,74 +101,269 @@ class TechBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
+        border: Border.all(color: color.withValues(alpha: 0.28)),
       ),
       child: Text(
         label,
-        style: AppTheme.mono(fontSize: 12, color: color),
+        style: AppTheme.mono(fontSize: 11.5, color: color),
       ),
     );
   }
 }
 
-class HoverCard extends StatefulWidget {
+class GlassHoverCard extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
-  final Color? borderColor;
+  final Color glowColor;
+  final bool enableTilt;
 
-  const HoverCard({
+  const GlassHoverCard({
     super.key,
     required this.child,
     this.onTap,
     this.padding = const EdgeInsets.all(24),
-    this.borderColor,
+    this.glowColor = AppColors.primary,
+    this.enableTilt = false,
   });
 
   @override
-  State<HoverCard> createState() => _HoverCardState();
+  State<GlassHoverCard> createState() => _GlassHoverCardState();
 }
 
-class _HoverCardState extends State<HoverCard> {
+class _GlassHoverCardState extends State<GlassHoverCard> {
   bool _hovered = false;
+  Offset _pointer = Offset.zero;
 
   @override
   Widget build(BuildContext context) {
-    final activeBorder = widget.borderColor ?? AppColors.primary;
+    final tiltX = widget.enableTilt && _hovered ? (_pointer.dy - 0.5) * 0.08 : 0.0;
+    final tiltY = widget.enableTilt && _hovered ? -(_pointer.dx - 0.5) * 0.08 : 0.0;
+
     return MouseRegion(
       cursor:
           widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
       onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          transform: Matrix4.translationValues(0, _hovered ? -4 : 0, 0),
-          padding: widget.padding,
-          decoration: BoxDecoration(
-            color: AppColors.card,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: _hovered
-                  ? activeBorder.withValues(alpha: 0.65)
-                  : AppColors.cardBorder,
-              width: 1.2,
+      onExit: (_) => setState(() {
+        _hovered = false;
+        _pointer = const Offset(0.5, 0.5);
+      }),
+      onHover: widget.enableTilt
+          ? (event) {
+              final box = context.findRenderObject() as RenderBox?;
+              if (box != null && box.size.width > 0 && box.size.height > 0) {
+                setState(() {
+                  _pointer = Offset(
+                    (event.localPosition.dx / box.size.width).clamp(0.0, 1.0),
+                    (event.localPosition.dy / box.size.height).clamp(0.0, 1.0),
+                  );
+                });
+              }
+            }
+          : null,
+      child: AnimatedScale(
+        scale: _hovered ? 1.015 : 1.0,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        child: Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.001)
+            ..rotateX(tiltX)
+            ..rotateY(tiltY),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: widget.onTap,
+                  borderRadius: BorderRadius.circular(20),
+                  splashColor: widget.glowColor.withValues(alpha: 0.15),
+                  highlightColor: widget.glowColor.withValues(alpha: 0.06),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    padding: widget.padding,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          AppColors.card.withValues(alpha: _hovered ? 0.92 : 0.78),
+                          AppColors.surface.withValues(alpha: 0.85),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: _hovered
+                            ? widget.glowColor.withValues(alpha: 0.65)
+                            : AppColors.glassBorder,
+                        width: 1.2,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _hovered
+                              ? widget.glowColor.withValues(alpha: 0.22)
+                              : Colors.black.withValues(alpha: 0.35),
+                          blurRadius: _hovered ? 32 : 18,
+                          offset: Offset(0, _hovered ? 12 : 6),
+                        ),
+                      ],
+                    ),
+                    child: widget.child,
+                  ),
+                ),
+              ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class GradientButton extends StatefulWidget {
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+  final bool outlined;
+
+  const GradientButton({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+    this.outlined = false,
+  });
+
+  @override
+  State<GradientButton> createState() => _GradientButtonState();
+}
+
+class _GradientButtonState extends State<GradientButton> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedScale(
+        scale: _hovered ? 1.035 : 1.0,
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          decoration: BoxDecoration(
+            gradient: widget.outlined ? null : AppGradients.button,
+            color: widget.outlined
+                ? AppColors.card.withValues(alpha: _hovered ? 0.9 : 0.65)
+                : null,
+            borderRadius: BorderRadius.circular(14),
+            border: widget.outlined
+                ? Border.all(
+                    color: _hovered
+                        ? AppColors.accent.withValues(alpha: 0.75)
+                        : AppColors.glassBorder,
+                    width: 1.2,
+                  )
+                : null,
             boxShadow: _hovered
                 ? [
                     BoxShadow(
-                      color: activeBorder.withValues(alpha: 0.12),
+                      color: (widget.outlined
+                              ? AppColors.accent
+                              : AppColors.primary)
+                          .withValues(alpha: 0.38),
                       blurRadius: 24,
-                      offset: const Offset(0, 10),
+                      offset: const Offset(0, 8),
                     ),
                   ]
-                : [],
+                : [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
           ),
-          child: widget.child,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: widget.onPressed,
+              borderRadius: BorderRadius.circular(14),
+              splashColor: Colors.white.withValues(alpha: 0.2),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: 18,
+                      color: AppColors.textPrimary,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      widget.label,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class RevealSection extends StatefulWidget {
+  final Widget child;
+  final int delayMs;
+
+  const RevealSection({
+    super.key,
+    required this.child,
+    this.delayMs = 0,
+  });
+
+  @override
+  State<RevealSection> createState() => _RevealSectionState();
+}
+
+class _RevealSectionState extends State<RevealSection> {
+  bool _visible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration(milliseconds: 60 + widget.delayMs), () {
+      if (mounted) setState(() => _visible = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedOpacity(
+      opacity: _visible ? 1.0 : 0.0,
+      duration: const Duration(milliseconds: 550),
+      curve: Curves.easeOutCubic,
+      child: AnimatedSlide(
+        offset: _visible ? Offset.zero : const Offset(0, 0.04),
+        duration: const Duration(milliseconds: 550),
+        curve: Curves.easeOutCubic,
+        child: widget.child,
       ),
     );
   }
@@ -165,25 +387,30 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
   int _lineIndex = 0;
   int _charIndex = 0;
   bool _deleting = false;
+  bool _pausing = false;
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(milliseconds: 70), _tick);
+    _timer = Timer.periodic(const Duration(milliseconds: 65), _tick);
   }
 
   void _tick(Timer timer) {
-    if (!mounted || widget.lines.isEmpty) return;
+    if (!mounted || widget.lines.isEmpty || _pausing) return;
     final current = widget.lines[_lineIndex];
     setState(() {
       if (!_deleting) {
         if (_charIndex < current.length) {
           _charIndex++;
         } else {
-          Future.delayed(const Duration(milliseconds: 1100), () {
+          _pausing = true;
+          Future.delayed(const Duration(milliseconds: 1250), () {
             if (mounted) {
-              setState(() => _deleting = true);
+              setState(() {
+                _pausing = false;
+                _deleting = true;
+              });
             }
           });
         }
@@ -207,9 +434,6 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
   @override
   Widget build(BuildContext context) {
     final text = widget.lines[_lineIndex].substring(0, _charIndex);
-    return Text(
-      '${text}_',
-      style: widget.style,
-    );
+    return Text('${text}_', style: widget.style);
   }
 }
