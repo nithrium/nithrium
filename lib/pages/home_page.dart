@@ -296,26 +296,24 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     const SizedBox(height: 22),
-                    TerminalTypingText(
-                      lines: [
-                        'Hi There!',
-                        "I'm ${profile.fullName},",
-                        profile.headline,
-                      ],
-                      style: AppTheme.mono(
-                        fontSize: isWide ? 24 : 18,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: isWide ? 108 : 78,
+                      ),
+                      child: TerminalTypingText(
+                        lines: [
+                          'Hi There!',
+                          "I'm ${profile.fullName},",
+                          profile.headline,
+                        ],
+                        style: AppTheme.mono(
+                          fontSize: isWide ? 42 : 28,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.primary,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 14),
-                    Text(
-                      profile.fullName,
-                      style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                            fontSize: isWide ? 54 : 38,
-                          ),
-                    ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                     Text(
                       profile.subheadline,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
