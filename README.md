@@ -10,7 +10,7 @@
 
 💬 Ask me about C, Python, Cybersecurity, Malware Analysis, Linux
 
-📫 Mail me [Here](#)
+📫 Mail me [Here](mailto:nithrium.me@protonmail.com)
 
 🌐 Connect with me on Linkedin [Here](#)
 
