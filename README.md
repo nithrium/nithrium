@@ -10,6 +10,6 @@
 
 📫 Mail me [Here](https://mail.google.com/mail/?view=cm&to=nithrium.me@protonmail.com)
 
-🌐 Connect with me on Linkedin [Here](#)
+🌐 Connect with me on Linkedin [Here](https://www.linkedin.com/in/nitin-mahadev-545455448)
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
