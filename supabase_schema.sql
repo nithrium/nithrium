@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS public.profile_settings (
   about_text text NOT NULL DEFAULT 'Computer Science & Engineering student at Vidyavardhaka College of Engineering (VVCE), Mysuru. Passionate about Ethical Hacking, Malware Analysis, Flutter cross-platform engineering, and applied AI.',
   location text NOT NULL DEFAULT 'Mysuru, India',
   email text NOT NULL DEFAULT 'nithrium.me@protonmail.com',
-  website_url text NOT NULL DEFAULT 'https://nithrium.publicvm.com',
+  website_url text NOT NULL DEFAULT 'https://nithrium.duckdns.org',
   github_url text NOT NULL DEFAULT 'https://github.com/nithrium',
   linkedin_url text NOT NULL DEFAULT 'https://www.linkedin.com/in/nitin-mahadev-545455448',
   resume_url text NOT NULL DEFAULT '',
@@ -184,7 +184,7 @@ SELECT
   'Computer Science & Engineering student at Vidyavardhaka College of Engineering (VVCE), Mysuru. I build cross-platform Flutter apps, AI/ML solutions like WeedGuard AI and Hydro IQ, Python automation agents, and cybersecurity tools.',
   'Mysuru, India',
   'nithrium.me@protonmail.com',
-  'https://nithrium.publicvm.com',
+  'https://nithrium.duckdns.org',
   'https://github.com/nithrium',
   'https://www.linkedin.com/in/nitin-mahadev-545455448'
 WHERE NOT EXISTS (SELECT 1 FROM public.profile_settings);
