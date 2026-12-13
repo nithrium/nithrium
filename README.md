@@ -4,8 +4,6 @@
   </a>
 </p>
 
-📕 I regularly write articles [here](#)
-
 🌱 I'm currently learning ASM, CPP
 
 💬 Ask me about C, Python, Cybersecurity, Malware Analysis, Linux
