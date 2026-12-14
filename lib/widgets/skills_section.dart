@@ -21,15 +21,15 @@ class SkillsSection extends StatelessWidget {
     return RevealSection(
       delayMs: 120,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1180),
+            constraints: const BoxConstraints(maxWidth: 1360),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SectionHeader(
-                  tag: '02 // TECHNICAL ARSENAL',
+                  tag: 'TECHNICAL ARSENAL',
                   title: 'Skills & Engineering Stack',
                   subtitle:
                       'Languages, cross-platform frameworks, cloud backends, and cybersecurity tooling.',

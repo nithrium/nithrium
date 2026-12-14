@@ -30,15 +30,15 @@ class ContactSection extends StatelessWidget {
     return RevealSection(
       delayMs: 140,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1180),
+            constraints: const BoxConstraints(maxWidth: 1360),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SectionHeader(
-                  tag: '06 // CONNECT',
+                  tag: 'CONNECT',
                   title: 'Contact & Inquiries',
                   subtitle:
                       'Open to internships, full-stack engineering, AI collaborations, and security research.',
@@ -249,10 +249,10 @@ class PortfolioFooter extends StatelessWidget {
         Container(
           width: double.infinity,
           color: AppColors.surface.withValues(alpha: 0.65),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1180),
+              constraints: const BoxConstraints(maxWidth: 1360),
               child: Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -263,22 +263,22 @@ class PortfolioFooter extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(10),
                         child: Image.asset(
                           'assets/images/logo.png',
-                          width: 26,
-                          height: 26,
+                          width: 36,
+                          height: 36,
                           fit: BoxFit.cover,
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 12),
                       ShaderMask(
                         shaderCallback: (b) =>
                             AppGradients.primary.createShader(b),
                         child: Text(
-                          '<${profile.handle}/>',
-                          style: AppTheme.mono(
-                            fontSize: 16,
+                          profile.handle,
+                          style: const TextStyle(
+                            fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
                           ),

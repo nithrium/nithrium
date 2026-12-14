@@ -93,7 +93,7 @@ class _AdminPageState extends State<AdminPage> with TickerProviderStateMixin {
             const Icon(Icons.admin_panel_settings, color: AppColors.primary),
             const SizedBox(width: 10),
             Text(
-              'nithrium // admin_portal',
+              'nithrium • Admin Portal',
               style: AppTheme.mono(fontSize: 16, color: AppColors.textPrimary),
             ),
           ],

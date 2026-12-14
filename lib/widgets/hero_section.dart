@@ -51,14 +51,14 @@ class _HeroSectionState extends State<HeroSection>
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.fromLTRB(
-          24,
+          isWide ? 36 : 20,
           isWide ? 116 : 96,
-          24,
+          isWide ? 36 : 20,
           isWide ? 84 : 52,
         ),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1180),
+            constraints: const BoxConstraints(maxWidth: 1360),
             child: Flex(
               direction: isWide ? Axis.horizontal : Axis.vertical,
               crossAxisAlignment: isWide

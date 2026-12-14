@@ -46,15 +46,15 @@ class _ProjectsSectionState extends State<ProjectsSection> {
             child: Container(
               key: widget.flagshipKey,
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 64),
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1180),
+                  constraints: const BoxConstraints(maxWidth: 1360),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SectionHeader(
-                        tag: '03 // FLAGSHIP SPOTLIGHT',
+                        tag: 'FLAGSHIP SPOTLIGHT',
                         title: 'WeedGuard AI & Hydro IQ',
                         subtitle:
                             'High-impact AI and real-time Supabase systems built for precision agriculture and smart water intelligence.',
@@ -87,15 +87,15 @@ class _ProjectsSectionState extends State<ProjectsSection> {
           child: Container(
             key: widget.projectsKey,
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 64),
+            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1180),
+                constraints: const BoxConstraints(maxWidth: 1360),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SectionHeader(
-                      tag: '04 // ENGINEERING PORTFOLIO',
+                      tag: 'ENGINEERING PORTFOLIO',
                       title: 'Featured GitHub Builds',
                       subtitle:
                           'Filterable showcase across AI, Cybersecurity, Flutter, Python, and Full-Stack Web.',
@@ -182,7 +182,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                     Row(
                       children: [
                         TechBadge(
-                          label: p.isFlagship ? 'FLAGSHIP // ${p.category}' : p.category,
+                          label: p.isFlagship ? 'FLAGSHIP • ${p.category}' : p.category,
                           color: AppColors.accent,
                         ),
                         const Spacer(),

@@ -46,7 +46,7 @@ class ProfileSettings {
         githubUrl: 'https://github.com/nithrium',
         linkedinUrl: 'https://www.linkedin.com/in/nitin-mahadev-545455448',
         resumeUrl: '',
-        avatarUrl: 'https://avatars.githubusercontent.com/u/nithrium',
+        avatarUrl: 'https://github.com/nithrium.png',
         availableForWork: true,
       );
 

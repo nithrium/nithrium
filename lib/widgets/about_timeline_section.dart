@@ -23,15 +23,15 @@ class AboutTimelineSection extends StatelessWidget {
     return RevealSection(
       delayMs: 80,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1180),
+            constraints: const BoxConstraints(maxWidth: 1360),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SectionHeader(
-                  tag: '01 // ABOUT & TIMELINE',
+                  tag: 'ABOUT & TIMELINE',
                   title: 'Engineering Profile & Journey',
                   subtitle:
                       'Computer Science undergraduate focused on ethical hacking, AI-powered mobile products, and resilient full-stack architecture.',

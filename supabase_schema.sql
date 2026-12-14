@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS public.profile_settings (
   github_url text NOT NULL DEFAULT 'https://github.com/nithrium',
   linkedin_url text NOT NULL DEFAULT 'https://www.linkedin.com/in/nitin-mahadev-545455448',
   resume_url text NOT NULL DEFAULT '',
-  avatar_url text NOT NULL DEFAULT 'https://avatars.githubusercontent.com/u/nithrium',
+  avatar_url text NOT NULL DEFAULT 'https://github.com/nithrium.png',
   available_for_work boolean NOT NULL DEFAULT true,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
