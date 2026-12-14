@@ -240,12 +240,7 @@ class _HomePageState extends State<HomePage> {
                           onSubmit: _submitContactForm,
                         ),
                       ),
-                      PortfolioFooter(
-                        profile: data.profile,
-                        onBackToTop: () => _scrollToSection('hero'),
-                        onAdminTap: () =>
-                            Navigator.of(context).pushNamed('/admin'),
-                      ),
+                      const SizedBox(height: 32),
                     ],
                   ),
                 ),
