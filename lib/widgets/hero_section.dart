@@ -120,7 +120,7 @@ class _HeroSectionState extends State<HeroSection>
                               AppGradients.primary.createShader(bounds),
                           child: TerminalTypingText(
                             lines: [
-                              'Hi There!',
+                              'Hi There! 👋',
                               "I'm ${profile.fullName},",
                               profile.headline,
                             ],

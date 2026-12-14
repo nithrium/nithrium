@@ -386,7 +386,6 @@ class TerminalTypingText extends StatefulWidget {
 class _TerminalTypingTextState extends State<TerminalTypingText> {
   int _lineIndex = 0;
   int _charIndex = 0;
-  bool _deleting = false;
   bool _pausing = false;
   Timer? _timer;
 
@@ -398,31 +397,21 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
 
   void _tick(Timer timer) {
     if (!mounted || widget.lines.isEmpty || _pausing) return;
-    final current = widget.lines[_lineIndex];
-    setState(() {
-      if (!_deleting) {
-        if (_charIndex < current.length) {
-          _charIndex++;
-        } else {
-          _pausing = true;
-          Future.delayed(const Duration(milliseconds: 1250), () {
-            if (mounted) {
-              setState(() {
-                _pausing = false;
-                _deleting = true;
-              });
-            }
+    final currentChars = widget.lines[_lineIndex].characters;
+    if (_charIndex < currentChars.length) {
+      setState(() => _charIndex++);
+    } else {
+      _pausing = true;
+      Future.delayed(const Duration(milliseconds: 1300), () {
+        if (mounted) {
+          setState(() {
+            _pausing = false;
+            _charIndex = 0;
+            _lineIndex = (_lineIndex + 1) % widget.lines.length;
           });
         }
-      } else {
-        if (_charIndex > 0) {
-          _charIndex--;
-        } else {
-          _deleting = false;
-          _lineIndex = (_lineIndex + 1) % widget.lines.length;
-        }
-      }
-    });
+      });
+    }
   }
 
   @override
@@ -433,7 +422,8 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
 
   @override
   Widget build(BuildContext context) {
-    final text = widget.lines[_lineIndex].substring(0, _charIndex);
+    final text =
+        widget.lines[_lineIndex].characters.take(_charIndex).toString();
     return Text('${text}_', style: widget.style);
   }
 }
