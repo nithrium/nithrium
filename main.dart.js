@@ -387,7 +387,7 @@ break
 default:s=null}s=A.X(s,t.N)
 return s},
 b2U(){var s=A.dh().b,r=s==null?null:s.canvasKitVariant
-s=A.b5H(A.aXm(B.Nj,r==null?"auto":r))
+s=A.b5H(A.aXm(B.Ni,r==null?"auto":r))
 return new A.Y(s,new A.aDI(),A.a_(s).i("Y<1,m>"))},
 b4W(a,b){return b+a},
 a32(){var s=0,r=A.y(t.m),q,p,o,n
@@ -456,7 +456,7 @@ return $.aV.bg().ColorFilter.MakeMatrix(A.aVK(r))
 case 2:return $.aV.bg().ColorFilter.MakeLinearToSRGBGamma()
 case 3:return $.aV.bg().ColorFilter.MakeSRGBToLinearGamma()}},
 aVK(a){var s,r=new Float32Array(20)
-for(s=0;s<20;++s)if(B.c.n(B.Mb,s))r[s]=a[s]/255
+for(s=0;s<20;++s)if(B.c.n(B.Ma,s))r[s]=a[s]/255
 else r[s]=a[s]
 return r},
 aHo(a,b,c){var s=new v.G.window.flutterCanvasKit.Font(c),r=A.jL(A.b([0],t.t))
@@ -918,7 +918,7 @@ break
 case 1:return A.w(q,r)}})
 return A.x($async$aFs,r)},
 b5m(a){var s,r,q,p,o,n,m
-A:for(s=a.length,r=0;r<6;++r){q=B.Md[r]
+A:for(s=a.length,r=0;r<6;++r){q=B.Mc[r]
 p=q.c
 o=p.length
 if(s<o)continue A
@@ -1733,11 +1733,11 @@ aIz(a){var s=!1
 if($.aT().gcQ()===B.aI||$.aT().gcQ()===B.bU)if(a!=null)s=a===".SF Pro Text"||a===".SF Pro Display"||a===".SF UI Text"||a===".SF UI Display"
 return s},
 aPJ(){if(A.aR2())return B.qQ
-if($.aT().gcQ()===B.aI||$.aT().gcQ()===B.bU)return B.MI
+if($.aT().gcQ()===B.aI||$.aT().gcQ()===B.bU)return B.MH
 throw A.f(A.at("Should only be called on Mac or iOS."))},
 b4d(){if(A.aR2())return B.qQ
 if($.aT().gcQ()===B.aI||$.aT().gcQ()===B.bU)return A.aPJ()
-return B.MF},
+return B.ME},
 aQC(a,b){var s,r,q,p,o=new A.cn("")
 A.aQf(a,o)
 if(!A.aIA(a)&&!A.aIz(a)){s=b==null
@@ -12280,8 +12280,8 @@ break
 case 4:s=l.a
 s===$&&A.a()
 s=A.bB(s,200)
-r=A.bB(A.a7s(l,B.qS,B.MK),24)
-q=A.bB(A.a7s(l,B.qS,B.Nv),32)
+r=A.bB(A.a7s(l,B.qS,B.MJ),24)
+q=A.bB(A.a7s(l,B.qS,B.Nu),32)
 p=A.bB(l.a,10)
 o=A.bB(l.a,12)
 l.d===$&&A.a()
@@ -21530,7 +21530,7 @@ r.toString
 A.fi(r)
 q=a.h(0,"swipeEdge")
 q.toString
-return new A.oD(s,r,B.N9[A.er(q)])},
+return new A.oD(s,r,B.N8[A.er(q)])},
 F5:function F5(a,b){this.a=a
 this.b=b},
 oD:function oD(a,b,c){this.a=a
@@ -24949,7 +24949,7 @@ t.Dn.a(a)
 s=J.bq(a)
 r=s.h(a,0)
 r.toString
-switch(B.Mm[A.er(r)].a){case 0:s=s.i2(a,1)
+switch(B.Ml[A.er(r)].a){case 0:s=s.i2(a,1)
 r=s[0]
 r.toString
 A.er(r)
@@ -28225,7 +28225,7 @@ ab7:function ab7(){},
 acI:function acI(a,b){this.d=a
 this.w=b},
 aXr(a){var s=new A.a9a(a)
-return new A.lU(A.be(a.h(0,"id")),A.bQ(a.h(0,"friendly_name")),B.c.Mo(B.Or,new A.a96(a),new A.a97()),B.c.Mo(B.Nd,new A.a98(a),new A.a99()),s.$1("created_at"),s.$1("updated_at"))},
+return new A.lU(A.be(a.h(0,"id")),A.bQ(a.h(0,"friendly_name")),B.c.Mo(B.Or,new A.a96(a),new A.a97()),B.c.Mo(B.Nc,new A.a98(a),new A.a99()),s.$1("created_at"),s.$1("updated_at"))},
 kz:function kz(a,b){this.a=a
 this.b=b},
 jA:function jA(a,b){this.a=a
@@ -30936,7 +30936,7 @@ if(p!==0)return p
 return A.aKU(A.aXS(q,r))},
 aKV(a,b,c){return((a&255)<<16|(b&255)<<8|c&255|4278190080)>>>0},
 aKU(a){return A.aKV(A.a5W(a[0]),A.a5W(a[1]),A.a5W(a[2]))},
-Ak(a){return A.aH1(A.b([A.Aj(B.i.fM(a,16)&255),A.Aj(B.i.fM(a,8)&255),A.Aj(a&255)],t.n),B.Mo)},
+Ak(a){return A.aH1(A.b([A.Aj(B.i.fM(a,16)&255),A.Aj(B.i.fM(a,8)&255),A.Aj(a&255)],t.n),B.Mn)},
 qe(a){return 100*A.aW0((a+16)/116)},
 aKW(a){return A.qd(a/100)*116-16},
 Aj(a){var s=a/255
@@ -31966,7 +31966,7 @@ l.push(new A.eC(n[0],n[1],n[2],n[3],B.mg[m]))}return l},
 dj(a){var s,r,q=this.a
 q===$&&A.a()
 s=q.a.getGlyphPositionAtCoordinate(a.a,a.b)
-r=B.Nc[J.ay(s.affinity.value)]
+r=B.Nb[J.ay(s.affinity.value)]
 return new A.ac(J.ay(s.pos),r)},
 OZ(a){var s=this.a
 s===$&&A.a()
@@ -32750,7 +32750,7 @@ api(a,b,c){var s,r,q,p,o,n,m,l=this.agw(c.c)
 for(s=l.length,r=A.a_(a).i("aJ<1>"),q=r.i("F.E"),p=0;p<s;++p){o=A.X(new A.aJ(a,new A.a9l(l[p],b),r),q)
 if(o.length!==0)return B.c.ga2(this.Tq(o,b))}n=this.Tq(a,b)
 if(n.length===1)return B.c.ga2(n)
-for(p=0;p<7;++p){m=A.aXv(n,new A.a9m(B.MS[p]))
+for(p=0;p<7;++p){m=A.aXv(n,new A.a9m(B.MR[p]))
 if(m!=null)return m}return B.c.ga2(n)},
 agw(a){var s,r,q
 if(B.jb.au(a)){s=B.jb.h(0,a)
@@ -34263,7 +34263,7 @@ if(c.b){q=t.f
 b=q.a(q.a(B.cg.hk(a4)).h(0,"data"))
 a=A.bQ(b.h(0,"message"))
 if(a!=null&&a.length!==0){a0=A.aGX(b,"assertiveness")
-c.a.ZG(a,B.MG[a0==null?0:a0])}}a1.fB(a5,B.cg.c9(!0))
+c.a.ZG(a,B.MF[a0==null?0:a0])}}a1.fB(a5,B.cg.c9(!0))
 return
 case"flutter/navigation":q=a1.gdf().b
 p=t.e8
@@ -38032,7 +38032,7 @@ if(r.f!==B.qa){r.f=B.qa
 r.Vu()}}return r.d.a.a62(a)},
 Vu(){var s,r
 for(s=this.w,r=0;r<s.length;++r)s[r].$1(this.f)},
-a61(a){if(B.c.n(B.NC,a))return this.f===B.iK
+a61(a){if(B.c.n(B.NB,a))return this.f===B.iK
 return!1}}
 A.a91.prototype={
 $0(){return new A.e_(Date.now(),0,!1)},
@@ -39744,7 +39744,7 @@ o=A.er(s.h(0,"textAlignIndex"))
 n=A.er(s.h(0,"textDirectionIndex"))
 m=A.hN(s.h(0,"fontWeightIndex"))
 l=m!=null?A.aQQ(m):"normal"
-p=new A.aoB(new A.a8i(A.acG(s,"fontSize"),l,A.bQ(s.h(0,"fontFamily")),B.MB[o],B.mg[n],A.acG(s,"letterSpacing"),A.acG(s,"wordSpacing"),A.acG(s,"lineHeight")))
+p=new A.aoB(new A.a8i(A.acG(s,"fontSize"),l,A.bQ(s.h(0,"fontFamily")),B.MA[o],B.mg[n],A.acG(s,"letterSpacing"),A.acG(s,"wordSpacing"),A.acG(s,"lineHeight")))
 break
 case"TextInput.clearClient":p=B.F5
 break
@@ -46011,7 +46011,7 @@ if(r>255){if(s>b){q=this.a
 q.toString
 q.D(0,A.hD(a,b,s))}q=this.a
 q.toString
-q.D(0,A.hD(B.Mr,0,1))
+q.D(0,A.hD(B.Mq,0,1))
 b=s+1}}if(b<c)this.Rc(a,b,c,!1)}}
 A.jV.prototype={
 D(a,b){this.el(b,0,b.length,!1)},
@@ -49562,7 +49562,7 @@ r=A.os(B.R5,B.f,r==null?1:r)
 r.toString
 q=p.ah(q.gt())
 if(q==null)q=1
-return A.apb(A.aNm(null,B.o,new A.vU(q,B.N6,new A.d6(B.DL,this.e)),s,1,B.W3),r)}}
+return A.apb(A.aNm(null,B.o,new A.vU(q,B.N5,new A.d6(B.DL,this.e)),s,1,B.W3),r)}}
 A.Kh.prototype={
 l(){var s=this,r=s.bm$
 if(r!=null)r.I(s.ghf())
@@ -53061,7 +53061,7 @@ A.xI.prototype={
 H(){return"_CornerId."+this.b}}
 A.n5.prototype={}
 A.vV.prototype={
-lV(){var s,r,q,p=this,o=A.b45(B.Ns,new A.afK(p,p.b.gb_().a4(0,p.a.gb_()))),n=p.a
+lV(){var s,r,q,p=this,o=A.b45(B.Nr,new A.afK(p,p.b.gb_().a4(0,p.a.gb_()))),n=p.a
 n.toString
 s=o.a
 r=p.qZ(n,s)
@@ -54220,7 +54220,7 @@ A.azk.prototype={
 $2(a,b){return this.a.C$.cb(a,this.b)},
 $S:15}
 A.US.prototype={
-gG_(){return B.MR},
+gG_(){return B.MQ},
 L1(a){var s
 switch(a.a){case 0:s=this.d.b
 break
@@ -57474,7 +57474,7 @@ A.azz.prototype={
 $0(){return A.b([],t.q1)},
 $S:716}
 A.VG.prototype={
-gG_(){return B.MX},
+gG_(){return B.MW},
 L1(a){var s,r=this
 switch(a.a){case 0:s=r.d.ax
 break
@@ -58159,7 +58159,7 @@ return s.b}}
 A.k5.prototype={
 H(){return"_ListTileSlot."+this.b}}
 A.Xu.prototype={
-gG_(){return B.Nl},
+gG_(){return B.Nk},
 L1(a){var s,r=this
 switch(a.a){case 0:s=r.d
 break
@@ -58921,7 +58921,7 @@ $3(a,b,c){return new A.pF(b,this.a,!1,c,null)},
 $S:244}
 A.Q4.prototype={
 ac4(a){var s=t.Tr
-s=A.X(new A.Y(B.Nr,new A.ahf(a),s),s.i("ai.E"))
+s=A.X(new A.Y(B.Nq,new A.ahf(a),s),s.i("ai.E"))
 return s},
 j(a,b){if(b==null)return!1
 if(this===b)return!0
@@ -80268,7 +80268,7 @@ q.bj()
 q.cm$.D(0,s.gam8())
 s.e=q}return q},
 gV1(){var s=this.f
-return s===$?this.f=new A.atK(1,B.MA,B.bV):s},
+return s===$?this.f=new A.atK(1,B.Mz,B.bV):s},
 gha(){var s=this.z
 s=s==null?null:$.cf().d===s
 return s===!0},
@@ -86475,7 +86475,7 @@ if(a)c.y=A.o(t.N,t.UX)
 s=t.jl
 r=A.b([],s)
 q=c.y.h(0,b)
-if(q==null)q=B.iX
+if(q==null)q=B.iY
 p=A.o(t.T,t.UX)
 o=c.y.gc7()
 n=o.fC(o)
@@ -86494,8 +86494,8 @@ if(j){r=A.b([],s)
 i=c.y
 i.toString
 q=i.h(0,h.gff())
-if(q==null)q=B.iX}else{r=B.iX
-q=B.iX}l=h
+if(q==null)q=B.iY}else{r=B.iY
+q=B.iY}l=h
 continue}if(j){i=h.b
 i=i==null?b:i.ga2q()
 j=i===!0}else j=!1
@@ -97827,14 +97827,14 @@ i===$&&A.a()
 l=new A.Fb(i,A.b([o.acI(),o.acv(),o.acz(),o.acH()],l),n)}return new A.mS(m,A.aNB(new A.zA(k,j,s,B.d1,new A.YX(n,r,1/0,56+q),n),l),n)},
 acA(){var s=null,r=this.c
 r.toString
-return A.du(new A.cA(B.oe,A.Mk(new A.bt(B.iq,A.bK(A.b([A.aB("Supabase Not Connected Yet",s,s,s,s,A.N(r).ok.r,s,s),B.br,B.a17,B.hv,new A.Nx(new A.aqx(this),s,s,s,s,s,s,!1,s,!0,s,B.a0W,s)],t.p),B.L,B.n,B.ae),s),B.bQ),s),s,s)},
+return A.du(new A.cA(B.oe,A.Mk(new A.bt(B.iq,A.bK(A.b([A.aB("Backend Service Unavailable",s,s,s,s,A.N(r).ok.r,s,s),B.br,B.a15,B.hv,new A.Nx(new A.aqx(this),s,s,s,s,s,s,!1,s,!0,s,B.a0W,s)],t.p),B.L,B.n,B.ae),s),B.bQ),s),s,s)},
 acy(){var s,r,q=this,p=null,o=q.c
 o.toString
 o=A.aB("Admin Sign In",p,p,p,p,A.N(o).ok.e,p,p)
 s=q.c
 s.toString
 r=t.p
-s=A.b([o,B.eW,A.aB("Authenticate with your Supabase Admin account.",p,p,p,p,A.N(s).ok.z,p,p),B.hv,A.cT(q.e,B.KJ,B.nt,1,!1,p),B.hu,A.cT(q.f,B.KR,p,1,!0,new A.aqt(q))],r)
+s=A.b([o,B.eW,A.aB("Sign in with your administrator credentials.",p,p,p,p,A.N(s).ok.z,p,p),B.hv,A.cT(q.e,B.KJ,B.nt,1,!1,p),B.hu,A.cT(q.f,B.KR,p,1,!0,new A.aqt(q))],r)
 o=q.w
 if(o!=null)B.c.L(s,A.b([B.br,A.aB(o,p,p,p,p,B.ZF,p,p)],r))
 s.push(B.hv)
@@ -97848,7 +97848,7 @@ o=n.length
 s=q.c
 s.toString
 r=t.p
-r=A.b([A.cm(A.b([A.aB("Manage Projects ("+o+")",p,p,p,p,A.N(s).ok.r,p,p),A.aLu(B.qw,B.a15,new A.aqB(q),A.a9p(B.ag,B.m,p,p))],r),B.B,B.ez,B.x,0),B.df],r)
+r=A.b([A.cm(A.b([A.aB("Manage Projects ("+o+")",p,p,p,p,A.N(s).ok.r,p,p),A.aLu(B.qw,B.a16,new A.aqB(q),A.a9p(B.ag,B.m,p,p))],r),B.B,B.ez,B.x,0),B.df],r)
 B.c.L(r,new A.Y(n,new A.aqC(q),A.a_(n).i("Y<1,e>")))
 return A.aGZ(r,B.bQ)},
 vF(a){return this.amX(a)},
@@ -98022,7 +98022,7 @@ $1(a){var s=this
 return new A.tc(new A.aqT(s.a,s.b,s.c,s.d,s.e,s.f,s.r,s.w,s.x,s.y,s.z,s.Q),null)},
 $S:609}
 A.aqT.prototype={
-$2(a,b){var s=this,r=null,q=s.c,p=A.aB(q==null?"Add Project":"Edit Project",r,r,r,r,r,r,r),o=s.d,n=s.e,m=s.f,l=s.r,k=s.w,j=s.x,i=s.y,h=s.z,g=s.Q,f=s.a,e=t.p,d=A.el(A.amW(A.bK(A.b([A.cT(o,B.KG,r,1,!1,r),B.b6,A.cT(n,B.L0,r,1,!1,r),B.b6,A.cT(m,B.KD,r,1,!1,r),B.b6,A.cT(l,B.KF,r,1,!1,r),B.b6,A.cT(k,B.KY,r,1,!1,r),B.b6,A.cT(j,B.qA,r,3,!1,r),B.b6,A.cT(i,B.KK,r,1,!1,r),B.b6,A.cT(h,B.KP,r,1,!1,r),B.b6,A.cT(g,B.KV,r,1,!1,r),B.eX,new A.SX(f.a,new A.aqQ(f,b),B.a16,r)],e),B.B,B.n,B.ae),r,B.al,r,r,B.ai),r,520)
+$2(a,b){var s=this,r=null,q=s.c,p=A.aB(q==null?"Add Project":"Edit Project",r,r,r,r,r,r,r),o=s.d,n=s.e,m=s.f,l=s.r,k=s.w,j=s.x,i=s.y,h=s.z,g=s.Q,f=s.a,e=t.p,d=A.el(A.amW(A.bK(A.b([A.cT(o,B.KG,r,1,!1,r),B.b6,A.cT(n,B.L0,r,1,!1,r),B.b6,A.cT(m,B.KD,r,1,!1,r),B.b6,A.cT(l,B.KF,r,1,!1,r),B.b6,A.cT(k,B.KY,r,1,!1,r),B.b6,A.cT(j,B.qA,r,3,!1,r),B.b6,A.cT(i,B.KK,r,1,!1,r),B.b6,A.cT(h,B.KP,r,1,!1,r),B.b6,A.cT(g,B.KV,r,1,!1,r),B.eX,new A.SX(f.a,new A.aqQ(f,b),B.a17,r)],e),B.B,B.n,B.ae),r,B.al,r,r,B.ai),r,520)
 return A.aKb(A.b([A.T6(B.CK,new A.aqR(a),r),A.a9o(B.CJ,new A.aqS(f,s.b,q,o,n,m,j,l,k,i,h,g,a),r)],e),B.d2,d,p)},
 $S:610}
 A.aqQ.prototype={
@@ -98299,7 +98299,7 @@ $0(){return this.a.dx=this.b.gbN()},
 $S:0}
 A.avJ.prototype={
 $2(a,b){var s,r,q,p,o,n,m,l,k,j=null,i="assets/images/horizon_backdrop.jpg",h=b.b
-if(h==null)h=new A.kR(B.hf,B.iW,B.iZ,B.iY)
+if(h==null)h=new A.kR(B.hf,B.iX,B.iZ,B.iW)
 s=this.a
 r=A.wh(0,new A.zm(s.cx,s.dx,j))
 q=h.a
@@ -98310,7 +98310,7 @@ n=s.db
 m=s.cy
 l=s.cx
 k=s.a
-return A.hC(B.bY,A.b([r,p,A.Qq(j,new A.NX(q.c,B.Nm,n,m,l>28,k.c,k.d,s.gap5(),new A.avI(a),j),j,j,0,0,0,j)],o),B.K,B.bK)},
+return A.hC(B.bY,A.b([r,p,A.Qq(j,new A.NX(q.c,B.Nl,n,m,l>28,k.c,k.d,s.gap5(),new A.avI(a),j),j,j,0,0,0,j)],o),B.K,B.bK)},
 $S:614}
 A.avE.prototype={
 $0(){return this.a.B1("flagship")},
@@ -98342,7 +98342,7 @@ if(a7.length!==0){a7=$.e7().b
 a7===$&&A.a()
 h=a7}else h=null
 n=h
-if(n==null){q=new A.kR(B.hf,B.iW,B.iZ,B.iY)
+if(n==null){q=new A.kR(B.hf,B.iX,B.iZ,B.iW)
 s=1
 break}p=4
 a7=n.hv("profile_settings").us()
@@ -98383,11 +98383,11 @@ a5=J.b2(a5==null?"":a5)
 a7=A.hM(a7.h(0,"available_for_work"))
 a7=new A.Dm(g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a7!==!1)}else a7=B.hf
 if(J.jr(k)){g=J.kf(k,new A.ai2(),t.H9)
-g=A.X(g,g.$ti.i("ai.E"))}else g=B.iW
+g=A.X(g,g.$ti.i("ai.E"))}else g=B.iX
 if(J.jr(j)){f=J.kf(j,new A.ai3(),t.KM)
 f=A.X(f,f.$ti.i("ai.E"))}else f=B.iZ
 if(J.jr(i)){e=J.kf(i,new A.ai4(),t.iZ)
-e=A.X(e,e.$ti.i("ai.E"))}else e=B.iY
+e=A.X(e,e.$ti.i("ai.E"))}else e=B.iW
 q=new A.kR(a7,g,f,e)
 s=1
 break
@@ -98396,7 +98396,7 @@ s=6
 break
 case 4:p=3
 a8=o.pop()
-q=new A.kR(B.hf,B.iW,B.iZ,B.iY)
+q=new A.kR(B.hf,B.iX,B.iZ,B.iW)
 s=1
 break
 s=6
@@ -98413,7 +98413,7 @@ for(;;)switch(s){case 0:l=B.d.b9("")
 if(l.length!==0){l=$.e7().b
 l===$&&A.a()
 q=l}else q=null
-if(q==null)throw A.f(A.cY("Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_ANON_KEY."))
+if(q==null)throw A.f(A.cY("Backend service is currently unavailable."))
 l=q.hv("contact_messages")
 p=B.d.b9(c)
 o=B.d.b9(a)
@@ -98431,7 +98431,7 @@ for(;;)switch(s){case 0:p=B.d.b9("")
 if(p.length!==0){p=$.e7().b
 p===$&&A.a()
 q=p}else q=null
-if(q==null)throw A.f(A.cY("Supabase is not configured yet."))
+if(q==null)throw A.f(A.cY("Authentication service is currently unavailable."))
 s=2
 return A.n(q.gji().z7(B.d.b9(a),b),$async$z6)
 case 2:return A.w(null,r)}})
@@ -98655,14 +98655,14 @@ return new A.ks(m,s,r,q,p,o===!0)},
 $S:618}
 A.Ln.prototype={
 J(a){var s,r,q=this,p=null,o=A.br(a,p,t.w).w.a.a>=940,n=o?B.aB:B.ai,m=o?5:0,l=t.p
-m=A.b([A.e1(new A.fo(A.bK(A.b([A.cm(A.b([A.bX(p,B.K7,B.o,p,p,new A.bF(p,p,p,A.c7(12),p,B.fR,B.V),p,p,p,p,B.Ii,p,p,p),B.dd,A.aB("Engineering Philosophy",p,p,p,p,A.N(a).ok.r,p,p)],l),B.B,B.n,B.x,0),B.dg,A.aB(q.c.f,p,p,p,p,A.N(a).ok.y,p,p),B.nj,B.Hy,B.df,q.Iz(a,B.qs,"Security-First Architecture: Malware analysis, URL threat heuristics & Linux systems.",B.bm),B.br,q.Iz(a,B.Jz,"Applied AI Products: Precision agriculture (WeedGuard AI) & water telemetry (Hydro IQ).",B.aF),B.br,q.Iz(a,B.JG,"Full-Stack Craft: High-performance Flutter Mobile & Web backed by Supabase.",B.aP)],l),B.L,B.n,B.x),p,B.bQ,B.aP,!1,p),m)],l)
+m=A.b([A.e1(new A.fo(A.bK(A.b([A.cm(A.b([A.bX(p,B.K7,B.o,p,p,new A.bF(p,p,p,A.c7(12),p,B.fR,B.V),p,p,p,p,B.Ii,p,p,p),B.dd,A.aB("Engineering Philosophy",p,p,p,p,A.N(a).ok.r,p,p)],l),B.B,B.n,B.x,0),B.dg,A.aB(q.c.f,p,p,p,p,A.N(a).ok.y,p,p),B.nj,B.Hy,B.df,q.Iz(a,B.qs,"Security-First Architecture: Malware analysis, URL threat heuristics & Linux systems.",B.bm),B.br,q.Iz(a,B.Jz,"Applied AI Products: Precision agriculture (WeedGuard AI) & water telemetry (Hydro IQ).",B.aF),B.br,q.Iz(a,B.JG,"Full-Stack Craft: High-performance Flutter Mobile & Web backed by cloud infrastructure.",B.aP)],l),B.L,B.n,B.x),p,B.bQ,B.aP,!1,p),m)],l)
 if(o)m.push(B.W9)
 else m.push(B.eV)
 s=o?7:0
 r=A.b([A.aB("Education, Experience & Milestones",p,p,p,p,A.N(a).ok.r,p,p),B.dg],l)
 B.c.L(r,q.acK(a))
 m.push(A.e1(A.bK(r,B.L,B.n,B.x),s))
-return new A.jQ(new A.bt(B.en,A.du(new A.cA(B.cZ,A.bK(A.b([B.TO,B.eV,A.a9t(m,B.L,n,p,B.n,B.x,0,p,p,B.bL)],l),B.L,B.n,B.x),p),p,p),p),80,p)},
+return new A.jQ(new A.bt(B.en,A.du(new A.cA(B.cZ,A.bK(A.b([B.TN,B.eV,A.a9t(m,B.L,n,p,B.n,B.x,0,p,p,B.bL)],l),B.L,B.n,B.x),p),p,p),p),80,p)},
 Iz(a,b,c,d){var s=null,r=d.aN(0.14),q=A.c7(8)
 q=A.bX(s,A.f3(b,d,s,16),B.o,s,s,new A.bF(r,s,s,q,s,s,B.V),s,s,s,s,B.ls,s,s,s)
 r=A.N(a).ok.y
@@ -98852,8 +98852,8 @@ m.restore()},
 dO(a){return!a.b.j(0,this.b)}}
 A.lA.prototype={}
 A.Mm.prototype={
-J(a){var s=null,r=A.br(a,s,t.w).w,q=A.b([B.TM,B.eV],t.p)
-B.c.L(q,new A.Y(B.Ok,new A.a5q(this,a,r.a.a>=920),t.ba))
+J(a){var s=null,r=A.br(a,s,t.w).w,q=A.b([B.TL,B.eV],t.p)
+B.c.L(q,new A.Y(B.NC,new A.a5q(this,a,r.a.a>=920),t.ba))
 return new A.jQ(new A.bt(B.en,A.du(new A.cA(B.cZ,A.bK(q,B.L,B.n,B.x),s),s,s),s),140,s)},
 apO(a,b){A.aRp(!0,"Certificate Preview",a,new A.a5n(b),new A.a5o(),B.HN,t.H)}}
 A.a5q.prototype={
@@ -99294,7 +99294,7 @@ s.aI()}}
 A.oQ.prototype={
 J(a){var s=null,r=A.N(a).ax.a===B.a0,q=r?B.cC:B.dB,p=this.e
 p=r?p:p*0.35
-return A.hC(B.bY,A.b([A.wh(0,new A.ee(!0,A.w5(A.BG(this.c,B.P,new A.al7(),B.d_,s,s),p),s)),A.wh(0,new A.ee(!0,A.nO(s,new A.bF(s,s,s,s,s,new A.e2(B.ce,B.cw,B.aT,A.b([q.aN(0.72),q.aN(0.14),q.aN(0.14),q.aN(0.76)],t.W),B.Nx,s),B.V),B.cF),s)),this.d],t.p),B.K,B.bK)}}
+return A.hC(B.bY,A.b([A.wh(0,new A.ee(!0,A.w5(A.BG(this.c,B.P,new A.al7(),B.d_,s,s),p),s)),A.wh(0,new A.ee(!0,A.nO(s,new A.bF(s,s,s,s,s,new A.e2(B.ce,B.cw,B.aT,A.b([q.aN(0.72),q.aN(0.14),q.aN(0.14),q.aN(0.76)],t.W),B.Nw,s),B.V),B.cF),s)),this.d],t.p),B.K,B.bK)}}
 A.al7.prototype={
 $3(a,b,c){return B.at},
 $S:82}
@@ -99538,20 +99538,20 @@ i=A.b([],j)
 o=h.length
 if(o!==0){n=l.a.d
 m=q?2:1
-i.push(new A.jQ(A.bX(k,A.du(new A.cA(B.cZ,A.bK(A.b([B.TK,B.eV,A.aba(new A.wN(m,24,24,q?450:465),new A.ayW(l,h),o,k,B.jf,!0)],j),B.L,B.n,B.x),k),k,k),B.o,k,k,k,k,k,n,k,B.en,k,k,1/0),100,k))}o=l.a.e
+i.push(new A.jQ(A.bX(k,A.du(new A.cA(B.cZ,A.bK(A.b([B.TO,B.eV,A.aba(new A.wN(m,24,24,q?450:465),new A.ayW(l,h),o,k,B.jf,!0)],j),B.L,B.n,B.x),k),k,k),B.o,k,k,k,k,k,n,k,B.en,k,k,1/0),100,k))}o=l.a.e
 n=t.fD
 n=A.X(new A.Y(g,new A.ayX(l,a),n),n.i("ai.E"))
 n=A.iv(B.b0,n,B.cb,10,10)
 m=l.d
-i.push(new A.jQ(A.bX(k,A.du(new A.cA(B.cZ,A.bK(A.b([B.TN,B.jL,n,B.jM,A.a3U(A.aba(new A.wN(p,20,20,360),new A.ayY(l,s),s.length,new A.dq(m,t.kK),B.jf,!0),B.HP,A.aEz(),B.a2,A.aEA())],j),B.L,B.n,B.x),k),k,k),B.o,k,k,k,k,k,o,k,B.en,k,k,1/0),140,k))
+i.push(new A.jQ(A.bX(k,A.du(new A.cA(B.cZ,A.bK(A.b([B.TM,B.jL,n,B.jM,A.a3U(A.aba(new A.wN(p,20,20,360),new A.ayY(l,s),s.length,new A.dq(m,t.kK),B.jf,!0),B.HP,A.aEz(),B.a2,A.aEA())],j),B.L,B.n,B.x),k),k,k),B.o,k,k,k,k,k,o,k,B.en,k,k,1/0),140,k))
 return A.bK(i,B.B,B.n,B.x)},
 Xo(a){var s=this.ad0(a),r=this.c
 r.toString
 A.aRp(!0,"Project Case Study",r,new A.ayO(a,s),new A.ayP(),B.pv,t.H)},
 ad0(a){var s=a.c
-if(B.d.n(s,"weed"))return B.a2Y
-if(B.d.n(s,"hydro"))return B.a2W
-if(B.d.n(s,"phish"))return B.a2X
+if(B.d.n(s,"weed"))return B.a2X
+if(B.d.n(s,"hydro"))return B.a2Y
+if(B.d.n(s,"phish"))return B.a2W
 return new A.xE("Creator & Full-Stack Engineer","2025 \u2013 2026","Designing a fast, maintainable architecture with clean UX across devices.","Shipped as open-source on GitHub with modular "+a.f+" components.")}}
 A.ayU.prototype={
 $1(a){return a.Q},
@@ -99731,7 +99731,7 @@ j=A.X(new A.Y(j,new A.aBc(l,a),i),i.i("ai.E"))
 j=A.iv(B.b0,j,B.cb,10,10)
 i=l.d
 s=m===1?1:B.i.da(q.a,1,m)
-return new A.jQ(new A.bt(B.en,A.du(new A.cA(B.cZ,A.bK(A.b([B.TL,B.jL,j,B.jM,A.a3U(A.aba(new A.wN(s,20,20,380),new A.aBd(l,q),q.a,new A.dq(i,t.kK),B.jf,!0),B.pv,A.aEz(),B.a2,A.aEA())],t.p),B.L,B.n,B.x),k),k,k),k),100,k)},
+return new A.jQ(new A.bt(B.en,A.du(new A.cA(B.cZ,A.bK(A.b([B.TK,B.jL,j,B.jM,A.a3U(A.aba(new A.wN(s,20,20,380),new A.aBd(l,q),q.a,new A.dq(i,t.kK),B.jf,!0),B.pv,A.aEz(),B.a2,A.aEA())],t.p),B.L,B.n,B.x),k),k,k),k),100,k)},
 ad1(a,b){var s=a.toLowerCase()
 if(B.d.n(s,"security"))return B.a3_
 if(B.d.n(s,"framework")||B.d.n(s,"cloud"))return B.a2Z
@@ -105459,8 +105459,8 @@ B.aT=new A.FE(0,"clamp")
 B.aF=new A.H(1,0.2196078431372549,0.7411764705882353,0.9725490196078431,B.h)
 B.ag=new A.H(1,0.1450980392156863,0.38823529411764707,0.9215686274509803,B.h)
 B.aP=new A.H(1,0.5450980392156862,0.3607843137254902,0.9647058823529412,B.h)
-B.Ne=s([B.aF,B.ag,B.aP,B.ak,B.aF],t.W)
-B.WX=new A.p_(B.P,0,6.283185307179586,B.aT,B.Ne,null,null)
+B.Nd=s([B.aF,B.ag,B.aP,B.ak,B.aF],t.W)
+B.WX=new A.p_(B.P,0,6.283185307179586,B.aT,B.Nd,null,null)
 B.E5=new A.bF(null,null,null,null,null,B.WX,B.du)
 B.O8=s([B.aF,B.ag,B.aP,B.ak],t.W)
 B.qK=new A.e2(B.cx,B.kv,B.aT,B.O8,null,null)
@@ -106159,8 +106159,8 @@ B.II=new A.B1(0,"noOpinion")
 B.IJ=new A.B1(1,"enabled")
 B.fD=new A.B1(2,"disabled")
 B.IK=new A.NB(null)
-B.N4=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
-B.IL=new A.qs(null,null,B.N4,B.oF)
+B.N3=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
+B.IL=new A.qs(null,null,B.N3,B.oF)
 B.pJ=new A.bV(0,"incrementable")
 B.lt=new A.bV(1,"scrollable")
 B.lu=new A.bV(10,"link")
@@ -106505,19 +106505,19 @@ B.by=new A.jH("WARNING",900)
 B.qI=new A.Ce(0,"opportunity")
 B.md=new A.Ce(2,"mandatory")
 B.qJ=new A.Ce(3,"endOfText")
-B.MD=s([B.ag,B.aP],t.W)
-B.fR=new A.e2(B.cY,B.ds,B.aT,B.MD,null,null)
+B.MC=s([B.ag,B.aP],t.W)
+B.fR=new A.e2(B.cY,B.ds,B.aT,B.MC,null,null)
 B.GE=new A.H(1,0.07450980392156863,0.10588235294117647,0.24313725490196078,B.h)
-B.MC=s([B.cC,B.d1,B.GE],t.W)
-B.Lw=new A.e2(B.ce,B.cw,B.aT,B.MC,null,null)
+B.MB=s([B.cC,B.d1,B.GE],t.W)
+B.Lw=new A.e2(B.ce,B.cw,B.aT,B.MB,null,null)
 B.Gb=new A.H(0.2,0.1450980392156863,0.38823529411764707,0.9215686274509803,B.h)
 B.GH=new A.H(0.2,0.5450980392156862,0.3607843137254902,0.9647058823529412,B.h)
 B.Gu=new A.H(0.2,0.023529411764705882,0.7137254901960784,0.8313725490196079,B.h)
-B.N8=s([B.Gb,B.GH,B.Gu],t.W)
-B.Lx=new A.e2(B.cY,B.ds,B.aT,B.N8,null,null)
+B.N7=s([B.Gb,B.GH,B.Gu],t.W)
+B.Lx=new A.e2(B.cY,B.ds,B.aT,B.N7,null,null)
 B.GJ=new A.H(1,0.9098039215686274,0.9372549019607843,0.9882352941176471,B.h)
-B.Ny=s([B.dB,B.GJ,B.dB],t.W)
-B.Ly=new A.e2(B.ce,B.cw,B.aT,B.Ny,null,null)
+B.Nx=s([B.dB,B.GJ,B.dB],t.W)
+B.Ly=new A.e2(B.ce,B.cw,B.aT,B.Nx,null,null)
 B.Lz=new A.vM(16,null)
 B.LA=new A.vM(17,null)
 B.LB=new A.vM(19,null)
@@ -106531,41 +106531,41 @@ B.a2K=new A.pb(0,"auto")
 B.a2L=new A.pb(1,"contain")
 B.CZ=new A.pb(2,"cover")
 B.LH=s([B.a2K,B.a2L,B.CZ],A.au("I<pb>"))
-B.Nu=s([1373.2198709594231,-1100.4251190754821,-7.278681089101213],t.n)
-B.N5=s([-271.815969077903,559.6580465940733,-32.46047482791194],t.n)
+B.Nt=s([1373.2198709594231,-1100.4251190754821,-7.278681089101213],t.n)
+B.N4=s([-271.815969077903,559.6580465940733,-32.46047482791194],t.n)
 B.Ow=s([1.9622899599665666,-57.173814538844006,308.7233197812385],t.n)
-B.LJ=s([B.Nu,B.N5,B.Ow],t.zg)
+B.LJ=s([B.Nt,B.N4,B.Ow],t.zg)
 B.qN=s(["text","multiline","number","phone","datetime","emailAddress","url","visiblePassword","name","address","none","webSearch","twitter"],t.s)
 B.LL=s([239,191,189],t.t)
-B.Mb=s([4,9,14,19],t.t)
+B.Ma=s([4,9,14,19],t.t)
 B.Oa=s([137,80,78,71,13,10,26,10],t.Z)
 B.Kj=new A.o6(0,"png")
 B.Kr=new A.kD(B.Kj,!1,0,"png")
 B.Kh=new A.m1(B.Oa,B.Kr,0,"png")
 B.Ob=s([71,73,70,56,55,97],t.Z)
 B.Kg=new A.m1(B.Ob,B.iQ,1,"gif87a")
-B.Nq=s([71,73,70,56,57,97],t.Z)
-B.Kf=new A.m1(B.Nq,B.iQ,2,"gif89a")
+B.Np=s([71,73,70,56,57,97],t.Z)
+B.Kf=new A.m1(B.Np,B.iQ,2,"gif89a")
 B.LM=s([255,216,255],t.Z)
 B.Kk=new A.o6(2,"jpeg")
 B.Kv=new A.kD(B.Kk,!1,3,"jpeg")
 B.Ki=new A.m1(B.LM,B.Kv,3,"jpeg")
-B.Mz=s([82,73,70,70,null,null,null,null,87,69,66,80],t.Z)
-B.Ke=new A.m1(B.Mz,B.qz,4,"webp")
-B.Ms=s([66,77],t.Z)
+B.My=s([82,73,70,70,null,null,null,null,87,69,66,80],t.Z)
+B.Ke=new A.m1(B.My,B.qz,4,"webp")
+B.Mr=s([66,77],t.Z)
 B.Kl=new A.o6(4,"bmp")
 B.Kt=new A.kD(B.Kl,!1,6,"bmp")
-B.Kd=new A.m1(B.Ms,B.Kt,5,"bmp")
-B.Md=s([B.Kh,B.Kg,B.Kf,B.Ki,B.Ke,B.Kd],A.au("I<m1>"))
+B.Kd=new A.m1(B.Mr,B.Kt,5,"bmp")
+B.Mc=s([B.Kh,B.Kg,B.Kf,B.Ki,B.Ke,B.Kd],A.au("I<m1>"))
 B.nV=new A.IK(0,"named")
 B.Dh=new A.IK(1,"anonymous")
-B.Mm=s([B.nV,B.Dh],A.au("I<IK>"))
-B.N7=s([0.41233895,0.35762064,0.18051042],t.n)
-B.MM=s([0.2126,0.7152,0.0722],t.n)
+B.Ml=s([B.nV,B.Dh],A.au("I<IK>"))
+B.N6=s([0.41233895,0.35762064,0.18051042],t.n)
+B.ML=s([0.2126,0.7152,0.0722],t.n)
 B.Op=s([0.01932141,0.11916382,0.95034478],t.n)
-B.Mo=s([B.N7,B.MM,B.Op],t.zg)
+B.Mn=s([B.N6,B.ML,B.Op],t.zg)
 B.qO=s([0,4,12,1,5,13,3,7,15],t.t)
-B.Mr=s([65533],t.t)
+B.Mq=s([65533],t.t)
 B.a3t=new A.hI(0,1)
 B.a3y=new A.hI(0.5,1)
 B.a3B=new A.hI(0.5375,0.75)
@@ -106577,64 +106577,36 @@ B.a3C=new A.hI(0.8875,0.25)
 B.a3A=new A.hI(0.925,0.5)
 B.a3u=new A.hI(0.9625,0.75)
 B.a3v=new A.hI(1,1)
-B.MA=s([B.a3t,B.a3y,B.a3B,B.a3D,B.a3z,B.a3x,B.a3w,B.a3C,B.a3A,B.a3u,B.a3v],A.au("I<hI>"))
+B.Mz=s([B.a3t,B.a3y,B.a3B,B.a3D,B.a3z,B.a3x,B.a3w,B.a3C,B.a3A,B.a3u,B.a3v],A.au("I<hI>"))
 B.cQ=new A.mP(0,"left")
 B.f_=new A.mP(1,"right")
 B.jQ=new A.mP(2,"center")
 B.hA=new A.mP(3,"justify")
 B.aK=new A.mP(4,"start")
 B.jR=new A.mP(5,"end")
-B.MB=s([B.cQ,B.f_,B.jQ,B.hA,B.aK,B.jR],A.au("I<mP>"))
-B.Oc=s(["Flutter","Dart","Computer Vision","AI/ML","Mobile"],t.s)
-B.Of=s(["Real-time crop vs. weed classification","Field-level infestation analysis","Targeted treatment recommendations"],t.s)
-B.SK=new A.ek("1","WeedGuard AI","weedguard-ai","AI-Powered Precision Weed Identification & Field Management","Precision agriculture mobile application using computer vision and AI to identify weed species in real time, analyze field health, and recommend targeted weed management strategies that reduce herbicide waste.","AI",B.Oc,"https://github.com/nithrium/weedguard-ai","","",B.Of,!0,!0,1)
-B.LQ=s(["Flutter","Supabase","IoT Analytics","Dart","AI"],t.s)
-B.Ma=s(["Real-time water quality & usage telemetry","Anomaly & leak alert engine","Actionable conservation insights"],t.s)
-B.SH=new A.ek("2","Hydro IQ","hydro-iq","Smart Water Intelligence & Conservation Platform","Intelligent water monitoring, analytics, and conservation platform engineered to track usage patterns, detect anomalies, and optimize water distribution with real-time dashboards and automated alerts.","AI",B.LQ,"https://github.com/nithrium","","",B.Ma,!0,!0,2)
-B.MN=s(["Flutter","Dart","Cybersecurity","Threat Intel"],t.s)
-B.Oq=s(["URL heuristic inspection","Phishing risk scoring"],t.s)
-B.SE=new A.ek("3","PhishEye","phisheye","Phishing Detection & URL Threat Analysis","Security-focused Flutter application built to inspect suspicious URLs, detect phishing indicators, and protect users from social engineering attacks.","Cybersecurity",B.MN,"https://github.com/nithrium/phisheye","","",B.Oq,!1,!0,3)
-B.Om=s(["Python","AI Agents","Static Analysis"],t.s)
-B.NF=s(["Automated codebase scanning","Prioritized debt report"],t.s)
-B.SJ=new A.ek("4","DevDebt Agent","devdebt-agent","Autonomous Technical Debt Analyzer","Python-based AI agent that scans repositories to surface technical debt, code smells, and prioritized refactoring recommendations.","Python",B.Om,"https://github.com/nithrium/devdebt-agent","","",B.NF,!1,!0,4)
-B.O3=s(["Flutter","Dart","Full Stack"],t.s)
-B.Np=s(["Student & warden workflows","Issue tracking"],t.s)
-B.SI=new A.ek("5","HostelHub","hostelhub","Campus Hostel Operations & Student Portal","Cross-platform Flutter application streamlining hostel room allocation, maintenance requests, notices, and student communication.","Flutter",B.O3,"https://github.com/nithrium/hostelhub","","",B.Np,!1,!0,5)
-B.MP=s(["Flutter","Dart","AI"],t.s)
-B.Na=s(["Personalized trend feed","Modern responsive UI"],t.s)
-B.SD=new A.ek("6","FashionTrend AI","fashiontrend-ai","AI Style & Trend Discovery App","Flutter application leveraging AI recommendations to surface emerging fashion trends and personalized outfit suggestions.","AI",B.MP,"https://github.com/nithrium/fashiontrend-ai","","",B.Na,!1,!0,6)
-B.MT=s(["Python","OpenEnv","Reinforcement Learning"],t.s)
-B.NX=s(["OpenEnv hackathon project","RL agent benchmark"],t.s)
-B.SF=new A.ek("7","Snake OpenEnv","snake-openenv","OpenEnv Hackathon RL Environment","Python environment built for the OpenEnv Hackathon enabling reinforcement learning agents to train and benchmark on classic Snake.","Python",B.MT,"https://github.com/nithrium/snake-openenv","","",B.NX,!1,!0,7)
-B.Nt=s(["EJS","Node.js","JavaScript","Web"],t.s)
-B.LK=s(["Dynamic EJS templates","Responsive web UI"],t.s)
-B.SC=new A.ek("8","FitZone","fitzone","Full-Stack Fitness & Workout Web Platform","Server-rendered web application built with Node.js and EJS for workout tracking, fitness plans, and member management.","Web",B.Nt,"https://github.com/nithrium/FitZone","","",B.LK,!1,!0,8)
-B.MQ=s(["Flutter","Dart","Productivity"],t.s)
-B.NB=s(["Fast offline-friendly schedule","Built for VVCE"],t.s)
-B.SG=new A.ek("9","VVCE Timetable","vvce-timetable","Smart Academic Schedule Companion","Flutter utility tailored for VVCE students to view daily class schedules, lab sessions, and quick timetable lookups.","Flutter",B.MQ,"https://github.com/nithrium/vvce_timetable","","",B.NB,!1,!0,9)
-B.iW=s([B.SK,B.SH,B.SE,B.SJ,B.SI,B.SD,B.SF,B.SC,B.SG],t.cU)
-B.MV=s([2,1.13276676],t.n)
+B.MA=s([B.cQ,B.f_,B.jQ,B.hA,B.aK,B.jR],A.au("I<mP>"))
+B.MU=s([2,1.13276676],t.n)
 B.LP=s([2.18349805,1.20311921],t.n)
 B.O_=s([2.33888662,1.28698796],t.n)
 B.O1=s([2.48660575,1.36351941],t.n)
-B.MH=s([2.62226596,1.44717976],t.n)
-B.MO=s([2.7514899,1.53385819],t.n)
-B.Nn=s([3.36298265,1.98288283],t.n)
-B.MY=s([4.08649929,2.23811846],t.n)
-B.Nb=s([4.85481134,2.47563463],t.n)
-B.ML=s([5.62945551,2.72948597],t.n)
-B.MW=s([6.43023796,2.98020421],t.n)
-B.qP=s([B.MV,B.LP,B.O_,B.O1,B.MH,B.MO,B.Nn,B.MY,B.Nb,B.ML,B.MW],t.zg)
-B.MF=s(["Arial"],t.s)
-B.MG=s([B.ky,B.kz],A.au("I<zC>"))
-B.MI=s(["-apple-system","BlinkMacSystemFont"],t.s)
+B.MG=s([2.62226596,1.44717976],t.n)
+B.MN=s([2.7514899,1.53385819],t.n)
+B.Nm=s([3.36298265,1.98288283],t.n)
+B.MX=s([4.08649929,2.23811846],t.n)
+B.Na=s([4.85481134,2.47563463],t.n)
+B.MK=s([5.62945551,2.72948597],t.n)
+B.MV=s([6.43023796,2.98020421],t.n)
+B.qP=s([B.MU,B.LP,B.O_,B.O1,B.MG,B.MN,B.Nm,B.MX,B.Na,B.MK,B.MV],t.zg)
+B.ME=s(["Arial"],t.s)
+B.MF=s([B.ky,B.kz],A.au("I<zC>"))
+B.MH=s(["-apple-system","BlinkMacSystemFont"],t.s)
 B.qQ=s(["BlinkMacSystemFont"],t.s)
-B.MK=s([18,15,10,12,15,18,15,12,12],t.n)
+B.MJ=s([18,15,10,12,15,18,15,12,12],t.n)
 B.bC=new A.lb(0,"label")
 B.bi=new A.lb(1,"avatar")
 B.cu=new A.lb(2,"deleteIcon")
-B.MR=s([B.bC,B.bi,B.cu],A.au("I<lb>"))
-B.MS=s(["Noto Color Emoji","Noto Sans Symbols","Noto Sans SC","Noto Sans TC","Noto Sans HK","Noto Sans JP","Noto Sans KR"],t.s)
+B.MQ=s([B.bC,B.bi,B.cu],A.au("I<lb>"))
+B.MR=s(["Noto Color Emoji","Noto Sans Symbols","Noto Sans SC","Noto Sans TC","Noto Sans HK","Noto Sans JP","Noto Sans KR"],t.s)
 B.d8=s([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],t.t)
 B.Dw=new A.hT("",6,"userDeleted")
 B.qR=s([B.e6,B.fa,B.e7,B.e8,B.fb,B.o5,B.Dw,B.o4],A.au("I<hT>"))
@@ -106649,9 +106621,24 @@ B.bb=new A.ff(7,"suffixIcon")
 B.cc=new A.ff(8,"helperError")
 B.cd=new A.ff(9,"counter")
 B.dp=new A.ff(10,"container")
-B.MX=s([B.b1,B.bj,B.av,B.bt,B.bu,B.bv,B.an,B.bb,B.cc,B.cd,B.dp],A.au("I<ff>"))
+B.MW=s([B.b1,B.bj,B.av,B.bt,B.bu,B.bv,B.an,B.bb,B.cc,B.cd,B.dp],A.au("I<ff>"))
 B.Oy=new A.m8("en",null,"US")
 B.me=s([B.Oy],t.ss)
+B.Wk=new A.cw("Dart","Languages",92)
+B.Wn=new A.cw("Python","Languages",88)
+B.Wj=new A.cw("C","Languages",85)
+B.Wp=new A.cw("C++","Languages",80)
+B.Wm=new A.cw("JavaScript","Languages",82)
+B.Ws=new A.cw("Assembly (ASM)","Languages",70)
+B.Wi=new A.cw("Flutter (Mobile & Web)","Frameworks & Cloud",92)
+B.Wo=new A.cw("PostgreSQL & Cloud DB","Frameworks & Cloud",86)
+B.Wh=new A.cw("Node.js / EJS","Frameworks & Cloud",80)
+B.Wl=new A.cw("Git & GitHub","Frameworks & Cloud",90)
+B.Wq=new A.cw("Ethical Hacking","Security & Systems",85)
+B.Wr=new A.cw("Malware Analysis","Security & Systems",78)
+B.Wg=new A.cw("Linux","Security & Systems",88)
+B.Wt=new A.cw("Computer Vision / AI","Security & Systems",82)
+B.iW=s([B.Wk,B.Wn,B.Wj,B.Wp,B.Wm,B.Ws,B.Wi,B.Wo,B.Wh,B.Wl,B.Wq,B.Wr,B.Wg,B.Wt],t.IZ)
 B.qS=s([0,41,61,101,131,181,251,301,360],t.n)
 B.a3f=new A.n6(0,0)
 B.a3k=new A.n6(1,0.05)
@@ -106665,36 +106652,36 @@ B.DJ=new A.M4(2,"outer")
 B.oT=new A.H(0.09803921568627451,0,0,0,B.h)
 B.f=new A.h(0,0)
 B.E9=new A.d8(0.2,B.DJ,B.oT,B.f,11)
-B.N6=s([B.E9],t.sq)
+B.N5=s([B.E9],t.sq)
 B.Cm=new A.F5(0,"left")
 B.Cn=new A.F5(1,"right")
-B.N9=s([B.Cm,B.Cn],A.au("I<F5>"))
+B.N8=s([B.Cm,B.Cn],A.au("I<F5>"))
 B.aa=new A.Fl(0,"upstream")
-B.Nc=s([B.aa,B.l],A.au("I<Fl>"))
+B.Nb=s([B.aa,B.l],A.au("I<Fl>"))
 B.az=new A.tg(0,"rtl")
 B.a1=new A.tg(1,"ltr")
 B.mg=s([B.az,B.a1],A.au("I<tg>"))
 B.IQ=new A.kz(0,"verified")
 B.IR=new A.kz(1,"unverified")
-B.Nd=s([B.IQ,B.IR,B.q3],A.au("I<kz>"))
+B.Nc=s([B.IQ,B.IR,B.q3],A.au("I<kz>"))
 B.Fq=new A.uH(0,"auto")
 B.Fr=new A.uH(1,"full")
 B.Fs=new A.uH(2,"chromium")
-B.Nj=s([B.Fq,B.Fr,B.Fs],A.au("I<uH>"))
+B.Ni=s([B.Fq,B.Fr,B.Fs],A.au("I<uH>"))
 B.dq=new A.k5(0,"leading")
 B.bW=new A.k5(1,"title")
 B.dr=new A.k5(2,"subtitle")
 B.f7=new A.k5(3,"trailing")
-B.Nl=s([B.dq,B.bW,B.dr,B.f7],A.au("I<k5>"))
+B.Nk=s([B.dq,B.bW,B.dr,B.f7],A.au("I<k5>"))
 B.Qy=new A.ig("about","About")
 B.QD=new A.ig("skills","Skills")
 B.QB=new A.ig("flagship","Flagship")
 B.QC=new A.ig("projects","Projects")
 B.Qz=new A.ig("certs","Certificates")
 B.QA=new A.ig("contact","Contact")
-B.Nm=s([B.Qy,B.QD,B.QB,B.QC,B.Qz,B.QA],A.au("I<ig>"))
+B.Nl=s([B.Qy,B.QD,B.QB,B.QC,B.Qz,B.QA],A.au("I<ig>"))
 B.b7=new A.fP(1,"fuchsia")
-B.Nr=s([B.af,B.b7,B.O,B.b8,B.aJ,B.b9],A.au("I<fP>"))
+B.Nq=s([B.af,B.b7,B.O,B.b8,B.aJ,B.b9],A.au("I<fP>"))
 B.D0=new A.xI(0,"topLeft")
 B.D3=new A.xI(3,"bottomRight")
 B.a3a=new A.n5(B.D0,B.D3)
@@ -106703,10 +106690,45 @@ B.D1=new A.xI(1,"topRight")
 B.D2=new A.xI(2,"bottomLeft")
 B.a3b=new A.n5(B.D1,B.D2)
 B.a3c=new A.n5(B.D2,B.D1)
-B.Ns=s([B.a3a,B.a3d,B.a3b,B.a3c],A.au("I<n5>"))
-B.Nv=s([35,30,20,25,30,35,30,25,25],t.n)
-B.Nx=s([0,0.2,0.8,1],t.n)
-B.NC=s(["click","scroll"],t.s)
+B.Nr=s([B.a3a,B.a3d,B.a3b,B.a3c],A.au("I<n5>"))
+B.Nu=s([35,30,20,25,30,35,30,25,25],t.n)
+B.Nw=s([0,0.2,0.8,1],t.n)
+B.NB=s(["click","scroll"],t.s)
+B.Oc=s(["Flutter","Dart","Computer Vision","AI/ML","Mobile"],t.s)
+B.Of=s(["Real-time crop vs. weed classification","Field-level infestation analysis","Targeted treatment recommendations"],t.s)
+B.SK=new A.ek("1","WeedGuard AI","weedguard-ai","AI-Powered Precision Weed Identification & Field Management","Precision agriculture mobile application using computer vision and AI to identify weed species in real time, analyze field health, and recommend targeted weed management strategies that reduce herbicide waste.","AI",B.Oc,"https://github.com/nithrium/weedguard-ai","","",B.Of,!0,!0,1)
+B.Oj=s(["Flutter","Cloud DB","IoT Analytics","Dart","AI"],t.s)
+B.M9=s(["Real-time water quality & usage telemetry","Anomaly & leak alert engine","Actionable conservation insights"],t.s)
+B.SC=new A.ek("2","Hydro IQ","hydro-iq","Smart Water Intelligence & Conservation Platform","Intelligent water monitoring, analytics, and conservation platform engineered to track usage patterns, detect anomalies, and optimize water distribution with real-time dashboards and automated alerts.","AI",B.Oj,"https://github.com/nithrium","","",B.M9,!0,!0,2)
+B.MM=s(["Flutter","Dart","Cybersecurity","Threat Intel"],t.s)
+B.Oq=s(["URL heuristic inspection","Phishing risk scoring"],t.s)
+B.SF=new A.ek("3","PhishEye","phisheye","Phishing Detection & URL Threat Analysis","Security-focused Flutter application built to inspect suspicious URLs, detect phishing indicators, and protect users from social engineering attacks.","Cybersecurity",B.MM,"https://github.com/nithrium/phisheye","","",B.Oq,!1,!0,3)
+B.Om=s(["Python","AI Agents","Static Analysis"],t.s)
+B.NF=s(["Automated codebase scanning","Prioritized debt report"],t.s)
+B.SJ=new A.ek("4","DevDebt Agent","devdebt-agent","Autonomous Technical Debt Analyzer","Python-based AI agent that scans repositories to surface technical debt, code smells, and prioritized refactoring recommendations.","Python",B.Om,"https://github.com/nithrium/devdebt-agent","","",B.NF,!1,!0,4)
+B.O3=s(["Flutter","Dart","Full Stack"],t.s)
+B.No=s(["Student & warden workflows","Issue tracking"],t.s)
+B.SI=new A.ek("5","HostelHub","hostelhub","Campus Hostel Operations & Student Portal","Cross-platform Flutter application streamlining hostel room allocation, maintenance requests, notices, and student communication.","Flutter",B.O3,"https://github.com/nithrium/hostelhub","","",B.No,!1,!0,5)
+B.MO=s(["Flutter","Dart","AI"],t.s)
+B.N9=s(["Personalized trend feed","Modern responsive UI"],t.s)
+B.SE=new A.ek("6","FashionTrend AI","fashiontrend-ai","AI Style & Trend Discovery App","Flutter application leveraging AI recommendations to surface emerging fashion trends and personalized outfit suggestions.","AI",B.MO,"https://github.com/nithrium/fashiontrend-ai","","",B.N9,!1,!0,6)
+B.MS=s(["Python","OpenEnv","Reinforcement Learning"],t.s)
+B.NX=s(["OpenEnv hackathon project","RL agent benchmark"],t.s)
+B.SG=new A.ek("7","Snake OpenEnv","snake-openenv","OpenEnv Hackathon RL Environment","Python environment built for the OpenEnv Hackathon enabling reinforcement learning agents to train and benchmark on classic Snake.","Python",B.MS,"https://github.com/nithrium/snake-openenv","","",B.NX,!1,!0,7)
+B.Ns=s(["EJS","Node.js","JavaScript","Web"],t.s)
+B.LK=s(["Dynamic EJS templates","Responsive web UI"],t.s)
+B.SD=new A.ek("8","FitZone","fitzone","Full-Stack Fitness & Workout Web Platform","Server-rendered web application built with Node.js and EJS for workout tracking, fitness plans, and member management.","Web",B.Ns,"https://github.com/nithrium/FitZone","","",B.LK,!1,!0,8)
+B.MP=s(["Flutter","Dart","Productivity"],t.s)
+B.NA=s(["Fast offline-friendly schedule","Built for VVCE"],t.s)
+B.SH=new A.ek("9","VVCE Timetable","vvce-timetable","Smart Academic Schedule Companion","Flutter utility tailored for VVCE students to view daily class schedules, lab sessions, and quick timetable lookups.","Flutter",B.MP,"https://github.com/nithrium/vvce_timetable","","",B.NA,!1,!0,9)
+B.iX=s([B.SK,B.SC,B.SF,B.SJ,B.SI,B.SE,B.SG,B.SD,B.SH],t.cU)
+B.Jv=new A.b6(62589,"MaterialIcons",!1)
+B.Fy=new A.lA("Ethical Hacking & Cyber Security Foundations","Security & Penetration Testing Track","2026","Hands-on foundations in reconnaissance, vulnerability assessment, phishing analysis, and Linux system hardening.",B.Jv,B.bm)
+B.JJ=new A.b6(63354,"MaterialIcons",!1)
+B.Fx=new A.lA("Flutter & Dart Cross-Platform Engineering","Mobile & Web Architecture","2025","Production Flutter UI/UX, state management, responsive web layouts, and cloud database/auth integration.",B.JJ,B.aF)
+B.Jr=new A.b6(61466,"MaterialIcons",!1)
+B.Fz=new A.lA("OpenEnv Hackathon \u2014 RL Agent Environment","OpenEnv / Python AI","2026","Designed and shipped snake-openenv in Python for reinforcement learning agent training and benchmarking.",B.Jr,B.aP)
+B.NC=s([B.Fy,B.Fx,B.Fz],A.au("I<lA>"))
 B.Ej=new A.um()
 B.jt=new A.RN(1,"page")
 B.ju=new A.f5(B.bw,B.jt)
@@ -106719,7 +106741,7 @@ B.NL=s([],t.fJ)
 B.NJ=s([],t.ER)
 B.a4P=s([],t.ss)
 B.qW=s([],t.tc)
-B.iX=s([],t.jl)
+B.iY=s([],t.jl)
 B.NT=s([],t.wi)
 B.NS=s([],A.au("I<kL<@>>"))
 B.mh=s([],t.AO)
@@ -106735,39 +106757,17 @@ B.NU=s([],t._m)
 B.R3=new A.h(0,2)
 B.E8=new A.d8(0.75,B.bM,B.oT,B.R3,1.5)
 B.O2=s([B.E8],t.sq)
-B.Wl=new A.cw("Dart","Languages",92)
-B.Wo=new A.cw("Python","Languages",88)
-B.Wk=new A.cw("C","Languages",85)
-B.Wp=new A.cw("C++","Languages",80)
-B.Wn=new A.cw("JavaScript","Languages",82)
-B.Ws=new A.cw("Assembly (ASM)","Languages",70)
-B.Wi=new A.cw("Flutter (Mobile & Web)","Frameworks & Cloud",92)
-B.Wj=new A.cw("Supabase & PostgreSQL","Frameworks & Cloud",86)
-B.Wh=new A.cw("Node.js / EJS","Frameworks & Cloud",80)
-B.Wm=new A.cw("Git & GitHub","Frameworks & Cloud",90)
-B.Wq=new A.cw("Ethical Hacking","Security & Systems",85)
-B.Wr=new A.cw("Malware Analysis","Security & Systems",78)
-B.Wg=new A.cw("Linux","Security & Systems",88)
-B.Wt=new A.cw("Computer Vision / AI","Security & Systems",82)
-B.iY=s([B.Wl,B.Wo,B.Wk,B.Wp,B.Wn,B.Ws,B.Wi,B.Wj,B.Wh,B.Wm,B.Wq,B.Wr,B.Wg,B.Wt],t.IZ)
 B.fU=s([B.dt,B.cy,B.hN,B.hO,B.kx],t.QP)
 B.Ox=s(["Active builder of AI & Flutter applications (WeedGuard AI, Hydro IQ, VVCE Timetable)","Focus areas: Cybersecurity, Malware Analysis, Linux, C/C++, Python"],t.s)
 B.IG=new A.i0("edu-1","Vidyavardhaka College of Engineering (VVCE)","Bachelor of Engineering (B.E.)","Computer Science & Engineering","Mysuru, Karnataka, India","2025","2029","Pursuing","Focused on systems programming, cybersecurity, full-stack web & mobile engineering, and applied artificial intelligence.",B.Ox,1)
 B.iZ=s([B.IG],t.Rg)
 B.O9=s(["Apple Color Emoji","Noto Color Emoji","sans-serif"],t.s)
-B.Mu=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
+B.Mt=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
 B.NE=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
-B.MJ=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
-B.Og=s([B.Mu,B.NE,B.MJ],t.zg)
+B.MI=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
+B.Og=s([B.Mt,B.NE,B.MI],t.zg)
 B.Oh=s([45,95,45,20,45,90,45,45,45],t.n)
 B.Oi=s([120,120,20,45,20,15,20,120,120],t.n)
-B.Jv=new A.b6(62589,"MaterialIcons",!1)
-B.Fx=new A.lA("Ethical Hacking & Cyber Security Foundations","Security & Penetration Testing Track","2026","Hands-on foundations in reconnaissance, vulnerability assessment, phishing analysis, and Linux system hardening.",B.Jv,B.bm)
-B.JJ=new A.b6(63354,"MaterialIcons",!1)
-B.Fy=new A.lA("Flutter & Dart Cross-Platform Engineering","Mobile & Web Architecture","2025","Production Flutter UI/UX, state management, responsive web layouts, and Supabase Postgres/Auth integration.",B.JJ,B.aF)
-B.Jr=new A.b6(61466,"MaterialIcons",!1)
-B.Fz=new A.lA("OpenEnv Hackathon \u2014 RL Agent Environment","OpenEnv / Python AI","2026","Designed and shipped snake-openenv in Python for reinforcement learning agent training and benchmarking.",B.Jr,B.aP)
-B.Ok=s([B.Fx,B.Fy,B.Fz],A.au("I<lA>"))
 B.eB=new A.ic(0,"controlModifier")
 B.eC=new A.ic(1,"shiftModifier")
 B.eD=new A.ic(2,"altModifier")
@@ -107365,82 +107365,82 @@ B.eA=new A.c_(B.bo,[],A.au("c_<m,@>"))
 B.wX=new A.c_(B.bo,[],A.au("c_<F6,@>"))
 B.Qb=new A.c_(B.bo,[],A.au("c_<h8,d1>"))
 B.wY=new A.c_(B.bo,[],A.au("c_<h8,qK<d1>>"))
-B.M3=s([42,null,null,8589935146],t.Z)
-B.M4=s([43,null,null,8589935147],t.Z)
-B.M5=s([45,null,null,8589935149],t.Z)
-B.M6=s([46,null,null,8589935150],t.Z)
-B.M7=s([47,null,null,8589935151],t.Z)
-B.M8=s([48,null,null,8589935152],t.Z)
-B.M9=s([49,null,null,8589935153],t.Z)
-B.Mc=s([50,null,null,8589935154],t.Z)
-B.Me=s([51,null,null,8589935155],t.Z)
-B.Mf=s([52,null,null,8589935156],t.Z)
-B.Mg=s([53,null,null,8589935157],t.Z)
-B.Mh=s([54,null,null,8589935158],t.Z)
-B.Mi=s([55,null,null,8589935159],t.Z)
-B.Mj=s([56,null,null,8589935160],t.Z)
-B.Ml=s([57,null,null,8589935161],t.Z)
-B.Nf=s([8589934852,8589934852,8589934853,null],t.Z)
-B.LT=s([4294967555,null,4294967555,null],t.Z)
-B.LU=s([4294968065,null,null,8589935154],t.Z)
-B.LV=s([4294968066,null,null,8589935156],t.Z)
-B.LW=s([4294968067,null,null,8589935158],t.Z)
-B.LX=s([4294968068,null,null,8589935160],t.Z)
-B.M1=s([4294968321,null,null,8589935157],t.Z)
-B.Ng=s([8589934848,8589934848,8589934849,null],t.Z)
-B.LS=s([4294967423,null,null,8589935150],t.Z)
-B.LY=s([4294968069,null,null,8589935153],t.Z)
-B.LR=s([4294967309,null,null,8589935117],t.Z)
-B.LZ=s([4294968070,null,null,8589935159],t.Z)
-B.M2=s([4294968327,null,null,8589935152],t.Z)
-B.Nh=s([8589934854,8589934854,8589934855,null],t.Z)
-B.M_=s([4294968071,null,null,8589935155],t.Z)
-B.M0=s([4294968072,null,null,8589935161],t.Z)
-B.Ni=s([8589934850,8589934850,8589934851,null],t.Z)
-B.wZ=new A.dv(["*",B.M3,"+",B.M4,"-",B.M5,".",B.M6,"/",B.M7,"0",B.M8,"1",B.M9,"2",B.Mc,"3",B.Me,"4",B.Mf,"5",B.Mg,"6",B.Mh,"7",B.Mi,"8",B.Mj,"9",B.Ml,"Alt",B.Nf,"AltGraph",B.LT,"ArrowDown",B.LU,"ArrowLeft",B.LV,"ArrowRight",B.LW,"ArrowUp",B.LX,"Clear",B.M1,"Control",B.Ng,"Delete",B.LS,"End",B.LY,"Enter",B.LR,"Home",B.LZ,"Insert",B.M2,"Meta",B.Nh,"PageDown",B.M_,"PageUp",B.M0,"Shift",B.Ni],A.au("dv<m,R<l?>>"))
-B.Mk=s([B.r5,null,null,B.wM],t.L)
+B.M2=s([42,null,null,8589935146],t.Z)
+B.M3=s([43,null,null,8589935147],t.Z)
+B.M4=s([45,null,null,8589935149],t.Z)
+B.M5=s([46,null,null,8589935150],t.Z)
+B.M6=s([47,null,null,8589935151],t.Z)
+B.M7=s([48,null,null,8589935152],t.Z)
+B.M8=s([49,null,null,8589935153],t.Z)
+B.Mb=s([50,null,null,8589935154],t.Z)
+B.Md=s([51,null,null,8589935155],t.Z)
+B.Me=s([52,null,null,8589935156],t.Z)
+B.Mf=s([53,null,null,8589935157],t.Z)
+B.Mg=s([54,null,null,8589935158],t.Z)
+B.Mh=s([55,null,null,8589935159],t.Z)
+B.Mi=s([56,null,null,8589935160],t.Z)
+B.Mk=s([57,null,null,8589935161],t.Z)
+B.Ne=s([8589934852,8589934852,8589934853,null],t.Z)
+B.LS=s([4294967555,null,4294967555,null],t.Z)
+B.LT=s([4294968065,null,null,8589935154],t.Z)
+B.LU=s([4294968066,null,null,8589935156],t.Z)
+B.LV=s([4294968067,null,null,8589935158],t.Z)
+B.LW=s([4294968068,null,null,8589935160],t.Z)
+B.M0=s([4294968321,null,null,8589935157],t.Z)
+B.Nf=s([8589934848,8589934848,8589934849,null],t.Z)
+B.LR=s([4294967423,null,null,8589935150],t.Z)
+B.LX=s([4294968069,null,null,8589935153],t.Z)
+B.LQ=s([4294967309,null,null,8589935117],t.Z)
+B.LY=s([4294968070,null,null,8589935159],t.Z)
+B.M1=s([4294968327,null,null,8589935152],t.Z)
+B.Ng=s([8589934854,8589934854,8589934855,null],t.Z)
+B.LZ=s([4294968071,null,null,8589935155],t.Z)
+B.M_=s([4294968072,null,null,8589935161],t.Z)
+B.Nh=s([8589934850,8589934850,8589934851,null],t.Z)
+B.wZ=new A.dv(["*",B.M2,"+",B.M3,"-",B.M4,".",B.M5,"/",B.M6,"0",B.M7,"1",B.M8,"2",B.Mb,"3",B.Md,"4",B.Me,"5",B.Mf,"6",B.Mg,"7",B.Mh,"8",B.Mi,"9",B.Mk,"Alt",B.Ne,"AltGraph",B.LS,"ArrowDown",B.LT,"ArrowLeft",B.LU,"ArrowRight",B.LV,"ArrowUp",B.LW,"Clear",B.M0,"Control",B.Nf,"Delete",B.LR,"End",B.LX,"Enter",B.LQ,"Home",B.LY,"Insert",B.M1,"Meta",B.Ng,"PageDown",B.LZ,"PageUp",B.M_,"Shift",B.Nh],A.au("dv<m,R<l?>>"))
+B.Mj=s([B.r5,null,null,B.wM],t.L)
 B.NY=s([B.wy,null,null,B.wN],t.L)
-B.MU=s([B.wz,null,null,B.wO],t.L)
-B.Nk=s([B.wA,null,null,B.dN],t.L)
+B.MT=s([B.wz,null,null,B.wO],t.L)
+B.Nj=s([B.wA,null,null,B.dN],t.L)
 B.LG=s([B.wB,null,null,B.wP],t.L)
 B.Od=s([B.wC,null,null,B.ms],t.L)
 B.O7=s([B.wD,null,null,B.h2],t.L)
-B.Mt=s([B.wE,null,null,B.dO],t.L)
+B.Ms=s([B.wE,null,null,B.dO],t.L)
 B.Ol=s([B.wF,null,null,B.h3],t.L)
 B.O6=s([B.wG,null,null,B.dP],t.L)
-B.Mq=s([B.wH,null,null,B.mt],t.L)
+B.Mp=s([B.wH,null,null,B.mt],t.L)
 B.LN=s([B.wI,null,null,B.dQ],t.L)
-B.ME=s([B.wJ,null,null,B.h4],t.L)
+B.MD=s([B.wJ,null,null,B.h4],t.L)
 B.NZ=s([B.wK,null,null,B.dR],t.L)
 B.O0=s([B.wL,null,null,B.h5],t.L)
-B.Mv=s([B.h0,B.h0,B.j5,null],t.L)
+B.Mu=s([B.h0,B.h0,B.j5,null],t.L)
 B.Oe=s([B.j1,null,B.j1,null],t.L)
-B.MZ=s([B.cp,null,null,B.dO],t.L)
-B.N_=s([B.c6,null,null,B.dP],t.L)
-B.N0=s([B.c7,null,null,B.dQ],t.L)
-B.Oj=s([B.cq,null,null,B.dR],t.L)
+B.MY=s([B.cp,null,null,B.dO],t.L)
+B.MZ=s([B.c6,null,null,B.dP],t.L)
+B.N_=s([B.c7,null,null,B.dQ],t.L)
+B.Ok=s([B.cq,null,null,B.dR],t.L)
 B.O4=s([B.mm,null,null,B.mt],t.L)
-B.Mw=s([B.h_,B.h_,B.j4,null],t.L)
-B.Nw=s([B.bf,null,null,B.dN],t.L)
-B.N1=s([B.dK,null,null,B.h2],t.L)
-B.Mp=s([B.j0,null,null,B.mr],t.L)
-B.N2=s([B.dL,null,null,B.h4],t.L)
+B.Mv=s([B.h_,B.h_,B.j4,null],t.L)
+B.Nv=s([B.bf,null,null,B.dN],t.L)
+B.N0=s([B.dK,null,null,B.h2],t.L)
+B.Mo=s([B.j0,null,null,B.mr],t.L)
+B.N1=s([B.dL,null,null,B.h4],t.L)
 B.O5=s([B.fZ,null,null,B.ms],t.L)
-B.Mx=s([B.h1,B.h1,B.j6,null],t.L)
-B.N3=s([B.fX,null,null,B.h3],t.L)
+B.Mw=s([B.h1,B.h1,B.j6,null],t.L)
+B.N2=s([B.fX,null,null,B.h3],t.L)
 B.NG=s([B.fY,null,null,B.h5],t.L)
-B.My=s([B.d9,B.d9,B.dM,null],t.L)
-B.Qd=new A.dv(["*",B.Mk,"+",B.NY,"-",B.MU,".",B.Nk,"/",B.LG,"0",B.Od,"1",B.O7,"2",B.Mt,"3",B.Ol,"4",B.O6,"5",B.Mq,"6",B.LN,"7",B.ME,"8",B.NZ,"9",B.O0,"Alt",B.Mv,"AltGraph",B.Oe,"ArrowDown",B.MZ,"ArrowLeft",B.N_,"ArrowRight",B.N0,"ArrowUp",B.Oj,"Clear",B.O4,"Control",B.Mw,"Delete",B.Nw,"End",B.N1,"Enter",B.Mp,"Home",B.N2,"Insert",B.O5,"Meta",B.Mx,"PageDown",B.N3,"PageUp",B.NG,"Shift",B.My],A.au("dv<m,R<i?>>"))
+B.Mx=s([B.d9,B.d9,B.dM,null],t.L)
+B.Qd=new A.dv(["*",B.Mj,"+",B.NY,"-",B.MT,".",B.Nj,"/",B.LG,"0",B.Od,"1",B.O7,"2",B.Ms,"3",B.Ol,"4",B.O6,"5",B.Mp,"6",B.LN,"7",B.MD,"8",B.NZ,"9",B.O0,"Alt",B.Mu,"AltGraph",B.Oe,"ArrowDown",B.MY,"ArrowLeft",B.MZ,"ArrowRight",B.N_,"ArrowUp",B.Ok,"Clear",B.O4,"Control",B.Mv,"Delete",B.Nv,"End",B.N0,"Enter",B.Mo,"Home",B.N1,"Insert",B.O5,"Meta",B.Mw,"PageDown",B.N2,"PageUp",B.NG,"Shift",B.Mx],A.au("dv<m,R<i?>>"))
 B.QU={KeyA:0,KeyB:1,KeyC:2,KeyD:3,KeyE:4,KeyF:5,KeyG:6,KeyH:7,KeyI:8,KeyJ:9,KeyK:10,KeyL:11,KeyM:12,KeyN:13,KeyO:14,KeyP:15,KeyQ:16,KeyR:17,KeyS:18,KeyT:19,KeyU:20,KeyV:21,KeyW:22,KeyX:23,KeyY:24,KeyZ:25,Digit1:26,Digit2:27,Digit3:28,Digit4:29,Digit5:30,Digit6:31,Digit7:32,Digit8:33,Digit9:34,Digit0:35,Minus:36,Equal:37,BracketLeft:38,BracketRight:39,Backslash:40,Semicolon:41,Quote:42,Backquote:43,Comma:44,Period:45,Slash:46}
 B.x_=new A.c_(B.QU,["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","1","2","3","4","5","6","7","8","9","0","-","=","[","]","\\",";","'","`",",",".","/"],t.li)
 B.QS={"zh-Hant":0,"zh-TW":1,"zh-MO":2,"zh-HK":3,ja:4,ko:5,zh:6,"zh-Hans":7,"zh-CN":8}
 B.mf=s(["Noto Sans TC"],t.s)
-B.No=s(["Noto Sans HK","Noto Sans TC"],t.s)
-B.Mn=s(["Noto Sans JP"],t.s)
+B.Nn=s(["Noto Sans HK","Noto Sans TC"],t.s)
+B.Mm=s(["Noto Sans JP"],t.s)
 B.LO=s(["Noto Sans KR"],t.s)
 B.qV=s(["Noto Sans SC"],t.s)
 B.Ot=s(["Noto Sans SC","Noto Sans TC"],t.s)
-B.jb=new A.c_(B.QS,[B.mf,B.mf,B.mf,B.No,B.Mn,B.LO,B.qV,B.qV,B.Ot],t.VJ)
+B.jb=new A.c_(B.QS,[B.mf,B.mf,B.mf,B.Nn,B.Mm,B.LO,B.qV,B.qV,B.Ot],t.VJ)
 B.QN={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}
 B.A2=new A.t(458907)
 B.zJ=new A.t(458873)
@@ -107970,11 +107970,11 @@ B.TG=new A.Ek(null,null,null,null,null,null,null,null,null,null,null)
 B.TH=new A.El(null,null,null,null,null,null,null,null,null,null,null,null)
 B.TI=new A.Em(null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.TJ=new A.mC("CONNECT","Contact & Inquiries","Open to internships, full-stack engineering, AI collaborations, and security research.",null)
-B.TK=new A.mC("FLAGSHIP SPOTLIGHT","WeedGuard AI & Hydro IQ","Production-grade AI and real-time Supabase systems engineered for precision agriculture and smart water intelligence.",null)
-B.TL=new A.mC("TECHNICAL ARSENAL","Skills & Engineering Stack","Interactive breakdown across programming languages, Flutter, Supabase cloud, AI/ML, and cybersecurity.",null)
-B.TM=new A.mC("CERTIFICATIONS & CREDENTIALS","Certificates & Recognition","Verified milestones across cybersecurity, Flutter engineering, and AI hackathons.",null)
-B.TN=new A.mC("ENGINEERING PORTFOLIO","Featured GitHub Builds","Click any project to inspect its case study, architecture highlights, and source repository.",null)
-B.TO=new A.mC("ABOUT & TIMELINE","Engineering Profile & Journey","Computer Science undergraduate focused on ethical hacking, AI-powered mobile products, and resilient full-stack systems.",null)
+B.TK=new A.mC("TECHNICAL ARSENAL","Skills & Engineering Stack","Interactive breakdown across programming languages, Flutter, cloud backends, AI/ML, and cybersecurity.",null)
+B.TL=new A.mC("CERTIFICATIONS & CREDENTIALS","Certificates & Recognition","Verified milestones across cybersecurity, Flutter engineering, and AI hackathons.",null)
+B.TM=new A.mC("ENGINEERING PORTFOLIO","Featured GitHub Builds","Click any project to inspect its case study, architecture highlights, and source repository.",null)
+B.TN=new A.mC("ABOUT & TIMELINE","Engineering Profile & Journey","Computer Science undergraduate focused on ethical hacking, AI-powered mobile products, and resilient full-stack systems.",null)
+B.TO=new A.mC("FLAGSHIP SPOTLIGHT","WeedGuard AI & Hydro IQ","Production-grade AI and real-time cloud systems engineered for precision agriculture and smart water intelligence.",null)
 B.FA=new A.Mm(null)
 B.TP=new A.oQ("assets/images/nebula_backdrop.jpg",B.FA,0.58,null)
 B.TQ=new A.En(null,null)
@@ -108077,9 +108077,9 @@ B.U=new A.cb(4,"selected")
 B.BJ=new A.eu([B.U],t.El)
 B.Gy=new A.H(0.23529411764705882,0,0,0,B.h)
 B.Ec=new A.d8(0.5,B.bM,B.Gy,B.xd,10)
-B.Nz=s([B.Ec],t.sq)
+B.Ny=s([B.Ec],t.sq)
 B.Tw=new A.kV(B.kB,B.t)
-B.V0=new A.hB(null,null,null,B.Nz,B.Tw)
+B.V0=new A.hB(null,null,null,B.Ny,B.Tw)
 B.V1=new A.EH(0,"userInitiated")
 B.BK=new A.EH(1,"sessionExpired")
 B.BL=new A.EH(2,"sessionMissing")
@@ -108629,9 +108629,9 @@ B.a1_=new A.dU("Admin Portal",null,null,null,null,null,null,null,null,null)
 B.a11=new A.dU("Save Profile",null,B.dh,null,null,null,null,null,null,null)
 B.a13=new A.dU("Admin",null,null,null,null,null,null,null,null,null)
 B.a14=new A.dU("View Site",null,null,null,null,null,null,null,null,null)
-B.a15=new A.dU("Add Project",null,null,null,null,null,null,null,null,null)
-B.a16=new A.dU("Flagship Project",null,null,null,null,null,null,null,null,null)
-B.a17=new A.dU("1. Run website/supabase_schema.sql in your Supabase SQL Editor.\n2. Create an Admin user in Supabase Authentication \u2192 Users.\n3. Build/run with:\n   --dart-define=SUPABASE_URL=...\n   --dart-define=SUPABASE_ANON_KEY=...",null,null,null,null,null,null,null,null,null)
+B.a15=new A.dU("Admin authentication and content management are not configured for this environment.",null,null,null,null,null,null,null,null,null)
+B.a16=new A.dU("Add Project",null,null,null,null,null,null,null,null,null)
+B.a17=new A.dU("Flagship Project",null,null,null,null,null,null,null,null,null)
 B.a18=new A.dU("Top",null,null,null,null,null,null,null,null,null)
 B.a1a=new A.Fy(0,"system")
 B.a1b=new A.Fy(1,"light")
@@ -108817,9 +108817,9 @@ B.hF=new A.G7(2,"center")
 B.aY=new A.xB(0,"forward")
 B.hG=new A.xB(1,"reverse")
 B.a4Y=new A.asE(0,"elevated")
-B.a2W=new A.xE("Full-Stack & Telemetry Architect","2025 \u2013 Present","Detecting subtle water-usage anomalies and presenting actionable conservation telemetry in real time.","Centralizes usage analytics and automated leak alerts in a responsive Flutter + Supabase dashboard.")
-B.a2X=new A.xE("Security Engineer","2025","Evaluating deceptive URLs and obfuscated redirects quickly on mobile.","Surfaces phishing risk indicators before users open malicious links.")
-B.a2Y=new A.xE("Lead Mobile & AI Engineer","2025 \u2013 Present","Accurate real-time crop vs. weed distinction across variable field lighting on mobile devices.","Enables targeted spot-treatment recommendations, reducing unnecessary herbicide usage.")
+B.a2W=new A.xE("Security Engineer","2025","Evaluating deceptive URLs and obfuscated redirects quickly on mobile.","Surfaces phishing risk indicators before users open malicious links.")
+B.a2X=new A.xE("Lead Mobile & AI Engineer","2025 \u2013 Present","Accurate real-time crop vs. weed distinction across variable field lighting on mobile devices.","Enables targeted spot-treatment recommendations, reducing unnecessary herbicide usage.")
+B.a2Y=new A.xE("Full-Stack & Telemetry Architect","2025 \u2013 Present","Detecting subtle water-usage anomalies and presenting actionable conservation telemetry in real time.","Centralizes usage analytics and automated leak alerts in a responsive Flutter + cloud dashboard.")
 B.Jp=new A.b6(61279,"MaterialIcons",!1)
 B.a2Z=new A.xF(B.Jp,B.ak)
 B.Ju=new A.b6(62329,"MaterialIcons",!1)
@@ -108979,8 +108979,8 @@ B.a4r=new A.JB(B.pn,B.fw)
 B.NW=s(["14+ public repositories spanning Dart, Python, C/C++, and EJS."],t.s)
 B.JI=new A.b6(63239,"MaterialIcons",!1)
 B.a4s=new A.ni("ACHIEVEMENT","2025 \u2013 2026","OpenEnv Hackathon & Security Research","OpenEnv RL + PhishEye Threat Detection","Built reinforcement-learning environments in Python (snake-openenv) and mobile phishing heuristics (PhishEye).",B.NW,B.aP,B.JI)
-B.NA=s(["Architected real-time telemetry, computer vision workflows, and RLS-secured Postgres schemas."],t.s)
-B.a4t=new A.ni("EXPERIENCE","2025 \u2013 Present","AI & Full-Stack Product Builder","WeedGuard AI & Hydro IQ \u2022 Independent Engineering","Designed and shipped end-to-end Flutter & Supabase applications solving precision agriculture and smart water conservation.",B.NA,B.ag,B.qt)
+B.Nz=s(["Architected real-time telemetry, computer vision workflows, and RLS-secured Postgres schemas."],t.s)
+B.a4t=new A.ni("EXPERIENCE","2025 \u2013 Present","AI & Full-Stack Product Builder","WeedGuard AI & Hydro IQ \u2022 Independent Engineering","Designed and shipped end-to-end Flutter & cloud applications solving precision agriculture and smart water conservation.",B.Nz,B.ag,B.qt)
 B.kp=new A.JE(0,"leading")
 B.kq=new A.JE(1,"middle")
 B.kr=new A.JE(2,"trailing")
