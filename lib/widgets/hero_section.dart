@@ -115,20 +115,18 @@ class _HeroSectionState extends State<HeroSection>
                         constraints: BoxConstraints(
                           minHeight: isWide ? 118 : 84,
                         ),
-                        child: ShaderMask(
-                          shaderCallback: (bounds) =>
-                              AppGradients.primary.createShader(bounds),
-                          child: TerminalTypingText(
-                            lines: [
-                              'Hi There! 👋',
-                              "I'm ${profile.fullName},",
-                              profile.headline,
-                            ],
-                            style: AppTheme.mono(
-                              fontSize: isWide ? 42 : 27,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textPrimary,
-                            ),
+                        child: TerminalTypingText(
+                          lines: [
+                            'Hi There!',
+                            "I'm ${profile.fullName},",
+                            profile.headline,
+                          ],
+                          textGradient: AppGradients.primary,
+                          showWaveOnFirstLine: true,
+                          style: AppTheme.mono(
+                            fontSize: isWide ? 42 : 27,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ),

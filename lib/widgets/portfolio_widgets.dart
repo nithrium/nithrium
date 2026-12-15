@@ -372,11 +372,15 @@ class _RevealSectionState extends State<RevealSection> {
 class TerminalTypingText extends StatefulWidget {
   final List<String> lines;
   final TextStyle style;
+  final Gradient? textGradient;
+  final bool showWaveOnFirstLine;
 
   const TerminalTypingText({
     super.key,
     required this.lines,
     required this.style,
+    this.textGradient,
+    this.showWaveOnFirstLine = false,
   });
 
   @override
@@ -422,8 +426,45 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
 
   @override
   Widget build(BuildContext context) {
-    final text =
-        widget.lines[_lineIndex].characters.take(_charIndex).toString();
-    return Text('${text}_', style: widget.style);
+    final currentChars = widget.lines[_lineIndex].characters;
+    final text = currentChars.take(_charIndex).toString();
+    final showWave = widget.showWaveOnFirstLine &&
+        _lineIndex == 0 &&
+        _charIndex >= currentChars.length;
+    final fontSize = widget.style.fontSize ?? 32;
+
+    Widget buildStyledText(String value) {
+      final textWidget = Text(value, style: widget.style);
+      if (widget.textGradient == null) return textWidget;
+      return ShaderMask(
+        shaderCallback: (bounds) => widget.textGradient!.createShader(bounds),
+        child: textWidget,
+      );
+    }
+
+    if (!showWave) {
+      return buildStyledText('${text}_');
+    }
+
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 10,
+      children: [
+        buildStyledText(text),
+        Icon(
+          Icons.waving_hand_rounded,
+          size: fontSize * 0.92,
+          color: const Color(0xFFD97706),
+          shadows: const [
+            Shadow(
+              color: Color(0xCC000000),
+              blurRadius: 6,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        buildStyledText('_'),
+      ],
+    );
   }
 }
