@@ -451,17 +451,18 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
       spacing: 10,
       children: [
         buildStyledText(text),
-        Icon(
-          Icons.waving_hand_rounded,
-          size: fontSize * 0.92,
-          color: const Color(0xFFD97706),
-          shadows: const [
-            Shadow(
-              color: Color(0xCC000000),
-              blurRadius: 6,
-              offset: Offset(0, 2),
-            ),
-          ],
+        Text(
+          '👋',
+          style: TextStyle(
+            fontSize: fontSize * 0.92,
+            height: 1.1,
+            fontFamily: 'Segoe UI Emoji',
+            fontFamilyFallback: const [
+              'Apple Color Emoji',
+              'Noto Color Emoji',
+              'sans-serif',
+            ],
+          ),
         ),
         buildStyledText('_'),
       ],
