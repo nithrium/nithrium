@@ -4,7 +4,7 @@
   </a>
 </p>
 
-🌱 I'm currently learning AI/ML, Reverse Engineering (ASM, C++), and Cloud Security
+🌱 I'm currently learning AI/ML, Computer Vision, Python AI Agents, and Supabase
 
 💬 Ask me about C, Dart, Cybersecurity, Malware Analysis, Kali Linux
 
