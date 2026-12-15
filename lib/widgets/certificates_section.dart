@@ -38,7 +38,7 @@ class CertificatesSection extends StatelessWidget {
       organization: 'Mobile & Web Architecture',
       date: '2025',
       summary:
-          'Production Flutter UI/UX, state management, responsive web layouts, and Supabase Postgres/Auth integration.',
+          'Production Flutter UI/UX, state management, responsive web layouts, and cloud database/auth integration.',
       icon: Icons.flutter_dash_rounded,
       color: AppColors.sky,
     ),

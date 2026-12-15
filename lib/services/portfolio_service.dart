@@ -99,7 +99,7 @@ class PortfolioService {
     final client = _client;
     if (client == null) {
       throw Exception(
-        'Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_ANON_KEY.',
+        'Backend service is currently unavailable.',
       );
     }
 
@@ -114,7 +114,7 @@ class PortfolioService {
   Future<void> signIn(String email, String password) async {
     final client = _client;
     if (client == null) {
-      throw Exception('Supabase is not configured yet.');
+      throw Exception('Authentication service is currently unavailable.');
     }
     await client.auth.signInWithPassword(email: email.trim(), password: password);
   }

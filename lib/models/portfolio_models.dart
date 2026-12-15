@@ -185,7 +185,7 @@ class ProjectItem {
           description:
               'Intelligent water monitoring, analytics, and conservation platform engineered to track usage patterns, detect anomalies, and optimize water distribution with real-time dashboards and automated alerts.',
           category: 'AI',
-          techStack: ['Flutter', 'Supabase', 'IoT Analytics', 'Dart', 'AI'],
+          techStack: ['Flutter', 'Cloud DB', 'IoT Analytics', 'Dart', 'AI'],
           githubUrl: 'https://github.com/nithrium',
           liveUrl: '',
           imageUrl: '',
@@ -433,7 +433,7 @@ class SkillItem {
         SkillItem(id: 's5', name: 'JavaScript', category: 'Languages', proficiency: 82, displayOrder: 5),
         SkillItem(id: 's6', name: 'Assembly (ASM)', category: 'Languages', proficiency: 70, displayOrder: 6),
         SkillItem(id: 's7', name: 'Flutter (Mobile & Web)', category: 'Frameworks & Cloud', proficiency: 92, displayOrder: 1),
-        SkillItem(id: 's8', name: 'Supabase & PostgreSQL', category: 'Frameworks & Cloud', proficiency: 86, displayOrder: 2),
+        SkillItem(id: 's8', name: 'PostgreSQL & Cloud DB', category: 'Frameworks & Cloud', proficiency: 86, displayOrder: 2),
         SkillItem(id: 's9', name: 'Node.js / EJS', category: 'Frameworks & Cloud', proficiency: 80, displayOrder: 3),
         SkillItem(id: 's10', name: 'Git & GitHub', category: 'Frameworks & Cloud', proficiency: 90, displayOrder: 4),
         SkillItem(id: 's11', name: 'Ethical Hacking', category: 'Security & Systems', proficiency: 85, displayOrder: 1),

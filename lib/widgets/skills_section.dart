@@ -44,7 +44,7 @@ class _SkillsSectionState extends State<SkillsSection> {
                   tag: 'TECHNICAL ARSENAL',
                   title: 'Skills & Engineering Stack',
                   subtitle:
-                      'Interactive breakdown across programming languages, Flutter, Supabase cloud, AI/ML, and cybersecurity.',
+                      'Interactive breakdown across programming languages, Flutter, cloud backends, AI/ML, and cybersecurity.',
                 ),
                 const SizedBox(height: 24),
                 Wrap(

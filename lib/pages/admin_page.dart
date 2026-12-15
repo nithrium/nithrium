@@ -167,16 +167,12 @@ class _AdminPageState extends State<AdminPage> with TickerProviderStateMixin {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Supabase Not Connected Yet',
+                  'Backend Service Unavailable',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  '1. Run website/supabase_schema.sql in your Supabase SQL Editor.\n'
-                  '2. Create an Admin user in Supabase Authentication → Users.\n'
-                  '3. Build/run with:\n'
-                  '   --dart-define=SUPABASE_URL=...\n'
-                  '   --dart-define=SUPABASE_ANON_KEY=...',
+                  'Admin authentication and content management are not configured for this environment.',
                 ),
                 const SizedBox(height: 20),
                 ElevatedButton(
@@ -210,7 +206,7 @@ class _AdminPageState extends State<AdminPage> with TickerProviderStateMixin {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Authenticate with your Supabase Admin account.',
+                  'Sign in with your administrator credentials.',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 20),

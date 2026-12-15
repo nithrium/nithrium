@@ -93,7 +93,7 @@ class AboutTimelineSection extends StatelessWidget {
                             _highlightRow(
                               context,
                               Icons.devices_rounded,
-                              'Full-Stack Craft: High-performance Flutter Mobile & Web backed by Supabase.',
+                              'Full-Stack Craft: High-performance Flutter Mobile & Web backed by cloud infrastructure.',
                               AppColors.secondary,
                             ),
                           ],
@@ -176,7 +176,7 @@ class AboutTimelineSection extends StatelessWidget {
         title: 'AI & Full-Stack Product Builder',
         subtitle: 'WeedGuard AI & Hydro IQ • Independent Engineering',
         description:
-            'Designed and shipped end-to-end Flutter & Supabase applications solving precision agriculture and smart water conservation.',
+            'Designed and shipped end-to-end Flutter & cloud applications solving precision agriculture and smart water conservation.',
         bullets: [
           'Architected real-time telemetry, computer vision workflows, and RLS-secured Postgres schemas.',
         ],

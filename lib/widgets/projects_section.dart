@@ -58,7 +58,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                         tag: 'FLAGSHIP SPOTLIGHT',
                         title: 'WeedGuard AI & Hydro IQ',
                         subtitle:
-                            'Production-grade AI and real-time Supabase systems engineered for precision agriculture and smart water intelligence.',
+                            'Production-grade AI and real-time cloud systems engineered for precision agriculture and smart water intelligence.',
                       ),
                       const SizedBox(height: 32),
                       GridView.builder(
@@ -306,7 +306,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         challenge:
             'Detecting subtle water-usage anomalies and presenting actionable conservation telemetry in real time.',
         impact:
-            'Centralizes usage analytics and automated leak alerts in a responsive Flutter + Supabase dashboard.',
+            'Centralizes usage analytics and automated leak alerts in a responsive Flutter + cloud dashboard.',
       );
     }
     if (p.slug.contains('phish')) {
