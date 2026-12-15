@@ -443,7 +443,7 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
     }
 
     if (!showWave) {
-      return buildStyledText('${text}_');
+      return buildStyledText(text);
     }
 
     return Wrap(
@@ -464,7 +464,6 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
             ],
           ),
         ),
-        buildStyledText('_'),
       ],
     );
   }
