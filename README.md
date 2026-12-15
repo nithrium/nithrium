@@ -6,7 +6,7 @@
 
 🌱 I'm currently learning ASM, CPP
 
-💬 Ask me about C, Python, Cybersecurity, Malware Analysis, Linux
+💬 Ask me about C, Dart, Cybersecurity, Malware Analysis, Kali Linux
 
 📫 Mail me [Here](https://mail.google.com/mail/?view=cm&to=nithrium.me@protonmail.com)
 
