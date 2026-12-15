@@ -4,10 +4,12 @@ import '../theme/app_theme.dart';
 
 class AnimatedPortfolioBackground extends StatefulWidget {
   final double scrollOffset;
+  final Offset pointerPosition;
 
   const AnimatedPortfolioBackground({
     super.key,
     this.scrollOffset = 0,
+    this.pointerPosition = Offset.zero,
   });
 
   @override
@@ -25,7 +27,7 @@ class _AnimatedPortfolioBackgroundState
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 22),
+      duration: const Duration(seconds: 26),
     )..repeat();
   }
 
@@ -37,103 +39,160 @@ class _AnimatedPortfolioBackgroundState
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final parallaxShift = -(widget.scrollOffset * 0.08).clamp(-160.0, 0.0);
+
     return RepaintBoundary(
       child: IgnorePointer(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            return CustomPaint(
-              painter: _BackdropPainter(
-                progress: _controller.value,
-                scrollOffset: widget.scrollOffset,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                gradient: isDark
+                    ? AppGradients.aurora
+                    : const LinearGradient(
+                        colors: [
+                          Color(0xFFF3F6FC),
+                          Color(0xFFE8EFFC),
+                          Color(0xFFF3F6FC),
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
               ),
-              size: Size.infinite,
-            );
-          },
+            ),
+            // Realistic Aurora Mountains Scenery with subtle parallax
+            Transform.translate(
+              offset: Offset(0, parallaxShift),
+              child: Opacity(
+                opacity: isDark ? 0.34 : 0.1,
+                child: Image.asset(
+                  'assets/images/aurora_backdrop.png',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+            // Subtle atmospheric gradient veil so text contrast stays high
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: isDark
+                      ? [
+                          AppColors.background.withValues(alpha: 0.45),
+                          AppColors.background.withValues(alpha: 0.72),
+                          AppColors.background.withValues(alpha: 0.92),
+                        ]
+                      : [
+                          AppColors.lightBackground.withValues(alpha: 0.78),
+                          AppColors.lightBackground.withValues(alpha: 0.9),
+                          AppColors.lightBackground.withValues(alpha: 0.96),
+                        ],
+                ),
+              ),
+            ),
+            // 60 FPS Aurora rays, stars, particles & cursor glow
+            AnimatedBuilder(
+              animation: _controller,
+              builder: (context, _) {
+                return CustomPaint(
+                  painter: _CinematicBackdropPainter(
+                    progress: _controller.value,
+                    scrollOffset: widget.scrollOffset,
+                    pointer: widget.pointerPosition,
+                    isDark: isDark,
+                  ),
+                  size: Size.infinite,
+                );
+              },
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _BackdropPainter extends CustomPainter {
+class _CinematicBackdropPainter extends CustomPainter {
   final double progress;
   final double scrollOffset;
+  final Offset pointer;
+  final bool isDark;
 
-  const _BackdropPainter({
+  const _CinematicBackdropPainter({
     required this.progress,
     required this.scrollOffset,
+    required this.pointer,
+    required this.isDark,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()..color = AppColors.background,
-    );
-
-    // Subtle parallax grid
-    final gridPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.035)
-      ..strokeWidth = 1;
-    const step = 48.0;
-    final yShift = (scrollOffset * 0.12) % step;
-    for (double x = 0; x < size.width; x += step) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), gridPaint);
-    }
-    for (double y = -yShift; y < size.height; y += step) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
-    }
-
-    // Moving glowing gradient blobs
     final angle = progress * 2 * math.pi;
+
+    // Subtle moving aurora light rays
     _drawGlow(
       canvas,
       Offset(
-        size.width * (0.2 + 0.08 * math.cos(angle)),
-        size.height * (0.22 + 0.07 * math.sin(angle)),
+        size.width * (0.18 + 0.08 * math.cos(angle)),
+        size.height * (0.2 + 0.06 * math.sin(angle)),
       ),
-      size.shortestSide * 0.48,
-      AppColors.primary.withValues(alpha: 0.22),
+      size.shortestSide * 0.52,
+      AppColors.primary.withValues(alpha: isDark ? 0.2 : 0.08),
     );
     _drawGlow(
       canvas,
       Offset(
         size.width * (0.82 + 0.07 * math.sin(angle)),
-        size.height * (0.3 + 0.09 * math.cos(angle)),
+        size.height * (0.28 + 0.08 * math.cos(angle)),
       ),
-      size.shortestSide * 0.44,
-      AppColors.secondary.withValues(alpha: 0.18),
+      size.shortestSide * 0.48,
+      AppColors.secondary.withValues(alpha: isDark ? 0.16 : 0.06),
     );
     _drawGlow(
       canvas,
       Offset(
-        size.width * (0.52 + 0.09 * math.cos(angle + 1.8)),
-        size.height * (0.82 + 0.06 * math.sin(angle + 1.8)),
+        size.width * (0.5 + 0.08 * math.cos(angle + 1.9)),
+        size.height * (0.78 + 0.06 * math.sin(angle + 1.9)),
       ),
-      size.shortestSide * 0.42,
-      AppColors.accent.withValues(alpha: 0.14),
+      size.shortestSide * 0.45,
+      AppColors.accent.withValues(alpha: isDark ? 0.14 : 0.05),
     );
 
-    // Floating micro-particles
-    final particlePaint = Paint()..style = PaintingStyle.fill;
-    for (int i = 0; i < 28; i++) {
+    // Subtle cursor follower ambient light
+    if (pointer != Offset.zero) {
+      _drawGlow(
+        canvas,
+        pointer,
+        220,
+        AppColors.sky.withValues(alpha: isDark ? 0.09 : 0.06),
+      );
+    }
+
+    // Stars & floating particles
+    final starPaint = Paint()..style = PaintingStyle.fill;
+    for (int i = 0; i < 34; i++) {
       final seed = i * 1.618;
       final px = ((math.sin(seed * 7.3) * 0.5 + 0.5) * size.width +
-              math.cos(angle + seed) * 18) %
+              math.cos(angle + seed) * 14) %
           size.width;
       final py = ((math.cos(seed * 4.9) * 0.5 + 0.5) * size.height +
-              math.sin(angle + seed) * 22) %
+              math.sin(angle + seed) * 18 -
+              (scrollOffset * 0.03)) %
           size.height;
-      final alpha = 0.18 + 0.25 * (0.5 + 0.5 * math.sin(angle * 2 + seed));
-      particlePaint.color = (i % 3 == 0
-              ? AppColors.accent
+      final alpha = (isDark ? 0.22 : 0.14) +
+          0.24 * (0.5 + 0.5 * math.sin(angle * 2 + seed));
+      starPaint.color = (i % 3 == 0
+              ? AppColors.sky
               : i % 2 == 0
                   ? AppColors.secondary
-                  : AppColors.primary)
+                  : AppColors.accent)
           .withValues(alpha: alpha);
-      canvas.drawCircle(Offset(px, py), (i % 3) + 1.2, particlePaint);
+      canvas.drawCircle(Offset(px, py), (i % 3) * 0.7 + 1.0, starPaint);
     }
   }
 
@@ -146,7 +205,9 @@ class _BackdropPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _BackdropPainter oldDelegate) =>
+  bool shouldRepaint(covariant _CinematicBackdropPainter oldDelegate) =>
       oldDelegate.progress != progress ||
-      oldDelegate.scrollOffset != scrollOffset;
+      oldDelegate.scrollOffset != scrollOffset ||
+      oldDelegate.pointer != pointer ||
+      oldDelegate.isDark != isDark;
 }

@@ -28,6 +28,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment:
           centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -37,47 +38,38 @@ class SectionHeader extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                AppColors.primary.withValues(alpha: 0.18),
-                AppColors.secondary.withValues(alpha: 0.14),
+                AppColors.primary.withValues(alpha: isDark ? 0.22 : 0.12),
+                AppColors.secondary.withValues(alpha: isDark ? 0.16 : 0.1),
               ],
             ),
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.45),
+              color: AppColors.accent.withValues(alpha: 0.45),
             ),
           ),
           child: Text(
             tag,
             style: AppTheme.mono(
-              fontSize: 12,
+              fontSize: 11.5,
               fontWeight: FontWeight.w600,
-              color: AppColors.accent,
+              color: isDark ? AppColors.sky : AppColors.primary,
             ),
           ),
         ),
-        const SizedBox(height: 16),
-        ShaderMask(
-          shaderCallback: (bounds) => const LinearGradient(
-            colors: [AppColors.textPrimary, Color(0xFFCBD5E1)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ).createShader(bounds),
-          child: Text(
-            title,
-            textAlign: centered ? TextAlign.center : TextAlign.start,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+        const SizedBox(height: 14),
+        Text(
+          title,
+          textAlign: centered ? TextAlign.center : TextAlign.start,
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
         if (subtitle != null && subtitle!.isNotEmpty) ...[
           const SizedBox(height: 10),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 680),
+            constraints: const BoxConstraints(maxWidth: 720),
             child: Text(
               subtitle!,
               textAlign: centered ? TextAlign.center : TextAlign.start,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
         ],
@@ -98,16 +90,20 @@ class TechBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withValues(alpha: isDark ? 0.12 : 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
+        border: Border.all(color: color.withValues(alpha: 0.32)),
       ),
       child: Text(
         label,
-        style: AppTheme.mono(fontSize: 11.5, color: color),
+        style: AppTheme.mono(
+          fontSize: 11.5,
+          color: isDark ? color : color.withValues(alpha: 0.9),
+        ),
       ),
     );
   }
@@ -135,12 +131,15 @@ class GlassHoverCard extends StatefulWidget {
 
 class _GlassHoverCardState extends State<GlassHoverCard> {
   bool _hovered = false;
-  Offset _pointer = Offset.zero;
+  Offset _pointer = const Offset(0.5, 0.5);
 
   @override
   Widget build(BuildContext context) {
-    final tiltX = widget.enableTilt && _hovered ? (_pointer.dy - 0.5) * 0.08 : 0.0;
-    final tiltY = widget.enableTilt && _hovered ? -(_pointer.dx - 0.5) * 0.08 : 0.0;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tiltX =
+        widget.enableTilt && _hovered ? (_pointer.dy - 0.5) * 0.08 : 0.0;
+    final tiltY =
+        widget.enableTilt && _hovered ? -(_pointer.dx - 0.5) * 0.08 : 0.0;
 
     return MouseRegion(
       cursor:
@@ -174,41 +173,51 @@ class _GlassHoverCardState extends State<GlassHoverCard> {
             ..rotateX(tiltX)
             ..rotateY(tiltY),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(22),
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+              filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
                   onTap: widget.onTap,
-                  borderRadius: BorderRadius.circular(20),
-                  splashColor: widget.glowColor.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(22),
+                  splashColor: widget.glowColor.withValues(alpha: 0.16),
                   highlightColor: widget.glowColor.withValues(alpha: 0.06),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 220),
                     padding: widget.padding,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [
-                          AppColors.card.withValues(alpha: _hovered ? 0.92 : 0.78),
-                          AppColors.surface.withValues(alpha: 0.85),
-                        ],
+                        colors: isDark
+                            ? [
+                                AppColors.card
+                                    .withValues(alpha: _hovered ? 0.88 : 0.72),
+                                AppColors.surface.withValues(alpha: 0.82),
+                              ]
+                            : [
+                                Colors.white
+                                    .withValues(alpha: _hovered ? 0.96 : 0.84),
+                                AppColors.lightCard.withValues(alpha: 0.72),
+                              ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(22),
                       border: Border.all(
                         color: _hovered
-                            ? widget.glowColor.withValues(alpha: 0.65)
-                            : AppColors.glassBorder,
+                            ? widget.glowColor.withValues(alpha: 0.72)
+                            : (isDark
+                                ? AppColors.glassBorder
+                                : AppColors.lightBorder),
                         width: 1.2,
                       ),
                       boxShadow: [
                         BoxShadow(
                           color: _hovered
-                              ? widget.glowColor.withValues(alpha: 0.22)
-                              : Colors.black.withValues(alpha: 0.35),
-                          blurRadius: _hovered ? 32 : 18,
+                              ? widget.glowColor.withValues(alpha: 0.24)
+                              : Colors.black
+                                  .withValues(alpha: isDark ? 0.34 : 0.07),
+                          blurRadius: _hovered ? 34 : 18,
                           offset: Offset(0, _hovered ? 12 : 6),
                         ),
                       ],
@@ -245,79 +254,101 @@ class GradientButton extends StatefulWidget {
 
 class _GradientButtonState extends State<GradientButton> {
   bool _hovered = false;
+  Offset _magnetic = Offset.zero;
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = widget.outlined
+        ? (isDark ? AppColors.textPrimary : AppColors.lightTextPrimary)
+        : Colors.white;
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedScale(
-        scale: _hovered ? 1.035 : 1.0,
-        duration: const Duration(milliseconds: 180),
-        curve: Curves.easeOut,
-        child: AnimatedContainer(
+      onExit: (_) => setState(() {
+        _hovered = false;
+        _magnetic = Offset.zero;
+      }),
+      onHover: (event) {
+        final box = context.findRenderObject() as RenderBox?;
+        if (box != null && box.size.width > 0 && box.size.height > 0) {
+          final dx = (event.localPosition.dx / box.size.width - 0.5) * 6;
+          final dy = (event.localPosition.dy / box.size.height - 0.5) * 4;
+          setState(() => _magnetic = Offset(dx, dy));
+        }
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        transform: Matrix4.translationValues(_magnetic.dx, _magnetic.dy, 0),
+        child: AnimatedScale(
+          scale: _hovered ? 1.04 : 1.0,
           duration: const Duration(milliseconds: 180),
-          decoration: BoxDecoration(
-            gradient: widget.outlined ? null : AppGradients.button,
-            color: widget.outlined
-                ? AppColors.card.withValues(alpha: _hovered ? 0.9 : 0.65)
-                : null,
-            borderRadius: BorderRadius.circular(14),
-            border: widget.outlined
-                ? Border.all(
-                    color: _hovered
-                        ? AppColors.accent.withValues(alpha: 0.75)
-                        : AppColors.glassBorder,
-                    width: 1.2,
-                  )
-                : null,
-            boxShadow: _hovered
-                ? [
-                    BoxShadow(
-                      color: (widget.outlined
-                              ? AppColors.accent
-                              : AppColors.primary)
-                          .withValues(alpha: 0.38),
-                      blurRadius: 24,
-                      offset: const Offset(0, 8),
-                    ),
-                  ]
-                : [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: widget.onPressed,
+          curve: Curves.easeOut,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            decoration: BoxDecoration(
+              gradient: widget.outlined ? null : AppGradients.button,
+              color: widget.outlined
+                  ? (isDark
+                      ? AppColors.card.withValues(alpha: _hovered ? 0.92 : 0.65)
+                      : Colors.white.withValues(alpha: 0.9))
+                  : null,
               borderRadius: BorderRadius.circular(14),
-              splashColor: Colors.white.withValues(alpha: 0.2),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      widget.icon,
-                      size: 18,
-                      color: AppColors.textPrimary,
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      widget.label,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14.5,
+              border: widget.outlined
+                  ? Border.all(
+                      color: _hovered
+                          ? AppColors.accent.withValues(alpha: 0.8)
+                          : (isDark
+                              ? AppColors.glassBorder
+                              : AppColors.lightBorder),
+                      width: 1.3,
+                    )
+                  : null,
+              boxShadow: _hovered
+                  ? [
+                      BoxShadow(
+                        color: (widget.outlined
+                                ? AppColors.accent
+                                : AppColors.primary)
+                            .withValues(alpha: 0.42),
+                        blurRadius: 26,
+                        offset: const Offset(0, 8),
                       ),
-                    ),
-                  ],
+                    ]
+                  : [
+                      BoxShadow(
+                        color: Colors.black
+                            .withValues(alpha: isDark ? 0.28 : 0.08),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: widget.onPressed,
+                borderRadius: BorderRadius.circular(14),
+                splashColor: Colors.white.withValues(alpha: 0.22),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(widget.icon, size: 18, color: textColor),
+                      const SizedBox(width: 10),
+                      Text(
+                        widget.label,
+                        style: TextStyle(
+                          color: textColor,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14.5,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -396,7 +427,7 @@ class _TerminalTypingTextState extends State<TerminalTypingText> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(milliseconds: 65), _tick);
+    _timer = Timer.periodic(const Duration(milliseconds: 60), _tick);
   }
 
   void _tick(Timer timer) {

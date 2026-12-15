@@ -57,7 +57,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                         tag: 'FLAGSHIP SPOTLIGHT',
                         title: 'WeedGuard AI & Hydro IQ',
                         subtitle:
-                            'High-impact AI and real-time Supabase systems built for precision agriculture and smart water intelligence.',
+                            'Production-grade AI and real-time Supabase systems engineered for precision agriculture and smart water intelligence.',
                       ),
                       const SizedBox(height: 32),
                       GridView.builder(
@@ -67,13 +67,13 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                           crossAxisCount: isWide ? 2 : 1,
                           crossAxisSpacing: 24,
                           mainAxisSpacing: 24,
-                          mainAxisExtent: isWide ? 430 : 450,
+                          mainAxisExtent: isWide ? 450 : 465,
                         ),
                         itemCount: flagship.length,
                         itemBuilder: (context, index) => _ProjectCard(
                           project: flagship[index],
                           isFlagship: true,
-                          onTap: () => _showProjectDialog(flagship[index]),
+                          onTap: () => _showCaseStudyDialog(flagship[index]),
                         ),
                       ),
                     ],
@@ -98,7 +98,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                       tag: 'ENGINEERING PORTFOLIO',
                       title: 'Featured GitHub Builds',
                       subtitle:
-                          'Filterable showcase across AI, Cybersecurity, Flutter, Python, and Full-Stack Web.',
+                          'Click any project to inspect its case study, architecture highlights, and source repository.',
                     ),
                     const SizedBox(height: 24),
                     Wrap(
@@ -110,9 +110,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                           label: Text(cat),
                           selected: selected,
                           selectedColor:
-                              AppColors.primary.withValues(alpha: 0.28),
-                          backgroundColor:
-                              AppColors.card.withValues(alpha: 0.8),
+                              AppColors.primary.withValues(alpha: 0.26),
                           side: BorderSide(
                             color: selected
                                 ? AppColors.accent
@@ -120,8 +118,8 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                           ),
                           labelStyle: TextStyle(
                             color: selected
-                                ? AppColors.textPrimary
-                                : AppColors.textMuted,
+                                ? AppColors.sky
+                                : Theme.of(context).textTheme.bodyMedium?.color,
                             fontWeight: FontWeight.w600,
                           ),
                           onSelected: (_) =>
@@ -140,13 +138,13 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                           crossAxisCount: gridCols,
                           crossAxisSpacing: 20,
                           mainAxisSpacing: 20,
-                          mainAxisExtent: 350,
+                          mainAxisExtent: 360,
                         ),
                         itemCount: filtered.length,
                         itemBuilder: (context, index) => _ProjectCard(
                           project: filtered[index],
                           isFlagship: false,
-                          onTap: () => _showProjectDialog(filtered[index]),
+                          onTap: () => _showCaseStudyDialog(filtered[index]),
                         ),
                       ),
                     ),
@@ -160,17 +158,18 @@ class _ProjectsSectionState extends State<ProjectsSection> {
     );
   }
 
-  void _showProjectDialog(ProjectItem p) {
+  void _showCaseStudyDialog(ProjectItem p) {
+    final caseStudy = _caseStudyMeta(p);
     showGeneralDialog<void>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Project Details',
+      barrierLabel: 'Project Case Study',
       transitionDuration: const Duration(milliseconds: 260),
       pageBuilder: (ctx, _, __) => Center(
         child: Material(
           color: Colors.transparent,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 580, maxHeight: 680),
+            constraints: const BoxConstraints(maxWidth: 660, maxHeight: 720),
             child: GlassHoverCard(
               glowColor: AppColors.accent,
               padding: const EdgeInsets.all(28),
@@ -182,7 +181,9 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                     Row(
                       children: [
                         TechBadge(
-                          label: p.isFlagship ? 'FLAGSHIP • ${p.category}' : p.category,
+                          label: p.isFlagship
+                              ? 'FLAGSHIP • ${p.category}'
+                              : p.category,
                           color: AppColors.accent,
                         ),
                         const Spacer(),
@@ -200,12 +201,26 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                         p.tagline,
                         style: AppTheme.mono(
                           fontSize: 13,
-                          color: AppColors.secondary,
+                          color: AppColors.sky,
                         ),
                       ),
                     ],
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 18),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        _MetaPill('Role', caseStudy.role),
+                        _MetaPill('Duration', caseStudy.duration),
+                        _MetaPill('Category', p.category),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
                     Text(p.description, style: Theme.of(ctx).textTheme.bodyLarge),
+                    const SizedBox(height: 16),
+                    _CaseBlock('Challenge', caseStudy.challenge, AppColors.warmHighlight),
+                    const SizedBox(height: 12),
+                    _CaseBlock('Impact', caseStudy.impact, AppColors.success),
                     if (p.highlights.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       ...p.highlights.map(
@@ -271,6 +286,117 @@ class _ProjectsSectionState extends State<ProjectsSection> {
       ),
     );
   }
+
+  _CaseStudyMeta _caseStudyMeta(ProjectItem p) {
+    if (p.slug.contains('weed')) {
+      return const _CaseStudyMeta(
+        role: 'Lead Mobile & AI Engineer',
+        duration: '2025 – Present',
+        challenge:
+            'Accurate real-time crop vs. weed distinction across variable field lighting on mobile devices.',
+        impact:
+            'Enables targeted spot-treatment recommendations, reducing unnecessary herbicide usage.',
+      );
+    }
+    if (p.slug.contains('hydro')) {
+      return const _CaseStudyMeta(
+        role: 'Full-Stack & Telemetry Architect',
+        duration: '2025 – Present',
+        challenge:
+            'Detecting subtle water-usage anomalies and presenting actionable conservation telemetry in real time.',
+        impact:
+            'Centralizes usage analytics and automated leak alerts in a responsive Flutter + Supabase dashboard.',
+      );
+    }
+    if (p.slug.contains('phish')) {
+      return const _CaseStudyMeta(
+        role: 'Security Engineer',
+        duration: '2025',
+        challenge:
+            'Evaluating deceptive URLs and obfuscated redirects quickly on mobile.',
+        impact:
+            'Surfaces phishing risk indicators before users open malicious links.',
+      );
+    }
+    return _CaseStudyMeta(
+      role: 'Creator & Full-Stack Engineer',
+      duration: '2025 – 2026',
+      challenge:
+          'Designing a fast, maintainable architecture with clean UX across devices.',
+      impact:
+          'Shipped as open-source on GitHub with modular ${p.category} components.',
+    );
+  }
+}
+
+class _CaseStudyMeta {
+  final String role;
+  final String duration;
+  final String challenge;
+  final String impact;
+
+  const _CaseStudyMeta({
+    required this.role,
+    required this.duration,
+    required this.challenge,
+    required this.impact,
+  });
+}
+
+class _MetaPill extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _MetaPill(this.label, this.value);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.glassBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: AppTheme.mono(fontSize: 10.5, color: AppColors.textMuted)),
+          const SizedBox(height: 2),
+          Text(value, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+        ],
+      ),
+    );
+  }
+}
+
+class _CaseBlock extends StatelessWidget {
+  final String title;
+  final String body;
+  final Color color;
+
+  const _CaseBlock(this.title, this.body, this.color);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: AppTheme.mono(fontSize: 11.5, color: color)),
+          const SizedBox(height: 4),
+          Text(body, style: Theme.of(context).textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
 }
 
 class _ProjectCard extends StatelessWidget {
@@ -295,15 +421,15 @@ class _ProjectCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Visual header / project preview banner
+          // Animated mockup header
           Container(
-            height: isFlagship ? 148 : 112,
+            height: isFlagship ? 162 : 118,
             width: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
                   accent.withValues(alpha: 0.34),
-                  AppColors.secondary.withValues(alpha: 0.22),
+                  AppColors.secondary.withValues(alpha: 0.24),
                   AppColors.surface,
                 ],
                 begin: Alignment.topLeft,
@@ -320,15 +446,26 @@ class _ProjectCard extends StatelessWidget {
                       errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                     ),
                   ),
-                Positioned.fill(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          AppColors.card.withValues(alpha: 0.85),
+                // Subtle UI mockup lines
+                Positioned(
+                  right: 18,
+                  bottom: 14,
+                  child: Opacity(
+                    opacity: 0.25,
+                    child: Container(
+                      width: isFlagship ? 140 : 100,
+                      height: isFlagship ? 64 : 46,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: Colors.white),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(height: 6, width: 48, color: Colors.white),
+                          const SizedBox(height: 6),
+                          Container(height: 4, width: 76, color: Colors.white),
                         ],
                       ),
                     ),
@@ -342,7 +479,7 @@ class _ProjectCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: AppColors.background.withValues(alpha: 0.72),
+                          color: AppColors.background.withValues(alpha: 0.78),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: accent.withValues(alpha: 0.45),
@@ -367,7 +504,7 @@ class _ProjectCard extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -415,13 +552,13 @@ class _ProjectCard extends StatelessWidget {
                         const SizedBox(width: 12),
                         _CardActionLink(
                           icon: Icons.open_in_new_rounded,
-                          label: 'Live Demo',
+                          label: 'Live Preview',
                           onTap: () => launchExternalUrl(project.liveUrl),
                         ),
                       ],
                       const Spacer(),
                       Text(
-                        'Details →',
+                        'Case Study →',
                         style: AppTheme.mono(fontSize: 11.5, color: accent),
                       ),
                     ],
@@ -436,7 +573,7 @@ class _ProjectCard extends StatelessWidget {
   }
 
   Color _accentForCategory(String category, String slug) {
-    if (slug.contains('hydro')) return AppColors.accent;
+    if (slug.contains('hydro')) return AppColors.sky;
     if (slug.contains('weed')) return AppColors.success;
     switch (category.toLowerCase()) {
       case 'cybersecurity':
@@ -480,14 +617,14 @@ class _CardActionLink extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14, color: AppColors.textSecondary),
+            Icon(icon, size: 14, color: AppColors.sky),
             const SizedBox(width: 5),
             Text(
               label,
               style: const TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textSecondary,
+                color: AppColors.sky,
               ),
             ),
           ],

@@ -14,6 +14,9 @@ class FloatingNavbar extends StatelessWidget {
   final List<NavSectionItem> items;
   final String activeSection;
   final double scrollProgress;
+  final bool isScrolled;
+  final bool isDarkMode;
+  final VoidCallback onToggleTheme;
   final ValueChanged<String> onSelectSection;
   final VoidCallback onAdminTap;
 
@@ -23,34 +26,47 @@ class FloatingNavbar extends StatelessWidget {
     required this.items,
     required this.activeSection,
     required this.scrollProgress,
+    required this.isScrolled,
+    required this.isDarkMode,
+    required this.onToggleTheme,
     required this.onSelectSection,
     required this.onAdminTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isWide = MediaQuery.of(context).size.width >= 920;
+    final isWide = MediaQuery.of(context).size.width >= 960;
 
     return SafeArea(
       bottom: false,
       child: ClipRect(
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-          child: Container(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: AppColors.background.withValues(alpha: 0.78),
-              border: const Border(
-                bottom: BorderSide(color: AppColors.glassBorder, width: 1),
+              color: (isDarkMode
+                      ? AppColors.background
+                      : AppColors.lightSurface)
+                  .withValues(alpha: isScrolled ? 0.88 : 0.68),
+              border: Border(
+                bottom: BorderSide(
+                  color: isDarkMode
+                      ? AppColors.glassBorder
+                      : AppColors.lightBorder,
+                  width: 1,
+                ),
               ),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Padding(
+                AnimatedPadding(
+                  duration: const Duration(milliseconds: 220),
                   padding: EdgeInsets.symmetric(
                     horizontal: isWide ? 36 : 18,
-                    vertical: 12,
+                    vertical: isScrolled ? 8 : 13,
                   ),
                   child: Row(
                     children: [
@@ -66,19 +82,21 @@ class FloatingNavbar extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(11),
                                 child: Image.asset(
                                   'assets/images/logo.png',
-                                  width: 46,
-                                  height: 46,
+                                  width: isScrolled ? 40 : 46,
+                                  height: isScrolled ? 40 : 46,
                                   fit: BoxFit.cover,
                                 ),
                               ),
                               const SizedBox(width: 12),
                               Text(
                                 handle,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w800,
-                                  letterSpacing: -0.3,
-                                  color: AppColors.textPrimary,
+                                  letterSpacing: -0.4,
+                                  color: isDarkMode
+                                      ? AppColors.textPrimary
+                                      : AppColors.lightTextPrimary,
                                 ),
                               ),
                             ],
@@ -91,20 +109,55 @@ class FloatingNavbar extends StatelessWidget {
                           (item) => _NavLink(
                             label: item.label,
                             isActive: activeSection == item.id,
+                            isDarkMode: isDarkMode,
                             onTap: () => onSelectSection(item.id),
                           ),
                         ),
-                        const SizedBox(width: 12),
-                        _AdminButton(onTap: onAdminTap),
-                      ] else
+                        const SizedBox(width: 8),
+                        IconButton(
+                          tooltip: isDarkMode
+                              ? 'Switch to Light Theme'
+                              : 'Switch to Dark Theme',
+                          onPressed: onToggleTheme,
+                          icon: Icon(
+                            isDarkMode
+                                ? Icons.light_mode_rounded
+                                : Icons.dark_mode_rounded,
+                            size: 20,
+                            color: isDarkMode
+                                ? AppColors.sky
+                                : AppColors.primary,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        _AdminButton(
+                          isDarkMode: isDarkMode,
+                          onTap: onAdminTap,
+                        ),
+                      ] else ...[
+                        IconButton(
+                          tooltip: isDarkMode
+                              ? 'Switch to Light Theme'
+                              : 'Switch to Dark Theme',
+                          onPressed: onToggleTheme,
+                          icon: Icon(
+                            isDarkMode
+                                ? Icons.light_mode_rounded
+                                : Icons.dark_mode_rounded,
+                            size: 20,
+                          ),
+                        ),
                         IconButton(
                           tooltip: 'Open Navigation Menu',
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.menu_rounded,
-                            color: AppColors.textPrimary,
+                            color: isDarkMode
+                                ? AppColors.textPrimary
+                                : AppColors.lightTextPrimary,
                           ),
                           onPressed: () => _openMobileMenu(context),
                         ),
+                      ],
                     ],
                   ),
                 ),
@@ -135,11 +188,16 @@ class FloatingNavbar extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: AppColors.card.withValues(alpha: 0.94),
+              color: (isDarkMode ? AppColors.card : AppColors.lightSurface)
+                  .withValues(alpha: 0.94),
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(24)),
-              border: const Border(
-                top: BorderSide(color: AppColors.glassBorder),
+              border: Border(
+                top: BorderSide(
+                  color: isDarkMode
+                      ? AppColors.glassBorder
+                      : AppColors.lightBorder,
+                ),
               ),
             ),
             child: Column(
@@ -153,7 +211,9 @@ class FloatingNavbar extends StatelessWidget {
                       style: TextStyle(
                         color: activeSection == item.id
                             ? AppColors.accent
-                            : AppColors.textPrimary,
+                            : (isDarkMode
+                                ? AppColors.textPrimary
+                                : AppColors.lightTextPrimary),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -167,10 +227,12 @@ class FloatingNavbar extends StatelessWidget {
                     },
                   ),
                 ),
-                const Divider(color: AppColors.cardBorder),
+                const Divider(),
                 ListTile(
-                  leading: const Icon(Icons.admin_panel_settings_outlined,
-                      color: AppColors.secondary),
+                  leading: const Icon(
+                    Icons.admin_panel_settings_outlined,
+                    color: AppColors.secondary,
+                  ),
                   title: const Text('Admin Portal'),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -189,11 +251,13 @@ class FloatingNavbar extends StatelessWidget {
 class _NavLink extends StatefulWidget {
   final String label;
   final bool isActive;
+  final bool isDarkMode;
   final VoidCallback onTap;
 
   const _NavLink({
     required this.label,
     required this.isActive,
+    required this.isDarkMode,
     required this.onTap,
   });
 
@@ -207,6 +271,11 @@ class _NavLinkState extends State<_NavLink> {
   @override
   Widget build(BuildContext context) {
     final highlighted = widget.isActive || _hovered;
+    final activeText =
+        widget.isDarkMode ? AppColors.textPrimary : AppColors.lightTextPrimary;
+    final mutedText =
+        widget.isDarkMode ? AppColors.textMuted : AppColors.lightTextMuted;
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
@@ -214,16 +283,14 @@ class _NavLinkState extends State<_NavLink> {
       child: GestureDetector(
         onTap: widget.onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 widget.label,
                 style: TextStyle(
-                  color: highlighted
-                      ? AppColors.textPrimary
-                      : AppColors.textMuted,
+                  color: highlighted ? activeText : mutedText,
                   fontWeight:
                       widget.isActive ? FontWeight.w700 : FontWeight.w500,
                   fontSize: 14,
@@ -248,9 +315,13 @@ class _NavLinkState extends State<_NavLink> {
 }
 
 class _AdminButton extends StatefulWidget {
+  final bool isDarkMode;
   final VoidCallback onTap;
 
-  const _AdminButton({required this.onTap});
+  const _AdminButton({
+    required this.isDarkMode,
+    required this.onTap,
+  });
 
   @override
   State<_AdminButton> createState() => _AdminButtonState();
@@ -261,6 +332,9 @@ class _AdminButtonState extends State<_AdminButton> {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = _hovered || widget.isDarkMode
+        ? Colors.white
+        : AppColors.lightTextPrimary;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
@@ -273,23 +347,31 @@ class _AdminButtonState extends State<_AdminButton> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
             gradient: _hovered ? AppGradients.button : null,
-            color: _hovered ? null : AppColors.surface.withValues(alpha: 0.8),
+            color: _hovered
+                ? null
+                : (widget.isDarkMode
+                    ? AppColors.surface.withValues(alpha: 0.8)
+                    : Colors.white),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: _hovered ? AppColors.secondary : AppColors.glassBorder,
+              color: _hovered
+                  ? AppColors.secondary
+                  : (widget.isDarkMode
+                      ? AppColors.glassBorder
+                      : AppColors.lightBorder),
             ),
           ),
-          child: const Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.lock_outline, size: 15, color: AppColors.textPrimary),
-              SizedBox(width: 6),
+              Icon(Icons.lock_outline, size: 15, color: textColor),
+              const SizedBox(width: 6),
               Text(
                 'Admin',
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: textColor,
                 ),
               ),
             ],

@@ -40,7 +40,7 @@ class CertificatesSection extends StatelessWidget {
       summary:
           'Production Flutter UI/UX, state management, responsive web layouts, and Supabase Postgres/Auth integration.',
       icon: Icons.flutter_dash_rounded,
-      color: AppColors.accent,
+      color: AppColors.sky,
     ),
     CertificateItem(
       title: 'OpenEnv Hackathon — RL Agent Environment',
@@ -56,7 +56,7 @@ class CertificatesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final cols = width >= 1020 ? 3 : (width >= 680 ? 2 : 1);
+    final isWide = width >= 920;
 
     return RevealSection(
       delayMs: 140,
@@ -72,74 +72,94 @@ class CertificatesSection extends StatelessWidget {
                   tag: 'CERTIFICATIONS & CREDENTIALS',
                   title: 'Certificates & Recognition',
                   subtitle:
-                      'Verified learning milestones across cybersecurity, Flutter engineering, and AI hackathons.',
+                      'Verified milestones across cybersecurity, Flutter engineering, and AI hackathons.',
                 ),
                 const SizedBox(height: 32),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: cols,
-                    crossAxisSpacing: 20,
-                    mainAxisSpacing: 20,
-                    mainAxisExtent: 255,
-                  ),
-                  itemCount: _items.length,
-                  itemBuilder: (context, index) {
-                    final cert = _items[index];
-                    return GlassHoverCard(
+                ..._items.map(
+                  (cert) => Padding(
+                    padding: const EdgeInsets.only(bottom: 18),
+                    child: GlassHoverCard(
+                      enableTilt: true,
                       glowColor: cert.color,
                       onTap: () => _showCertificatePopup(context, cert),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Flex(
+                        direction: isWide ? Axis.horizontal : Axis.vertical,
+                        crossAxisAlignment: isWide
+                            ? CrossAxisAlignment.center
+                            : CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(11),
-                                decoration: BoxDecoration(
-                                  color: cert.color.withValues(alpha: 0.14),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Icon(cert.icon, color: cert.color),
+                          Container(
+                            width: isWide ? 84 : 64,
+                            height: isWide ? 84 : 64,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  cert.color.withValues(alpha: 0.25),
+                                  cert.color.withValues(alpha: 0.08),
+                                ],
                               ),
-                              const Spacer(),
-                              TechBadge(label: cert.date, color: cert.color),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            cert.title,
-                            style: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: cert.color.withValues(alpha: 0.5),
+                              ),
                             ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                            child: Icon(
+                              cert.icon,
+                              color: cert.color,
+                              size: isWide ? 36 : 28,
+                            ),
                           ),
-                          const SizedBox(height: 6),
-                          Text(
-                            cert.organization,
-                            style: AppTheme.mono(
-                              fontSize: 12,
+                          SizedBox(
+                            width: isWide ? 24 : 0,
+                            height: isWide ? 0 : 16,
+                          ),
+                          Expanded(
+                            flex: isWide ? 1 : 0,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Wrap(
+                                  spacing: 10,
+                                  runSpacing: 6,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    TechBadge(
+                                      label: cert.date,
+                                      color: cert.color,
+                                    ),
+                                    Text(
+                                      cert.organization,
+                                      style: AppTheme.mono(
+                                        fontSize: 12,
+                                        color: cert.color,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  cert.title,
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  cert.summary,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (isWide) ...[
+                            const SizedBox(width: 20),
+                            TechBadge(
+                              label: 'Preview →',
                               color: cert.color,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const Spacer(),
-                          Text(
-                            'Click to preview credential →',
-                            style: AppTheme.mono(
-                              fontSize: 11.5,
-                              color: AppColors.textMuted,
-                            ),
-                          ),
+                          ],
                         ],
                       ),
-                    );
-                  },
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -159,7 +179,7 @@ class CertificatesSection extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
+            constraints: const BoxConstraints(maxWidth: 520),
             child: GlassHoverCard(
               glowColor: cert.color,
               padding: const EdgeInsets.all(28),
@@ -168,42 +188,36 @@ class CertificatesSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    height: 120,
+                    height: 124,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          cert.color.withValues(alpha: 0.25),
+                          cert.color.withValues(alpha: 0.28),
                           AppColors.surface,
                         ],
                       ),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: cert.color.withValues(alpha: 0.35),
+                        color: cert.color.withValues(alpha: 0.4),
                       ),
                     ),
                     child: Center(
-                      child: Icon(cert.icon, size: 52, color: cert.color),
+                      child: Icon(cert.icon, size: 54, color: cert.color),
                     ),
                   ),
                   const SizedBox(height: 18),
                   TechBadge(label: cert.date, color: cert.color),
                   const SizedBox(height: 10),
-                  Text(
-                    cert.title,
-                    style: Theme.of(ctx).textTheme.titleLarge,
-                  ),
+                  Text(cert.title, style: Theme.of(ctx).textTheme.titleLarge),
                   const SizedBox(height: 4),
                   Text(
                     cert.organization,
                     style: AppTheme.mono(fontSize: 12.5, color: cert.color),
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    cert.summary,
-                    style: Theme.of(ctx).textTheme.bodyLarge,
-                  ),
-                  const SizedBox(height: 20),
+                  Text(cert.summary, style: Theme.of(ctx).textTheme.bodyLarge),
+                  const SizedBox(height: 22),
                   Align(
                     alignment: Alignment.centerRight,
                     child: GradientButton(

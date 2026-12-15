@@ -12,7 +12,16 @@ import '../widgets/projects_section.dart';
 import '../widgets/skills_section.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final bool isDarkMode;
+  final VoidCallback onToggleTheme;
+
+  const HomePage({
+    super.key,
+    this.isDarkMode = true,
+    this.onToggleTheme = _noop,
+  });
+
+  static void _noop() {}
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -40,6 +49,7 @@ class _HomePageState extends State<HomePage> {
   double _scrollOffset = 0;
   double _scrollProgress = 0;
   String _activeSection = 'hero';
+  Offset _pointerPosition = Offset.zero;
 
   static const _navItems = [
     NavSectionItem(id: 'about', label: 'About'),
@@ -177,90 +187,109 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: FutureBuilder<PortfolioData>(
-        future: _futureData,
-        builder: (context, snapshot) {
-          final data = snapshot.data ??
-              PortfolioData(
-                profile: ProfileSettings.fallback(),
-                projects: ProjectItem.fallbackList(),
-                education: EducationItem.fallbackList(),
-                skills: SkillItem.fallbackList(),
-              );
+      body: MouseRegion(
+        onHover: (event) {
+          if ((event.position - _pointerPosition).distance > 12) {
+            setState(() => _pointerPosition = event.position);
+          }
+        },
+        child: FutureBuilder<PortfolioData>(
+          future: _futureData,
+          builder: (context, snapshot) {
+            final data = snapshot.data ??
+                PortfolioData(
+                  profile: ProfileSettings.fallback(),
+                  projects: ProjectItem.fallbackList(),
+                  education: EducationItem.fallbackList(),
+                  skills: SkillItem.fallbackList(),
+                );
 
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: AnimatedPortfolioBackground(scrollOffset: _scrollOffset),
-              ),
-              Positioned.fill(
-                child: SingleChildScrollView(
-                  controller: _scrollCtrl,
-                  child: Column(
-                    children: [
-                      Container(
-                        key: _heroKey,
-                        child: HeroSection(
-                          profile: data.profile,
-                          projectCount: data.projects.length,
-                          onExploreTap: () => _scrollToSection('flagship'),
-                          onContactTap: () => _scrollToSection('contact'),
-                        ),
-                      ),
-                      Container(
-                        key: _aboutKey,
-                        child: AboutTimelineSection(
-                          profile: data.profile,
-                          education: data.education,
-                          projectCount: data.projects.length,
-                        ),
-                      ),
-                      Container(
-                        key: _skillsKey,
-                        child: SkillsSection(skills: data.skills),
-                      ),
-                      ProjectsSection(
-                        projects: data.projects,
-                        flagshipKey: _flagshipKey,
-                        projectsKey: _projectsKey,
-                      ),
-                      Container(
-                        key: _certsKey,
-                        child: const CertificatesSection(),
-                      ),
-                      Container(
-                        key: _contactKey,
-                        child: ContactSection(
-                          profile: data.profile,
-                          nameCtrl: _nameCtrl,
-                          emailCtrl: _emailCtrl,
-                          subjectCtrl: _subjectCtrl,
-                          messageCtrl: _messageCtrl,
-                          sending: _sendingMessage,
-                          onSubmit: _submitContactForm,
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                    ],
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: AnimatedPortfolioBackground(
+                    scrollOffset: _scrollOffset,
+                    pointerPosition: _pointerPosition,
                   ),
                 ),
-              ),
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: FloatingNavbar(
-                  handle: data.profile.handle,
-                  items: _navItems,
-                  activeSection: _activeSection,
-                  scrollProgress: _scrollProgress,
-                  onSelectSection: _scrollToSection,
-                  onAdminTap: () => Navigator.of(context).pushNamed('/admin'),
+                Positioned.fill(
+                  child: SingleChildScrollView(
+                    controller: _scrollCtrl,
+                    child: Column(
+                      children: [
+                        Container(
+                          key: _heroKey,
+                          child: HeroSection(
+                            profile: data.profile,
+                            projectCount: data.projects.length,
+                            onExploreTap: () => _scrollToSection('flagship'),
+                            onContactTap: () => _scrollToSection('contact'),
+                          ),
+                        ),
+                        Container(
+                          key: _aboutKey,
+                          child: AboutTimelineSection(
+                            profile: data.profile,
+                            education: data.education,
+                            projectCount: data.projects.length,
+                          ),
+                        ),
+                        Container(
+                          key: _skillsKey,
+                          child: SkillsSection(skills: data.skills),
+                        ),
+                        ProjectsSection(
+                          projects: data.projects,
+                          flagshipKey: _flagshipKey,
+                          projectsKey: _projectsKey,
+                        ),
+                        Container(
+                          key: _certsKey,
+                          child: const CertificatesSection(),
+                        ),
+                        Container(
+                          key: _contactKey,
+                          child: ContactSection(
+                            profile: data.profile,
+                            nameCtrl: _nameCtrl,
+                            emailCtrl: _emailCtrl,
+                            subjectCtrl: _subjectCtrl,
+                            messageCtrl: _messageCtrl,
+                            sending: _sendingMessage,
+                            onSubmit: _submitContactForm,
+                          ),
+                        ),
+                        PortfolioFooter(
+                          profile: data.profile,
+                          onBackToTop: () => _scrollToSection('hero'),
+                          onAdminTap: () =>
+                              Navigator.of(context).pushNamed('/admin'),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ],
-          );
-        },
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: FloatingNavbar(
+                    handle: data.profile.handle,
+                    items: _navItems,
+                    activeSection: _activeSection,
+                    scrollProgress: _scrollProgress,
+                    isScrolled: _scrollOffset > 28,
+                    isDarkMode: widget.isDarkMode,
+                    onToggleTheme: widget.onToggleTheme,
+                    onSelectSection: _scrollToSection,
+                    onAdminTap: () =>
+                        Navigator.of(context).pushNamed('/admin'),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

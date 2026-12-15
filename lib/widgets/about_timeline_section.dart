@@ -17,8 +17,7 @@ class AboutTimelineSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final isWide = width >= 940;
+    final isWide = MediaQuery.of(context).size.width >= 940;
 
     return RevealSection(
       delayMs: 80,
@@ -34,7 +33,7 @@ class AboutTimelineSection extends StatelessWidget {
                   tag: 'ABOUT & TIMELINE',
                   title: 'Engineering Profile & Journey',
                   subtitle:
-                      'Computer Science undergraduate focused on ethical hacking, AI-powered mobile products, and resilient full-stack architecture.',
+                      'Computer Science undergraduate focused on ethical hacking, AI-powered mobile products, and resilient full-stack systems.',
                 ),
                 const SizedBox(height: 32),
                 Flex(
@@ -43,97 +42,62 @@ class AboutTimelineSection extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: isWide ? 5 : 0,
-                      child: Column(
-                        children: [
-                          GlassHoverCard(
-                            glowColor: AppColors.secondary,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                      child: GlassHoverCard(
+                        glowColor: AppColors.secondary,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
                               children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        gradient: AppGradients.button,
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: const Icon(
-                                        Icons.person_outline_rounded,
-                                        color: Colors.white,
-                                        size: 20,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Text(
-                                      'Career Objective',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleLarge,
-                                    ),
-                                  ],
+                                Container(
+                                  padding: const EdgeInsets.all(11),
+                                  decoration: BoxDecoration(
+                                    gradient: AppGradients.button,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.auto_awesome_rounded,
+                                    color: Colors.white,
+                                    size: 20,
+                                  ),
                                 ),
-                                const SizedBox(height: 16),
+                                const SizedBox(width: 12),
                                 Text(
-                                  profile.aboutText,
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-                                const SizedBox(height: 18),
-                                const Divider(color: AppColors.cardBorder),
-                                const SizedBox(height: 14),
-                                _highlightRow(
-                                  Icons.security_rounded,
-                                  'Security-First Mindset: Malware analysis, phishing detection & Linux tooling.',
-                                ),
-                                const SizedBox(height: 10),
-                                _highlightRow(
-                                  Icons.auto_awesome_rounded,
-                                  'Applied AI Builder: Precision agriculture (WeedGuard AI) & water telemetry (Hydro IQ).',
-                                ),
-                                const SizedBox(height: 10),
-                                _highlightRow(
-                                  Icons.devices_rounded,
-                                  'Cross-Platform Craft: High-performance Flutter Mobile & Web + Supabase.',
+                                  'Engineering Philosophy',
+                                  style: Theme.of(context).textTheme.titleLarge,
                                 ),
                               ],
                             ),
-                          ),
-                          const SizedBox(height: 20),
-                          GridView.count(
-                            crossAxisCount: 2,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            crossAxisSpacing: 16,
-                            mainAxisSpacing: 16,
-                            childAspectRatio: 1.55,
-                            children: [
-                              _AnimatedStatCard(
-                                target: projectCount,
-                                suffix: '+',
-                                label: 'Featured Builds',
-                                color: AppColors.primary,
-                              ),
-                              const _AnimatedStatCard(
-                                target: 2,
-                                suffix: '',
-                                label: 'Flagship AI Systems',
-                                color: AppColors.accent,
-                              ),
-                              const _AnimatedStatCard(
-                                target: 14,
-                                suffix: '+',
-                                label: 'GitHub Repos',
-                                color: AppColors.secondary,
-                              ),
-                              const _AnimatedStatCard(
-                                target: 60,
-                                suffix: ' FPS',
-                                label: 'Flutter Web UI',
-                                color: AppColors.success,
-                              ),
-                            ],
-                          ),
-                        ],
+                            const SizedBox(height: 18),
+                            Text(
+                              profile.aboutText,
+                              style: Theme.of(context).textTheme.bodyLarge,
+                            ),
+                            const SizedBox(height: 22),
+                            const Divider(color: AppColors.cardBorder),
+                            const SizedBox(height: 16),
+                            _highlightRow(
+                              context,
+                              Icons.security_rounded,
+                              'Security-First Architecture: Malware analysis, URL threat heuristics & Linux systems.',
+                              AppColors.success,
+                            ),
+                            const SizedBox(height: 12),
+                            _highlightRow(
+                              context,
+                              Icons.biotech_rounded,
+                              'Applied AI Products: Precision agriculture (WeedGuard AI) & water telemetry (Hydro IQ).',
+                              AppColors.sky,
+                            ),
+                            const SizedBox(height: 12),
+                            _highlightRow(
+                              context,
+                              Icons.devices_rounded,
+                              'Full-Stack Craft: High-performance Flutter Mobile & Web backed by Supabase.',
+                              AppColors.secondary,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     if (isWide)
@@ -141,7 +105,7 @@ class AboutTimelineSection extends StatelessWidget {
                     else
                       const SizedBox(height: 32),
                     Expanded(
-                      flex: isWide ? 6 : 0,
+                      flex: isWide ? 7 : 0,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -164,20 +128,28 @@ class AboutTimelineSection extends StatelessWidget {
     );
   }
 
-  Widget _highlightRow(IconData icon, String text) {
+  Widget _highlightRow(
+    BuildContext context,
+    IconData icon,
+    String text,
+    Color color,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 17, color: AppColors.accent),
-        const SizedBox(width: 10),
+        Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, size: 16, color: color),
+        ),
+        const SizedBox(width: 12),
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 13.5,
-              height: 1.45,
-            ),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 14),
           ),
         ),
       ],
@@ -194,14 +166,14 @@ class AboutTimelineSection extends StatelessWidget {
           subtitle: '${e.degree} • ${e.fieldOfStudy}',
           description: e.description,
           bullets: e.highlights,
-          color: AppColors.accent,
+          color: AppColors.sky,
           icon: Icons.school_rounded,
         ),
       ),
       const _TimelineEntry(
         badge: 'EXPERIENCE',
         period: '2025 – Present',
-        title: 'Flagship AI & Full-Stack Builder',
+        title: 'AI & Full-Stack Product Builder',
         subtitle: 'WeedGuard AI & Hydro IQ • Independent Engineering',
         description:
             'Designed and shipped end-to-end Flutter & Supabase applications solving precision agriculture and smart water conservation.',
@@ -234,21 +206,27 @@ class AboutTimelineSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              width: 34,
+              width: 36,
               child: Column(
                 children: [
                   Container(
-                    width: 32,
-                    height: 32,
+                    width: 34,
+                    height: 34,
                     decoration: BoxDecoration(
                       color: item.color.withValues(alpha: 0.16),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: item.color.withValues(alpha: 0.7),
+                        color: item.color.withValues(alpha: 0.75),
                         width: 1.5,
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: item.color.withValues(alpha: 0.25),
+                          blurRadius: 12,
+                        ),
+                      ],
                     ),
-                    child: Icon(item.icon, size: 15, color: item.color),
+                    child: Icon(item.icon, size: 16, color: item.color),
                   ),
                   if (!isLast)
                     Expanded(
@@ -260,7 +238,7 @@ class AboutTimelineSection extends StatelessWidget {
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              item.color.withValues(alpha: 0.7),
+                              item.color.withValues(alpha: 0.8),
                               AppColors.cardBorder,
                             ],
                           ),
@@ -270,13 +248,13 @@ class AboutTimelineSection extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 16),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(bottom: isLast ? 0 : 18),
                 child: GlassHoverCard(
                   glowColor: item.color,
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -298,13 +276,11 @@ class AboutTimelineSection extends StatelessWidget {
                       const SizedBox(height: 10),
                       Text(
                         item.title,
-                        style: const TextStyle(
-                          fontSize: 16.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
-                        ),
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontSize: 17,
+                            ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                       Text(
                         item.subtitle,
                         style: TextStyle(
@@ -337,10 +313,10 @@ class AboutTimelineSection extends StatelessWidget {
                                 Expanded(
                                   child: Text(
                                     b,
-                                    style: const TextStyle(
-                                      fontSize: 12.5,
-                                      color: AppColors.textSecondary,
-                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(fontSize: 13),
                                   ),
                                 ),
                               ],
@@ -380,58 +356,4 @@ class _TimelineEntry {
     required this.color,
     required this.icon,
   });
-}
-
-class _AnimatedStatCard extends StatelessWidget {
-  final int target;
-  final String suffix;
-  final String label;
-  final Color color;
-
-  const _AnimatedStatCard({
-    required this.target,
-    required this.suffix,
-    required this.label,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GlassHoverCard(
-      glowColor: color,
-      padding: const EdgeInsets.all(16),
-      child: TweenAnimationBuilder<double>(
-        tween: Tween<double>(begin: 0, end: target.toDouble()),
-        duration: const Duration(milliseconds: 1100),
-        curve: Curves.easeOutCubic,
-        builder: (context, val, _) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                '${val.round()}$suffix',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  color: color,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  color: AppColors.textMuted,
-                  fontWeight: FontWeight.w600,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
 }

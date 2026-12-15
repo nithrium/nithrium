@@ -1,4 +1,6 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../models/portfolio_models.dart';
 import '../theme/app_theme.dart';
 import 'portfolio_widgets.dart';
@@ -50,51 +52,110 @@ class ContactSection extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: isWide ? 4 : 0,
-                      child: GlassHoverCard(
-                        glowColor: AppColors.accent,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Direct Channels',
-                              style: Theme.of(context).textTheme.titleLarge,
+                      child: Column(
+                        children: [
+                          GlassHoverCard(
+                            glowColor: AppColors.accent,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Direct Channels',
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                const SizedBox(height: 16),
+                                _ContactChannel(
+                                  icon: Icons.mail_outline_rounded,
+                                  label: 'Email (tap to compose or copy)',
+                                  value: profile.email,
+                                  onTap: () => launchExternalUrl(
+                                    'https://mail.google.com/mail/?view=cm&to=${profile.email}',
+                                  ),
+                                  trailing: IconButton(
+                                    tooltip: 'Copy email',
+                                    icon: const Icon(Icons.copy_rounded, size: 16),
+                                    onPressed: () {
+                                      Clipboard.setData(
+                                          ClipboardData(text: profile.email));
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text('Email copied!'),
+                                          backgroundColor: AppColors.success,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                                _ContactChannel(
+                                  icon: Icons.public_rounded,
+                                  label: 'Website',
+                                  value: profile.websiteUrl,
+                                  onTap: () =>
+                                      launchExternalUrl(profile.websiteUrl),
+                                ),
+                                _ContactChannel(
+                                  icon: Icons.code_rounded,
+                                  label: 'GitHub',
+                                  value: 'github.com/${profile.handle}',
+                                  onTap: () =>
+                                      launchExternalUrl(profile.githubUrl),
+                                ),
+                                _ContactChannel(
+                                  icon: Icons.work_outline_rounded,
+                                  label: 'LinkedIn',
+                                  value: 'nitin-mahadev',
+                                  onTap: () =>
+                                      launchExternalUrl(profile.linkedinUrl),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 18),
-                            _ContactChannel(
-                              icon: Icons.mail_outline_rounded,
-                              label: 'Email',
-                              value: profile.email,
-                              onTap: () => launchExternalUrl(
-                                'https://mail.google.com/mail/?view=cm&to=${profile.email}',
-                              ),
+                          ),
+                          const SizedBox(height: 18),
+                          GlassHoverCard(
+                            glowColor: AppColors.sky,
+                            padding: const EdgeInsets.all(18),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 52,
+                                  height: 52,
+                                  decoration: BoxDecoration(
+                                    gradient: AppGradients.button,
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: const Icon(
+                                    Icons.location_on_rounded,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        profile.location,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleLarge
+                                            ?.copyWith(fontSize: 16),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        'IST (UTC +05:30) • Remote & On-Site Ready',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
-                            _ContactChannel(
-                              icon: Icons.public_rounded,
-                              label: 'Website',
-                              value: profile.websiteUrl,
-                              onTap: () => launchExternalUrl(profile.websiteUrl),
-                            ),
-                            _ContactChannel(
-                              icon: Icons.code_rounded,
-                              label: 'GitHub',
-                              value: 'github.com/${profile.handle}',
-                              onTap: () => launchExternalUrl(profile.githubUrl),
-                            ),
-                            _ContactChannel(
-                              icon: Icons.work_outline_rounded,
-                              label: 'LinkedIn',
-                              value: 'nitin-mahadev',
-                              onTap: () =>
-                                  launchExternalUrl(profile.linkedinUrl),
-                            ),
-                            _ContactChannel(
-                              icon: Icons.location_on_outlined,
-                              label: 'Location',
-                              value: profile.location,
-                              onTap: () {},
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                     if (isWide)
@@ -168,12 +229,14 @@ class _ContactChannel extends StatelessWidget {
   final String label;
   final String value;
   final VoidCallback onTap;
+  final Widget? trailing;
 
   const _ContactChannel({
     required this.icon,
     required this.label,
     required this.value,
     required this.onTap,
+    this.trailing,
   });
 
   @override
@@ -191,7 +254,7 @@ class _ContactChannel extends StatelessWidget {
                 color: AppColors.primary.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, size: 17, color: AppColors.accent),
+              child: Icon(icon, size: 17, color: AppColors.sky),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -207,17 +270,17 @@ class _ContactChannel extends StatelessWidget {
                   ),
                   Text(
                     value,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13.5,
-                    ),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13.5,
+                        ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
             ),
+            if (trailing != null) trailing!,
           ],
         ),
       ),
@@ -225,7 +288,7 @@ class _ContactChannel extends StatelessWidget {
   }
 }
 
-class PortfolioFooter extends StatelessWidget {
+class PortfolioFooter extends StatefulWidget {
   final ProfileSettings profile;
   final VoidCallback onBackToTop;
   final VoidCallback onAdminTap;
@@ -238,18 +301,48 @@ class PortfolioFooter extends StatelessWidget {
   });
 
   @override
+  State<PortfolioFooter> createState() => _PortfolioFooterState();
+}
+
+class _PortfolioFooterState extends State<PortfolioFooter>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _waveCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _waveCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 6),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _waveCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       children: [
-        Container(
-          height: 1.5,
+        SizedBox(
+          height: 36,
           width: double.infinity,
-          decoration: const BoxDecoration(gradient: AppGradients.primary),
+          child: AnimatedBuilder(
+            animation: _waveCtrl,
+            builder: (_, __) => CustomPaint(
+              painter: _WaveDividerPainter(progress: _waveCtrl.value),
+            ),
+          ),
         ),
         Container(
           width: double.infinity,
-          color: AppColors.surface.withValues(alpha: 0.65),
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
+          color: (isDark ? AppColors.surface : AppColors.lightSurface)
+              .withValues(alpha: 0.78),
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1360),
@@ -266,27 +359,22 @@ class PortfolioFooter extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                         child: Image.asset(
                           'assets/images/logo.png',
-                          width: 36,
-                          height: 36,
+                          width: 34,
+                          height: 34,
                           fit: BoxFit.cover,
                         ),
                       ),
                       const SizedBox(width: 12),
-                      ShaderMask(
-                        shaderCallback: (b) =>
-                            AppGradients.primary.createShader(b),
-                        child: Text(
-                          profile.handle,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                          ),
+                      Text(
+                        widget.profile.handle,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: 12),
                       Text(
-                        '© ${DateTime.now().year} ${profile.fullName} • Flutter + Supabase',
+                        '© ${DateTime.now().year} ${widget.profile.fullName}',
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
@@ -296,25 +384,26 @@ class PortfolioFooter extends StatelessWidget {
                     children: [
                       IconButton(
                         tooltip: 'GitHub',
-                        onPressed: () => launchExternalUrl(profile.githubUrl),
+                        onPressed: () =>
+                            launchExternalUrl(widget.profile.githubUrl),
                         icon: const Icon(Icons.code_rounded, size: 19),
                       ),
                       IconButton(
                         tooltip: 'LinkedIn',
-                        onPressed: () => launchExternalUrl(profile.linkedinUrl),
+                        onPressed: () =>
+                            launchExternalUrl(widget.profile.linkedinUrl),
                         icon: const Icon(Icons.work_outline_rounded, size: 19),
                       ),
                       TextButton.icon(
-                        onPressed: onAdminTap,
+                        onPressed: widget.onAdminTap,
                         icon: const Icon(Icons.lock_outline_rounded, size: 15),
                         label: const Text('Admin'),
                       ),
                       const SizedBox(width: 8),
                       OutlinedButton.icon(
-                        onPressed: onBackToTop,
+                        onPressed: widget.onBackToTop,
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(color: AppColors.glassBorder),
-                          foregroundColor: AppColors.textPrimary,
                         ),
                         icon: const Icon(Icons.arrow_upward_rounded, size: 16),
                         label: const Text('Top'),
@@ -329,4 +418,37 @@ class PortfolioFooter extends StatelessWidget {
       ],
     );
   }
+}
+
+class _WaveDividerPainter extends CustomPainter {
+  final double progress;
+
+  const _WaveDividerPainter({required this.progress});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()..moveTo(0, size.height);
+    for (double x = 0; x <= size.width; x += 12) {
+      final y = size.height * 0.5 +
+          math.sin((x / size.width * 3 * math.pi) + progress * 2 * math.pi) *
+              10;
+      path.lineTo(x, y);
+    }
+    path.lineTo(size.width, size.height);
+    path.close();
+
+    final paint = Paint()
+      ..shader = const LinearGradient(
+        colors: [
+          Color(0x332563EB),
+          Color(0x338B5CF6),
+          Color(0x3306B6D4),
+        ],
+      ).createShader(Offset.zero & size);
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _WaveDividerPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }
