@@ -439,14 +439,38 @@ class _ProjectCard extends StatelessWidget {
             ),
             child: Stack(
               children: [
-                if (project.imageUrl.isNotEmpty)
-                  Positioned.fill(
-                    child: Image.network(
-                      project.imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                Positioned.fill(
+                  child: project.imageUrl.isNotEmpty
+                      ? Image.network(
+                          project.imageUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Image.asset(
+                            'assets/images/projects/${project.slug}.jpg',
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) =>
+                                const SizedBox.shrink(),
+                          ),
+                        )
+                      : Image.asset(
+                          'assets/images/projects/${project.slug}.jpg',
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                        ),
+                ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.black.withValues(alpha: 0.15),
+                          AppColors.card.withValues(alpha: 0.55),
+                        ],
+                      ),
                     ),
                   ),
+                ),
                 // Subtle UI mockup lines
                 Positioned(
                   right: 18,
