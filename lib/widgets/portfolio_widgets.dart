@@ -12,6 +12,62 @@ Future<void> launchExternalUrl(String url) async {
   }
 }
 
+class SectionScenery extends StatelessWidget {
+  final String assetPath;
+  final Widget child;
+  final double opacity;
+
+  const SectionScenery({
+    super.key,
+    required this.assetPath,
+    required this.child,
+    this.opacity = 0.28,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bg = isDark ? AppColors.background : AppColors.lightBackground;
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: IgnorePointer(
+            child: Opacity(
+              opacity: isDark ? opacity : opacity * 0.35,
+              child: Image.asset(
+                assetPath,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    bg.withValues(alpha: 0.92),
+                    bg.withValues(alpha: 0.45),
+                    bg.withValues(alpha: 0.45),
+                    bg.withValues(alpha: 0.94),
+                  ],
+                  stops: const [0.0, 0.22, 0.78, 1.0],
+                ),
+              ),
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
 class SectionHeader extends StatelessWidget {
   final String tag;
   final String title;

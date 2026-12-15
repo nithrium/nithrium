@@ -8,6 +8,7 @@ import '../widgets/certificates_section.dart';
 import '../widgets/contact_footer_section.dart';
 import '../widgets/floating_navbar.dart';
 import '../widgets/hero_section.dart';
+import '../widgets/portfolio_widgets.dart';
 import '../widgets/projects_section.dart';
 import '../widgets/skills_section.dart';
 
@@ -228,35 +229,55 @@ class _HomePageState extends State<HomePage> {
                         ),
                         Container(
                           key: _aboutKey,
-                          child: AboutTimelineSection(
-                            profile: data.profile,
-                            education: data.education,
-                            projectCount: data.projects.length,
+                          child: SectionScenery(
+                            assetPath: 'assets/images/horizon_backdrop.jpg',
+                            opacity: 0.30,
+                            child: AboutTimelineSection(
+                              profile: data.profile,
+                              education: data.education,
+                              projectCount: data.projects.length,
+                            ),
                           ),
                         ),
                         Container(
                           key: _skillsKey,
-                          child: SkillsSection(skills: data.skills),
+                          child: SectionScenery(
+                            assetPath: 'assets/images/nebula_backdrop.jpg',
+                            opacity: 0.32,
+                            child: SkillsSection(skills: data.skills),
+                          ),
                         ),
-                        ProjectsSection(
-                          projects: data.projects,
-                          flagshipKey: _flagshipKey,
-                          projectsKey: _projectsKey,
+                        SectionScenery(
+                          assetPath: 'assets/images/aurora_backdrop.png',
+                          opacity: 0.28,
+                          child: ProjectsSection(
+                            projects: data.projects,
+                            flagshipKey: _flagshipKey,
+                            projectsKey: _projectsKey,
+                          ),
                         ),
                         Container(
                           key: _certsKey,
-                          child: const CertificatesSection(),
+                          child: const SectionScenery(
+                            assetPath: 'assets/images/nebula_backdrop.jpg',
+                            opacity: 0.30,
+                            child: CertificatesSection(),
+                          ),
                         ),
                         Container(
                           key: _contactKey,
-                          child: ContactSection(
-                            profile: data.profile,
-                            nameCtrl: _nameCtrl,
-                            emailCtrl: _emailCtrl,
-                            subjectCtrl: _subjectCtrl,
-                            messageCtrl: _messageCtrl,
-                            sending: _sendingMessage,
-                            onSubmit: _submitContactForm,
+                          child: SectionScenery(
+                            assetPath: 'assets/images/horizon_backdrop.jpg',
+                            opacity: 0.34,
+                            child: ContactSection(
+                              profile: data.profile,
+                              nameCtrl: _nameCtrl,
+                              emailCtrl: _emailCtrl,
+                              subjectCtrl: _subjectCtrl,
+                              messageCtrl: _messageCtrl,
+                              sending: _sendingMessage,
+                              onSubmit: _submitContactForm,
+                            ),
                           ),
                         ),
                         PortfolioFooter(

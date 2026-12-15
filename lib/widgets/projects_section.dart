@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/portfolio_models.dart';
 import '../theme/app_theme.dart';
 import 'portfolio_widgets.dart';
+import 'brand_icons.dart';
 
 class ProjectsSection extends StatefulWidget {
   final List<ProjectItem> projects;
@@ -544,7 +545,10 @@ class _ProjectCard extends StatelessWidget {
                     children: [
                       if (project.githubUrl.isNotEmpty)
                         _CardActionLink(
-                          icon: Icons.code_rounded,
+                          iconWidget: GitHubIcon(
+                            size: 14,
+                            color: AppColors.sky,
+                          ),
                           label: 'GitHub',
                           onTap: () => launchExternalUrl(project.githubUrl),
                         ),
@@ -597,12 +601,14 @@ class _ProjectCard extends StatelessWidget {
 }
 
 class _CardActionLink extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final String label;
   final VoidCallback onTap;
 
   const _CardActionLink({
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     required this.label,
     required this.onTap,
   });
@@ -617,7 +623,7 @@ class _CardActionLink extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14, color: AppColors.sky),
+            iconWidget ?? Icon(icon, size: 14, color: AppColors.sky),
             const SizedBox(width: 5),
             Text(
               label,

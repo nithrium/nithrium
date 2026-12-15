@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/portfolio_models.dart';
 import '../theme/app_theme.dart';
 import 'portfolio_widgets.dart';
+import 'brand_icons.dart';
 
 class HeroSection extends StatefulWidget {
   final ProfileSettings profile;
@@ -180,13 +181,19 @@ class _HeroSectionState extends State<HeroSection>
                             runSpacing: 10,
                             children: [
                               _SocialPill(
-                                icon: Icons.code_rounded,
+                                iconWidget: GitHubIcon(
+                                  size: 16,
+                                  color: Theme.of(context).brightness ==
+                                          Brightness.dark
+                                      ? Colors.white
+                                      : AppColors.lightTextPrimary,
+                                ),
                                 label: 'GitHub',
                                 onTap: () =>
                                     launchExternalUrl(profile.githubUrl),
                               ),
                               _SocialPill(
-                                icon: Icons.work_outline_rounded,
+                                iconWidget: const LinkedInIcon(size: 16),
                                 label: 'LinkedIn',
                                 onTap: () =>
                                     launchExternalUrl(profile.linkedinUrl),
@@ -457,12 +464,14 @@ class _HeroStat {
 }
 
 class _SocialPill extends StatefulWidget {
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final String label;
   final VoidCallback onTap;
 
   const _SocialPill({
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     required this.label,
     required this.onTap,
   });
@@ -500,11 +509,12 @@ class _SocialPillState extends State<_SocialPill> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                widget.icon,
-                size: 15,
-                color: _hovered ? AppColors.accent : AppColors.textMuted,
-              ),
+              widget.iconWidget ??
+                  Icon(
+                    widget.icon,
+                    size: 15,
+                    color: _hovered ? AppColors.accent : AppColors.textMuted,
+                  ),
               const SizedBox(width: 8),
               Text(
                 widget.label,

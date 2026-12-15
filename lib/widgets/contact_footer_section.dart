@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../models/portfolio_models.dart';
 import '../theme/app_theme.dart';
 import 'portfolio_widgets.dart';
+import 'brand_icons.dart';
 
 class ContactSection extends StatelessWidget {
   final ProfileSettings profile;
@@ -95,14 +96,20 @@ class ContactSection extends StatelessWidget {
                                       launchExternalUrl(profile.websiteUrl),
                                 ),
                                 _ContactChannel(
-                                  icon: Icons.code_rounded,
+                                  iconWidget: GitHubIcon(
+                                    size: 17,
+                                    color: Theme.of(context).brightness ==
+                                            Brightness.dark
+                                        ? Colors.white
+                                        : AppColors.lightTextPrimary,
+                                  ),
                                   label: 'GitHub',
                                   value: 'github.com/${profile.handle}',
                                   onTap: () =>
                                       launchExternalUrl(profile.githubUrl),
                                 ),
                                 _ContactChannel(
-                                  icon: Icons.work_outline_rounded,
+                                  iconWidget: const LinkedInIcon(size: 17),
                                   label: 'LinkedIn',
                                   value: 'nitin-mahadev',
                                   onTap: () =>
@@ -225,14 +232,16 @@ class ContactSection extends StatelessWidget {
 }
 
 class _ContactChannel extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final String label;
   final String value;
   final VoidCallback onTap;
   final Widget? trailing;
 
   const _ContactChannel({
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     required this.label,
     required this.value,
     required this.onTap,
@@ -254,7 +263,7 @@ class _ContactChannel extends StatelessWidget {
                 color: AppColors.primary.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, size: 17, color: AppColors.sky),
+              child: iconWidget ?? Icon(icon, size: 17, color: AppColors.sky),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -386,13 +395,18 @@ class _PortfolioFooterState extends State<PortfolioFooter>
                         tooltip: 'GitHub',
                         onPressed: () =>
                             launchExternalUrl(widget.profile.githubUrl),
-                        icon: const Icon(Icons.code_rounded, size: 19),
+                        icon: GitHubIcon(
+                          size: 19,
+                          color: isDark
+                              ? Colors.white
+                              : AppColors.lightTextPrimary,
+                        ),
                       ),
                       IconButton(
                         tooltip: 'LinkedIn',
                         onPressed: () =>
                             launchExternalUrl(widget.profile.linkedinUrl),
-                        icon: const Icon(Icons.work_outline_rounded, size: 19),
+                        icon: const LinkedInIcon(size: 19),
                       ),
                       TextButton.icon(
                         onPressed: widget.onAdminTap,
