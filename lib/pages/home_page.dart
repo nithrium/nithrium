@@ -231,7 +231,7 @@ class _HomePageState extends State<HomePage> {
                           key: _aboutKey,
                           child: SectionScenery(
                             assetPath: 'assets/images/horizon_backdrop.jpg',
-                            opacity: 0.30,
+                            opacity: 0.58,
                             child: AboutTimelineSection(
                               profile: data.profile,
                               education: data.education,
@@ -243,13 +243,13 @@ class _HomePageState extends State<HomePage> {
                           key: _skillsKey,
                           child: SectionScenery(
                             assetPath: 'assets/images/nebula_backdrop.jpg',
-                            opacity: 0.32,
+                            opacity: 0.62,
                             child: SkillsSection(skills: data.skills),
                           ),
                         ),
                         SectionScenery(
                           assetPath: 'assets/images/aurora_backdrop.png',
-                          opacity: 0.28,
+                          opacity: 0.56,
                           child: ProjectsSection(
                             projects: data.projects,
                             flagshipKey: _flagshipKey,
@@ -260,7 +260,7 @@ class _HomePageState extends State<HomePage> {
                           key: _certsKey,
                           child: const SectionScenery(
                             assetPath: 'assets/images/nebula_backdrop.jpg',
-                            opacity: 0.30,
+                            opacity: 0.58,
                             child: CertificatesSection(),
                           ),
                         ),
@@ -268,7 +268,7 @@ class _HomePageState extends State<HomePage> {
                           key: _contactKey,
                           child: SectionScenery(
                             assetPath: 'assets/images/horizon_backdrop.jpg',
-                            opacity: 0.34,
+                            opacity: 0.62,
                             child: ContactSection(
                               profile: data.profile,
                               nameCtrl: _nameCtrl,

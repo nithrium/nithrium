@@ -66,7 +66,7 @@ class _AnimatedPortfolioBackgroundState
             Transform.translate(
               offset: Offset(0, parallaxShift),
               child: Opacity(
-                opacity: isDark ? 0.34 : 0.1,
+                opacity: isDark ? 0.65 : 0.20,
                 child: Image.asset(
                   'assets/images/aurora_backdrop.png',
                   fit: BoxFit.cover,
@@ -83,14 +83,14 @@ class _AnimatedPortfolioBackgroundState
                   end: Alignment.bottomCenter,
                   colors: isDark
                       ? [
-                          AppColors.background.withValues(alpha: 0.45),
-                          AppColors.background.withValues(alpha: 0.72),
-                          AppColors.background.withValues(alpha: 0.92),
+                          AppColors.background.withValues(alpha: 0.18),
+                          AppColors.background.withValues(alpha: 0.30),
+                          AppColors.background.withValues(alpha: 0.52),
                         ]
                       : [
+                          AppColors.lightBackground.withValues(alpha: 0.65),
                           AppColors.lightBackground.withValues(alpha: 0.78),
-                          AppColors.lightBackground.withValues(alpha: 0.9),
-                          AppColors.lightBackground.withValues(alpha: 0.96),
+                          AppColors.lightBackground.withValues(alpha: 0.88),
                         ],
                 ),
               ),

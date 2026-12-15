@@ -21,7 +21,7 @@ class SectionScenery extends StatelessWidget {
     super.key,
     required this.assetPath,
     required this.child,
-    this.opacity = 0.28,
+    this.opacity = 0.60,
   });
 
   @override
@@ -51,12 +51,12 @@ class SectionScenery extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    bg.withValues(alpha: 0.92),
-                    bg.withValues(alpha: 0.45),
-                    bg.withValues(alpha: 0.45),
-                    bg.withValues(alpha: 0.94),
+                    bg.withValues(alpha: 0.72),
+                    bg.withValues(alpha: 0.14),
+                    bg.withValues(alpha: 0.14),
+                    bg.withValues(alpha: 0.76),
                   ],
-                  stops: const [0.0, 0.22, 0.78, 1.0],
+                  stops: const [0.0, 0.2, 0.8, 1.0],
                 ),
               ),
             ),
