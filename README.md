@@ -4,7 +4,7 @@
   </a>
 </p>
 
-🌱 I'm currently learning AI/ML, Computer Vision, Python AI Agents, and Supabase
+🌱 I'm currently learning AI/ML, Computer Vision, Python AI Agents, and Ethical Hacking & Threat Analysis
 
 💬 Ask me about C, Dart, Cybersecurity, Malware Analysis, Kali Linux
 
