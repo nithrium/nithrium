@@ -130,6 +130,12 @@ CREATE POLICY "Admin manage skills"
   WITH CHECK ((select auth.role()) = 'authenticated');
 
 -- Contact messages: anyone can submit; only authenticated admin can read/update/delete
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.profile_settings, public.projects, public.education, public.skills TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.profile_settings, public.projects, public.education, public.skills TO authenticated;
+GRANT INSERT ON public.contact_messages TO anon, authenticated;
+GRANT SELECT, UPDATE, DELETE ON public.contact_messages TO authenticated;
+
 CREATE POLICY "Public insert contact_messages"
   ON public.contact_messages FOR INSERT
   WITH CHECK (

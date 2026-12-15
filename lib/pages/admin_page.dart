@@ -43,12 +43,12 @@ class _AdminPageState extends State<AdminPage> with TickerProviderStateMixin {
     setState(() => _loading = true);
     try {
       final data = await _service.loadPortfolio();
+      if (mounted) {
+        setState(() => _data = data);
+      }
       final msgs = await _service.fetchMessages();
       if (mounted) {
-        setState(() {
-          _data = data;
-          _messages = msgs;
-        });
+        setState(() => _messages = msgs);
       }
     } catch (e) {
       if (mounted) {
@@ -85,7 +85,9 @@ class _AdminPageState extends State<AdminPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Theme(
+      data: AppTheme.darkTheme,
+      child: Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.surface,
         title: Row(
@@ -148,6 +150,7 @@ class _AdminPageState extends State<AdminPage> with TickerProviderStateMixin {
                         _buildProfileTab(),
                       ],
                     ),
+      ),
     );
   }
 
