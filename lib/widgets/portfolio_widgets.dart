@@ -21,7 +21,7 @@ class SectionScenery extends StatelessWidget {
     super.key,
     required this.assetPath,
     required this.child,
-    this.opacity = 0.60,
+    this.opacity = 0.78,
   });
 
   @override
@@ -34,7 +34,7 @@ class SectionScenery extends StatelessWidget {
         Positioned.fill(
           child: IgnorePointer(
             child: Opacity(
-              opacity: isDark ? opacity : opacity * 0.35,
+              opacity: isDark ? opacity : opacity * 0.42,
               child: Image.asset(
                 assetPath,
                 fit: BoxFit.cover,
@@ -51,10 +51,10 @@ class SectionScenery extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    bg.withValues(alpha: 0.72),
-                    bg.withValues(alpha: 0.14),
-                    bg.withValues(alpha: 0.14),
-                    bg.withValues(alpha: 0.76),
+                    bg.withValues(alpha: 0.62),
+                    bg.withValues(alpha: 0.06),
+                    bg.withValues(alpha: 0.06),
+                    bg.withValues(alpha: 0.66),
                   ],
                   stops: const [0.0, 0.2, 0.8, 1.0],
                 ),

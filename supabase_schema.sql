@@ -305,6 +305,42 @@ INSERT INTO public.projects (
   '',
   ARRAY['Fast offline-friendly schedule view', 'Built for VVCE students'],
   false, true, 9
+),
+(
+  'Nexus Graph',
+  'nexus-graph',
+  'Social Network Friend Suggestion & Graph Traversal Engine',
+  'Interactive social network friend suggestion and graph traversal engine (BFS & DFS) built with Flutter Web, Dart data structures, and PostgreSQL.',
+  'Flutter',
+  ARRAY['Flutter Web', 'Dart', 'BFS / DFS', 'PostgreSQL'],
+  'https://github.com/nithrium/nexus-graph',
+  '',
+  ARRAY['Interactive BFS & DFS traversal', 'PostgreSQL graph persistence'],
+  false, true, 10
+),
+(
+  'Smart Grain IoT',
+  'smart-grain-iot',
+  'Smart Grain Storage Telemetry & IoT Monitoring',
+  'TypeScript-powered IoT monitoring and telemetry platform designed for smart grain storage conditions, environmental sensing, and real-time alerts.',
+  'Web',
+  ARRAY['TypeScript', 'IoT', 'Telemetry', 'Web'],
+  'https://github.com/nithrium/Smart-Grain-IOT',
+  '',
+  ARRAY['Real-time sensor telemetry', 'Automated threshold alerts'],
+  false, true, 11
+),
+(
+  'Bank Transaction Management',
+  'bank-transaction-management',
+  'Modern Banking & Transaction Ledger System',
+  'Full-stack JavaScript banking transaction management system for tracking account balances, transfers, and structured ledger histories.',
+  'Web',
+  ARRAY['JavaScript', 'Web', 'FinTech', 'Full Stack'],
+  'https://github.com/nithrium/Bank-Transaction-Management',
+  '',
+  ARRAY['Structured transaction ledger', 'Account & transfer workflows'],
+  false, true, 12
 )
 ON CONFLICT (slug) DO NOTHING;
 
