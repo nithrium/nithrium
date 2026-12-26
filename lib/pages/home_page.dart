@@ -185,6 +185,80 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  PortfolioData _sanitizeForDisplay(PortfolioData raw) {
+    final p = raw.profile;
+    final cleanWeb = p.websiteUrl.contains('publicvm.com') ||
+            p.websiteUrl.trim().isEmpty
+        ? 'https://nithrium.duckdns.org'
+        : p.websiteUrl;
+    final cleanProfile = ProfileSettings(
+      id: p.id,
+      fullName: p.fullName,
+      handle: p.handle,
+      headline: p.headline,
+      subheadline: p.subheadline,
+      aboutText: p.aboutText.replaceAll(RegExp(r'Supabase', caseSensitive: false), 'Cloud DB'),
+      location: p.location,
+      email: p.email,
+      websiteUrl: cleanWeb,
+      githubUrl: p.githubUrl,
+      linkedinUrl: p.linkedinUrl,
+      resumeUrl: p.resumeUrl,
+      avatarUrl: p.avatarUrl,
+      availableForWork: p.availableForWork,
+    );
+
+    final cleanProjects = raw.projects.map((proj) {
+      return ProjectItem(
+        id: proj.id,
+        title: proj.title == 'PhisEye' ? 'PhishEye' : proj.title,
+        slug: proj.slug,
+        tagline: proj.tagline,
+        description: proj.description
+            .replaceAll(RegExp(r'Supabase', caseSensitive: false), 'Cloud DB'),
+        category: proj.category,
+        techStack: proj.techStack
+            .map((t) =>
+                t.toLowerCase() == 'supabase' ? 'Cloud DB' : t)
+            .toList(),
+        githubUrl: proj.githubUrl,
+        liveUrl: proj.liveUrl,
+        imageUrl: proj.imageUrl,
+        highlights: proj.highlights,
+        isFlagship: proj.isFlagship,
+        isFeatured: proj.isFeatured,
+        displayOrder: proj.displayOrder,
+      );
+    }).toList();
+
+    final existingSlugs = cleanProjects.map((e) => e.slug.toLowerCase()).toSet();
+    for (final extra in ProjectItem.fallbackList()) {
+      if (!existingSlugs.contains(extra.slug.toLowerCase())) {
+        cleanProjects.add(extra);
+      }
+    }
+
+    final cleanSkills = raw.skills.map((s) {
+      return SkillItem(
+        id: s.id,
+        name: s.name
+            .replaceAll(RegExp(r'Supabase\s*&\s*PostgreSQL', caseSensitive: false),
+                'PostgreSQL & Cloud DB')
+            .replaceAll(RegExp(r'Supabase', caseSensitive: false), 'Cloud DB'),
+        category: s.category,
+        proficiency: s.proficiency,
+        displayOrder: s.displayOrder,
+      );
+    }).toList();
+
+    return PortfolioData(
+      profile: cleanProfile,
+      projects: cleanProjects,
+      education: raw.education,
+      skills: cleanSkills,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -197,13 +271,15 @@ class _HomePageState extends State<HomePage> {
         child: FutureBuilder<PortfolioData>(
           future: _futureData,
           builder: (context, snapshot) {
-            final data = snapshot.data ??
-                PortfolioData(
-                  profile: ProfileSettings.fallback(),
-                  projects: ProjectItem.fallbackList(),
-                  education: EducationItem.fallbackList(),
-                  skills: SkillItem.fallbackList(),
-                );
+            final data = _sanitizeForDisplay(
+              snapshot.data ??
+                  PortfolioData(
+                    profile: ProfileSettings.fallback(),
+                    projects: ProjectItem.fallbackList(),
+                    education: EducationItem.fallbackList(),
+                    skills: SkillItem.fallbackList(),
+                  ),
+            );
 
             return Stack(
               children: [

@@ -247,13 +247,13 @@ class _GlassHoverCardState extends State<GlassHoverCard> {
                         colors: isDark
                             ? [
                                 AppColors.card
-                                    .withValues(alpha: _hovered ? 0.88 : 0.72),
-                                AppColors.surface.withValues(alpha: 0.82),
+                                    .withValues(alpha: _hovered ? 0.72 : 0.54),
+                                AppColors.surface.withValues(alpha: 0.64),
                               ]
                             : [
                                 Colors.white
-                                    .withValues(alpha: _hovered ? 0.96 : 0.84),
-                                AppColors.lightCard.withValues(alpha: 0.72),
+                                    .withValues(alpha: _hovered ? 0.88 : 0.72),
+                                AppColors.lightCard.withValues(alpha: 0.60),
                               ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,

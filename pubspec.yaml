@@ -62,6 +62,7 @@ flutter:
 
   assets:
     - assets/images/logo.png
+    - assets/images/avatar.png
     - assets/images/aurora_backdrop.png
     - assets/images/nebula_backdrop.jpg
     - assets/images/horizon_backdrop.jpg

@@ -390,14 +390,25 @@ class _HeroSectionState extends State<HeroSection>
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          profile.avatarUrl.isNotEmpty
+                          profile.avatarUrl.isNotEmpty &&
+                                  !profile.avatarUrl.contains('github.com/nithrium.png') &&
+                                  !profile.avatarUrl.contains('avatars.githubusercontent.com/u/nithrium')
                               ? Image.network(
                                   profile.avatarUrl,
                                   fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) => Image.asset(
+                                    'assets/images/avatar.png',
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) =>
+                                        _fallbackAvatar(profile.fullName),
+                                  ),
+                                )
+                              : Image.asset(
+                                  'assets/images/avatar.png',
+                                  fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) =>
                                       _fallbackAvatar(profile.fullName),
-                                )
-                              : _fallbackAvatar(profile.fullName),
+                                ),
                           // Subtle top glass reflection
                           Positioned(
                             top: 0,

@@ -464,33 +464,8 @@ class _ProjectCard extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.black.withValues(alpha: 0.15),
-                          AppColors.card.withValues(alpha: 0.55),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                // Subtle UI mockup lines
-                Positioned(
-                  right: 18,
-                  bottom: 14,
-                  child: Opacity(
-                    opacity: 0.25,
-                    child: Container(
-                      width: isFlagship ? 140 : 100,
-                      height: isFlagship ? 64 : 46,
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.white),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(height: 6, width: 48, color: Colors.white),
-                          const SizedBox(height: 6),
-                          Container(height: 4, width: 76, color: Colors.white),
+                          Colors.black.withValues(alpha: 0.10),
+                          AppColors.card.withValues(alpha: 0.45),
                         ],
                       ),
                     ),

@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS public.profile_settings (
   github_url text NOT NULL DEFAULT 'https://github.com/nithrium',
   linkedin_url text NOT NULL DEFAULT 'https://www.linkedin.com/in/nitin-mahadev-545455448',
   resume_url text NOT NULL DEFAULT '',
-  avatar_url text NOT NULL DEFAULT 'https://github.com/nithrium.png',
+  avatar_url text NOT NULL DEFAULT 'https://avatars.githubusercontent.com/u/250771780?v=4',
   available_for_work boolean NOT NULL DEFAULT true,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
@@ -216,7 +216,7 @@ INSERT INTO public.projects (
   'Smart Water Intelligence & Conservation Platform',
   'Intelligent water monitoring, analytics, and conservation platform engineered to track usage patterns, detect anomalies, and optimize water distribution with real-time dashboards and automated alerts.',
   'AI',
-  ARRAY['Flutter', 'Supabase', 'IoT Analytics', 'Dart', 'AI'],
+  ARRAY['Flutter', 'Cloud DB', 'IoT Analytics', 'Dart', 'AI'],
   'https://github.com/nithrium',
   '',
   ARRAY['Real-time water quality & usage telemetry', 'Anomaly & leak alert engine', 'Actionable conservation insights'],
