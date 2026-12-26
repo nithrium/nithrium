@@ -2,70 +2,74 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  // Dark Luxury Midnight Palette (no pure black)
-  static const Color background = Color(0xFF060B1E);
-  static const Color surface = Color(0xFF0B132B);
-  static const Color card = Color(0xFF111C3A);
-  static const Color cardElevated = Color(0xFF17254A);
-  static const Color cardBorder = Color(0xFF23355E);
-  static const Color glassBorder = Color(0x33FFFFFF);
+  // Exact handcrafted luxury color system (no pure black, no harsh white)
+  static const Color background = Color(0xFF071021);
+  static const Color surface = Color(0xFF101A35);
+  static const Color card = Color(0xFF162347);
+  static const Color cardBorder = Color(0x14FFFFFF); // rgba(255,255,255,0.08)
+  static const Color glassBorder = Color(0x1FFFFFFF); // rgba(255,255,255,0.12)
+  static const Color glassHighlight = Color(0x2EFFFFFF);
 
-  // Light Luxury Palette
-  static const Color lightBackground = Color(0xFFF3F6FC);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightCard = Color(0xFFEAF0FA);
-  static const Color lightBorder = Color(0xFFD5E0F2);
-
-  // Brand & Accents
-  static const Color primary = Color(0xFF2563EB); // Electric Blue
-  static const Color secondary = Color(0xFF8B5CF6); // Royal Purple
-  static const Color accent = Color(0xFF06B6D4); // Soft Cyan / Turquoise
-  static const Color sky = Color(0xFF38BDF8); // Sky Blue
-  static const Color success = Color(0xFF10B981); // Emerald
+  // Accents
+  static const Color primary = Color(0xFF4F8CFF);
+  static const Color secondary = Color(0xFF7C5CFF);
+  static const Color accent = Color(0xFF29D8FF);
+  static const Color sky = Color(0xFF63C5FF);
+  static const Color success = Color(0xFF14D27D);
   static const Color primaryDim = success;
-  static const Color warmHighlight = Color(0xFFF59E0B); // Subtle Amber
-  static const Color danger = Color(0xFFEF4444);
-  static const Color warning = Color(0xFFF59E0B);
+  static const Color warning = Color(0xFFFFB547);
+  static const Color danger = Color(0xFFFF5C72);
 
-  // Text
+  // Typography colors
   static const Color textPrimary = Color(0xFFF8FAFC);
-  static const Color textSecondary = Color(0xFFCBD5E1);
-  static const Color textMuted = Color(0xFF94A3B8);
+  static const Color textSecondary = Color(0xFFA8B4D6);
+  static const Color textMuted = Color(0xFF7B8AA7);
 
-  static const Color lightTextPrimary = Color(0xFF0F172A);
-  static const Color lightTextSecondary = Color(0xFF334155);
-  static const Color lightTextMuted = Color(0xFF64748B);
+  // Light theme counterpart
+  static const Color lightBackground = Color(0xFFEEF3FC);
+  static const Color lightSurface = Color(0xFFF8FAFE);
+  static const Color lightCard = Color(0xFFE5ECF8);
+  static const Color lightBorder = Color(0xFFCFD9EC);
+  static const Color lightTextPrimary = Color(0xFF0B152B);
+  static const Color lightTextSecondary = Color(0xFF334466);
+  static const Color lightTextMuted = Color(0xFF5D6F91);
 }
 
 class AppGradients {
-  static const LinearGradient primary = LinearGradient(
-    colors: [AppColors.sky, AppColors.primary, AppColors.secondary, AppColors.accent],
+  static const LinearGradient brand = LinearGradient(
+    colors: [AppColors.primary, AppColors.secondary, AppColors.accent],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  static const LinearGradient button = LinearGradient(
-    colors: [AppColors.primary, AppColors.secondary],
+  static const LinearGradient primary = LinearGradient(
+    colors: [AppColors.textPrimary, AppColors.accent, AppColors.primary, AppColors.secondary],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
 
-  static const LinearGradient aurora = LinearGradient(
+  static const LinearGradient button = LinearGradient(
+    colors: [AppColors.primary, AppColors.secondary],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient hairline = LinearGradient(
     colors: [
-      Color(0xFF060B1E),
-      Color(0xFF0B132B),
-      Color(0xFF131B3E),
+      Color(0x004F8CFF),
+      Color(0x994F8CFF),
+      Color(0x9929D8FF),
+      Color(0x997C5CFF),
+      Color(0x007C5CFF),
     ],
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
   );
 }
 
 class AppTheme {
-  static ThemeData get darkTheme => _buildTheme(Brightness.dark);
-  static ThemeData get lightTheme => _buildTheme(Brightness.light);
+  static ThemeData get darkTheme => _build(Brightness.dark);
+  static ThemeData get lightTheme => _build(Brightness.light);
 
-  static ThemeData _buildTheme(Brightness brightness) {
+  static ThemeData _build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
     final bg = isDark ? AppColors.background : AppColors.lightBackground;
     final surface = isDark ? AppColors.surface : AppColors.lightSurface;
@@ -77,7 +81,7 @@ class AppTheme {
         isDark ? AppColors.textSecondary : AppColors.lightTextSecondary;
     final txtMuted = isDark ? AppColors.textMuted : AppColors.lightTextMuted;
 
-    final baseText = GoogleFonts.manropeTextTheme(
+    final base = GoogleFonts.interTextTheme(
       isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme,
     );
 
@@ -88,84 +92,122 @@ class AppTheme {
       colorScheme: ColorScheme(
         brightness: brightness,
         primary: AppColors.primary,
-        onPrimary: Colors.white,
+        onPrimary: AppColors.textPrimary,
         secondary: AppColors.secondary,
-        onSecondary: Colors.white,
+        onSecondary: AppColors.textPrimary,
         tertiary: AppColors.accent,
         error: AppColors.danger,
-        onError: Colors.white,
+        onError: AppColors.textPrimary,
         surface: surface,
         onSurface: txtPrimary,
       ),
-      textTheme: baseText.copyWith(
+      textTheme: base.copyWith(
         displayLarge: GoogleFonts.spaceGrotesk(
-          fontSize: 54,
-          fontWeight: FontWeight.w800,
+          fontSize: 64,
+          fontWeight: FontWeight.w700,
           color: txtPrimary,
-          letterSpacing: -1.3,
-          height: 1.1,
+          letterSpacing: -2.0,
+          height: 1.05,
+        ),
+        headlineLarge: GoogleFonts.sora(
+          fontSize: 42,
+          fontWeight: FontWeight.w700,
+          color: txtPrimary,
+          letterSpacing: -1.1,
+          height: 1.15,
         ),
         headlineMedium: GoogleFonts.sora(
           fontSize: 34,
           fontWeight: FontWeight.w700,
           color: txtPrimary,
-          letterSpacing: -0.7,
-          height: 1.2,
+          letterSpacing: -0.9,
+          height: 1.18,
         ),
         titleLarge: GoogleFonts.spaceGrotesk(
-          fontSize: 20,
+          fontSize: 21,
           fontWeight: FontWeight.w700,
           color: txtPrimary,
-          letterSpacing: -0.2,
+          letterSpacing: -0.3,
         ),
         bodyLarge: GoogleFonts.inter(
           fontSize: 16,
           color: txtSecondary,
-          height: 1.65,
+          height: 1.7,
         ),
         bodyMedium: GoogleFonts.inter(
           fontSize: 14,
           color: txtMuted,
-          height: 1.55,
+          height: 1.6,
         ),
       ),
       cardTheme: CardThemeData(
         color: card,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(24),
           side: BorderSide(color: border, width: 1),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: surface.withValues(alpha: isDark ? 0.72 : 0.92),
-        labelStyle: TextStyle(color: txtMuted),
+        fillColor: (isDark ? AppColors.surface : Colors.white)
+            .withValues(alpha: isDark ? 0.55 : 0.9),
+        labelStyle: TextStyle(color: txtMuted, fontSize: 13.5),
         floatingLabelStyle: const TextStyle(
           color: AppColors.accent,
           fontWeight: FontWeight.w600,
+          fontSize: 12.5,
         ),
         hintStyle: TextStyle(color: txtMuted),
         contentPadding:
-            const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(color: border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(color: border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.6),
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.accent, width: 1.4),
         ),
       ),
     );
   }
 
+  static TextStyle display({
+    double fontSize = 52,
+    FontWeight fontWeight = FontWeight.w700,
+    Color color = AppColors.textPrimary,
+    double letterSpacing = -1.6,
+  }) {
+    return GoogleFonts.spaceGrotesk(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      letterSpacing: letterSpacing,
+      height: 1.08,
+    );
+  }
+
+  static TextStyle heading({
+    double fontSize = 36,
+    FontWeight fontWeight = FontWeight.w700,
+    Color color = AppColors.textPrimary,
+  }) {
+    return GoogleFonts.sora(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      letterSpacing: -0.9,
+      height: 1.16,
+    );
+  }
+
   static TextStyle mono({
-    double fontSize = 13,
+    double fontSize = 12.5,
     FontWeight fontWeight = FontWeight.w500,
     Color color = AppColors.accent,
   }) {
@@ -173,20 +215,7 @@ class AppTheme {
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
-    );
-  }
-
-  static TextStyle display({
-    double fontSize = 42,
-    FontWeight fontWeight = FontWeight.w800,
-    Color color = AppColors.textPrimary,
-  }) {
-    return GoogleFonts.spaceGrotesk(
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-      letterSpacing: -0.8,
-      height: 1.15,
+      letterSpacing: 0.4,
     );
   }
 }

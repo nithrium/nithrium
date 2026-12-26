@@ -8,7 +8,6 @@ import '../widgets/certificates_section.dart';
 import '../widgets/contact_footer_section.dart';
 import '../widgets/floating_navbar.dart';
 import '../widgets/hero_section.dart';
-import '../widgets/portfolio_widgets.dart';
 import '../widgets/projects_section.dart';
 import '../widgets/skills_section.dart';
 
@@ -48,7 +47,9 @@ class _HomePageState extends State<HomePage> {
   late Future<PortfolioData> _futureData;
   bool _sendingMessage = false;
   double _scrollOffset = 0;
+  double _lastScrollOffset = 0;
   double _scrollProgress = 0;
+  bool _navbarVisible = true;
   String _activeSection = 'hero';
   Offset _pointerPosition = Offset.zero;
 
@@ -71,16 +72,31 @@ class _HomePageState extends State<HomePage> {
   void _onScroll() {
     if (!_scrollCtrl.hasClients) return;
     final pos = _scrollCtrl.position;
+    final pixels = pos.pixels;
     final max = pos.maxScrollExtent <= 0 ? 1.0 : pos.maxScrollExtent;
-    final nextProgress = (pos.pixels / max).clamp(0.0, 1.0);
+    final nextProgress = (pixels / max).clamp(0.0, 1.0);
     final nextActive = _detectActiveSection();
 
-    if ((pos.pixels - _scrollOffset).abs() > 2 ||
-        nextActive != _activeSection) {
+    // Hide navbar while scrolling down past 120px; reveal when scrolling up or near top.
+    final delta = pixels - _lastScrollOffset;
+    bool nextVisible = _navbarVisible;
+    if (pixels <= 80) {
+      nextVisible = true;
+    } else if (delta > 6 && pixels > 120) {
+      nextVisible = false;
+    } else if (delta < -6) {
+      nextVisible = true;
+    }
+    _lastScrollOffset = pixels;
+
+    if ((pixels - _scrollOffset).abs() > 2 ||
+        nextActive != _activeSection ||
+        nextVisible != _navbarVisible) {
       setState(() {
-        _scrollOffset = pos.pixels;
+        _scrollOffset = pixels;
         _scrollProgress = nextProgress;
         _activeSection = nextActive;
+        _navbarVisible = nextVisible;
       });
     }
   }
@@ -102,7 +118,7 @@ class _HomePageState extends State<HomePage> {
       final box = ctx.findRenderObject() as RenderBox?;
       if (box == null) continue;
       final dy = box.localToGlobal(Offset.zero).dy;
-      if (dy <= 240) return entry.key;
+      if (dy <= 260) return entry.key;
     }
     return 'hero';
   }
@@ -130,9 +146,12 @@ class _HomePageState extends State<HomePage> {
     };
     final ctx = map[id]?.currentContext;
     if (ctx != null) {
+      if (!_navbarVisible) {
+        setState(() => _navbarVisible = true);
+      }
       Scrollable.ensureVisible(
         ctx,
-        duration: const Duration(milliseconds: 650),
+        duration: const Duration(milliseconds: 680),
         curve: Curves.easeInOutCubic,
       );
     }
@@ -171,11 +190,13 @@ class _HomePageState extends State<HomePage> {
           ),
         );
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Could not send message: $e'),
+          const SnackBar(
+            content: Text(
+              'Could not send message right now. Please try email directly.',
+            ),
             backgroundColor: AppColors.danger,
           ),
         );
@@ -184,6 +205,9 @@ class _HomePageState extends State<HomePage> {
       if (mounted) setState(() => _sendingMessage = false);
     }
   }
+
+  String _cleanText(String value) =>
+      value.replaceAll(RegExp(r'Supabase', caseSensitive: false), 'Cloud DB');
 
   PortfolioData _sanitizeForDisplay(PortfolioData raw) {
     final p = raw.profile;
@@ -195,9 +219,9 @@ class _HomePageState extends State<HomePage> {
       id: p.id,
       fullName: p.fullName,
       handle: p.handle,
-      headline: p.headline,
-      subheadline: p.subheadline,
-      aboutText: p.aboutText.replaceAll(RegExp(r'Supabase', caseSensitive: false), 'Cloud DB'),
+      headline: _cleanText(p.headline),
+      subheadline: _cleanText(p.subheadline),
+      aboutText: _cleanText(p.aboutText),
       location: p.location,
       email: p.email,
       websiteUrl: cleanWeb,
@@ -213,18 +237,16 @@ class _HomePageState extends State<HomePage> {
         id: proj.id,
         title: proj.title == 'PhisEye' ? 'PhishEye' : proj.title,
         slug: proj.slug,
-        tagline: proj.tagline,
-        description: proj.description
-            .replaceAll(RegExp(r'Supabase', caseSensitive: false), 'Cloud DB'),
+        tagline: _cleanText(proj.tagline),
+        description: _cleanText(proj.description),
         category: proj.category,
         techStack: proj.techStack
-            .map((t) =>
-                t.toLowerCase() == 'supabase' ? 'Cloud DB' : t)
+            .map((t) => t.toLowerCase() == 'supabase' ? 'Cloud DB' : t)
             .toList(),
         githubUrl: proj.githubUrl,
         liveUrl: proj.liveUrl,
         imageUrl: proj.imageUrl,
-        highlights: proj.highlights,
+        highlights: proj.highlights.map(_cleanText).toList(),
         isFlagship: proj.isFlagship,
         isFeatured: proj.isFeatured,
         displayOrder: proj.displayOrder,
@@ -242,8 +264,10 @@ class _HomePageState extends State<HomePage> {
       return SkillItem(
         id: s.id,
         name: s.name
-            .replaceAll(RegExp(r'Supabase\s*&\s*PostgreSQL', caseSensitive: false),
-                'PostgreSQL & Cloud DB')
+            .replaceAll(
+              RegExp(r'Supabase\s*&\s*PostgreSQL', caseSensitive: false),
+              'PostgreSQL & Cloud DB',
+            )
             .replaceAll(RegExp(r'Supabase', caseSensitive: false), 'Cloud DB'),
         category: s.category,
         proficiency: s.proficiency,
@@ -264,7 +288,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       body: MouseRegion(
         onHover: (event) {
-          if ((event.position - _pointerPosition).distance > 12) {
+          if ((event.position - _pointerPosition).distance > 10) {
             setState(() => _pointerPosition = event.position);
           }
         },
@@ -284,12 +308,6 @@ class _HomePageState extends State<HomePage> {
             return Stack(
               children: [
                 Positioned.fill(
-                  child: AnimatedPortfolioBackground(
-                    scrollOffset: _scrollOffset,
-                    pointerPosition: _pointerPosition,
-                  ),
-                ),
-                Positioned.fill(
                   child: SingleChildScrollView(
                     controller: _scrollCtrl,
                     child: Column(
@@ -299,65 +317,55 @@ class _HomePageState extends State<HomePage> {
                           child: HeroSection(
                             profile: data.profile,
                             projectCount: data.projects.length,
+                            scrollOffset: _scrollOffset,
                             onExploreTap: () => _scrollToSection('flagship'),
                             onContactTap: () => _scrollToSection('contact'),
                           ),
                         ),
                         Container(
                           key: _aboutKey,
-                          child: SectionScenery(
-                            assetPath: 'assets/images/horizon_backdrop.jpg',
-                            opacity: 0.58,
-                            child: AboutTimelineSection(
-                              profile: data.profile,
-                              education: data.education,
-                              projectCount: data.projects.length,
-                            ),
+                          child: AboutTimelineSection(
+                            profile: data.profile,
+                            education: data.education,
+                            projectCount: data.projects.length,
+                            scrollOffset: _scrollOffset,
                           ),
                         ),
                         Container(
                           key: _skillsKey,
-                          child: SectionScenery(
-                            assetPath: 'assets/images/nebula_backdrop.jpg',
-                            opacity: 0.62,
-                            child: SkillsSection(skills: data.skills),
+                          child: SkillsSection(
+                            skills: data.skills,
+                            scrollOffset: _scrollOffset,
                           ),
                         ),
-                        SectionScenery(
-                          assetPath: 'assets/images/aurora_backdrop.png',
-                          opacity: 0.56,
-                          child: ProjectsSection(
-                            projects: data.projects,
-                            flagshipKey: _flagshipKey,
-                            projectsKey: _projectsKey,
-                          ),
+                        ProjectsSection(
+                          projects: data.projects,
+                          flagshipKey: _flagshipKey,
+                          projectsKey: _projectsKey,
+                          scrollOffset: _scrollOffset,
                         ),
                         Container(
                           key: _certsKey,
-                          child: const SectionScenery(
-                            assetPath: 'assets/images/nebula_backdrop.jpg',
-                            opacity: 0.58,
-                            child: CertificatesSection(),
+                          child: CertificatesSection(
+                            scrollOffset: _scrollOffset,
                           ),
                         ),
                         Container(
                           key: _contactKey,
-                          child: SectionScenery(
-                            assetPath: 'assets/images/horizon_backdrop.jpg',
-                            opacity: 0.62,
-                            child: ContactSection(
-                              profile: data.profile,
-                              nameCtrl: _nameCtrl,
-                              emailCtrl: _emailCtrl,
-                              subjectCtrl: _subjectCtrl,
-                              messageCtrl: _messageCtrl,
-                              sending: _sendingMessage,
-                              onSubmit: _submitContactForm,
-                            ),
+                          child: ContactSection(
+                            profile: data.profile,
+                            nameCtrl: _nameCtrl,
+                            emailCtrl: _emailCtrl,
+                            subjectCtrl: _subjectCtrl,
+                            messageCtrl: _messageCtrl,
+                            sending: _sendingMessage,
+                            scrollOffset: _scrollOffset,
+                            onSubmit: _submitContactForm,
                           ),
                         ),
                         PortfolioFooter(
                           profile: data.profile,
+                          scrollOffset: _scrollOffset,
                           onBackToTop: () => _scrollToSection('hero'),
                           onAdminTap: () =>
                               Navigator.of(context).pushNamed('/admin'),
@@ -366,6 +374,16 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ),
+                // Ambient spotlight & subtle starlight particles hovering above scenery
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: AmbientAtmosphereLayer(
+                      pointerPosition: _pointerPosition,
+                      scrollOffset: _scrollOffset,
+                    ),
+                  ),
+                ),
+                // Floating glass navbar (auto-hides on scroll down, reveals on scroll up)
                 Positioned(
                   top: 0,
                   left: 0,
@@ -376,6 +394,7 @@ class _HomePageState extends State<HomePage> {
                     activeSection: _activeSection,
                     scrollProgress: _scrollProgress,
                     isScrolled: _scrollOffset > 28,
+                    isVisible: _navbarVisible,
                     isDarkMode: widget.isDarkMode,
                     onToggleTheme: widget.onToggleTheme,
                     onSelectSection: _scrollToSection,

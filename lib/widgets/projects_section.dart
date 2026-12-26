@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 import '../models/portfolio_models.dart';
 import '../theme/app_theme.dart';
-import 'portfolio_widgets.dart';
 import 'brand_icons.dart';
+import 'portfolio_widgets.dart';
 
+/// Apple product-page inspired Projects Showcase over projects_bg.jpg (rainy modern city):
+/// - Flagship products alternate left-right with large cinematic imagery + overlapping glass panel.
+/// - Remaining 10 GitHub builds use a filterable gallery with crisp high-contrast dark pill badges.
 class ProjectsSection extends StatefulWidget {
   final List<ProjectItem> projects;
   final GlobalKey flagshipKey;
   final GlobalKey projectsKey;
+  final double scrollOffset;
 
   const ProjectsSection({
     super.key,
     required this.projects,
     required this.flagshipKey,
     required this.projectsKey,
+    this.scrollOffset = 0,
   });
 
   @override
@@ -36,45 +41,49 @@ class _ProjectsSectionState extends State<ProjectsSection> {
             .toList();
 
     final width = MediaQuery.of(context).size.width;
-    final isWide = width >= 920;
-    final gridCols = width >= 1060 ? 3 : (width >= 680 ? 2 : 1);
+    final isWide = width >= 960;
+    final gridCols = width >= 1080 ? 3 : (width >= 680 ? 2 : 1);
 
-    return Column(
-      children: [
-        if (flagship.isNotEmpty)
-          RevealSection(
-            delayMs: 100,
-            child: Container(
+    return CinematicBackdrop(
+      assetPath: 'assets/images/projects_bg.jpg',
+      opacity: 0.72,
+      scrollOffset: widget.scrollOffset,
+      child: Column(
+        children: [
+          if (flagship.isNotEmpty)
+            Container(
               key: widget.flagshipKey,
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
+              padding: EdgeInsets.fromLTRB(
+                isWide ? 48 : 22,
+                isWide ? 112 : 72,
+                isWide ? 48 : 22,
+                40,
+              ),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1360),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SectionHeader(
-                        tag: 'FLAGSHIP SPOTLIGHT',
-                        title: 'WeedGuard AI & Hydro IQ',
+                      const EditorialHeader(
+                        eyebrow: 'Flagship Products',
+                        title: 'Engineered like real products.',
                         subtitle:
-                            'Production-grade AI and real-time cloud systems engineered for precision agriculture and smart water intelligence.',
+                            'Two flagship systems uniting mobile engineering, computer vision, and real-time cloud telemetry.',
                       ),
-                      const SizedBox(height: 32),
-                      GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: isWide ? 2 : 1,
-                          crossAxisSpacing: 24,
-                          mainAxisSpacing: 24,
-                          mainAxisExtent: isWide ? 450 : 465,
-                        ),
-                        itemCount: flagship.length,
-                        itemBuilder: (context, index) => _ProjectCard(
-                          project: flagship[index],
-                          isFlagship: true,
-                          onTap: () => _showCaseStudyDialog(flagship[index]),
+                      const SizedBox(height: 56),
+                      ...List.generate(
+                        flagship.length,
+                        (idx) => Padding(
+                          padding: const EdgeInsets.only(bottom: 56),
+                          child: _AppleFlagshipRow(
+                            project: flagship[idx],
+                            reverse: idx.isOdd,
+                            isWide: isWide,
+                            onCaseStudy: () =>
+                                _showCaseStudyDialog(flagship[idx]),
+                          ),
                         ),
                       ),
                     ],
@@ -82,53 +91,69 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                 ),
               ),
             ),
-          ),
-        RevealSection(
-          delayMs: 140,
-          child: Container(
+          Container(
             key: widget.projectsKey,
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 64),
+            padding: EdgeInsets.fromLTRB(
+              isWide ? 48 : 22,
+              44,
+              isWide ? 48 : 22,
+              isWide ? 112 : 72,
+            ),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1360),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SectionHeader(
-                      tag: 'ENGINEERING PORTFOLIO',
-                      title: 'Featured GitHub Builds',
+                    const EditorialHeader(
+                      eyebrow: 'Selected Archive',
+                      title: 'Every shipped repository.',
                       subtitle:
-                          'Click any project to inspect its case study, architecture highlights, and source repository.',
+                          'Select any build for its full engineering case study, challenge, and impact.',
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 28),
                     Wrap(
                       spacing: 10,
                       runSpacing: 10,
                       children: categories.map((cat) {
                         final selected = cat == _selectedCategory;
-                        return ChoiceChip(
-                          label: Text(cat),
-                          selected: selected,
-                          selectedColor:
-                              AppColors.primary.withValues(alpha: 0.26),
-                          side: BorderSide(
-                            color: selected
-                                ? AppColors.accent
-                                : AppColors.glassBorder,
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(999),
+                          onTap: () => setState(() => _selectedCategory = cat),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 9,
+                            ),
+                            decoration: BoxDecoration(
+                              gradient: selected ? AppGradients.button : null,
+                              color: selected
+                                  ? null
+                                  : AppColors.surface.withValues(alpha: 0.6),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: selected
+                                    ? AppColors.accent.withValues(alpha: 0.7)
+                                    : AppColors.glassBorder,
+                              ),
+                            ),
+                            child: Text(
+                              cat,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: selected
+                                    ? AppColors.textPrimary
+                                    : AppColors.textSecondary,
+                              ),
+                            ),
                           ),
-                          labelStyle: TextStyle(
-                            color: selected
-                                ? AppColors.sky
-                                : Theme.of(context).textTheme.bodyMedium?.color,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          onSelected: (_) =>
-                              setState(() => _selectedCategory = cat),
                         );
                       }).toList(),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 32),
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 280),
                       child: GridView.builder(
@@ -137,14 +162,13 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                         physics: const NeverScrollableScrollPhysics(),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: gridCols,
-                          crossAxisSpacing: 20,
-                          mainAxisSpacing: 20,
-                          mainAxisExtent: 360,
+                          crossAxisSpacing: 22,
+                          mainAxisSpacing: 22,
+                          mainAxisExtent: 372,
                         ),
                         itemCount: filtered.length,
-                        itemBuilder: (context, index) => _ProjectCard(
+                        itemBuilder: (context, index) => _GalleryProjectCard(
                           project: filtered[index],
-                          isFlagship: false,
                           onTap: () => _showCaseStudyDialog(filtered[index]),
                         ),
                       ),
@@ -154,13 +178,13 @@ class _ProjectsSectionState extends State<ProjectsSection> {
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   void _showCaseStudyDialog(ProjectItem p) {
-    final caseStudy = _caseStudyMeta(p);
+    final meta = _caseStudyMeta(p);
     showGeneralDialog<void>(
       context: context,
       barrierDismissible: true,
@@ -170,104 +194,131 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         child: Material(
           color: Colors.transparent,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 660, maxHeight: 720),
-            child: GlassHoverCard(
+            constraints: const BoxConstraints(maxWidth: 700, maxHeight: 740),
+            child: GlassSurface(
               glowColor: AppColors.accent,
-              padding: const EdgeInsets.all(28),
+              fillOpacity: 0.88,
+              padding: EdgeInsets.zero,
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      children: [
-                        TechBadge(
-                          label: p.isFlagship
-                              ? 'FLAGSHIP • ${p.category}'
-                              : p.category,
-                          color: AppColors.accent,
-                        ),
-                        const Spacer(),
-                        IconButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          icon: const Icon(Icons.close_rounded),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Text(p.title, style: Theme.of(ctx).textTheme.headlineMedium),
-                    if (p.tagline.isNotEmpty) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        p.tagline,
-                        style: AppTheme.mono(
-                          fontSize: 13,
-                          color: AppColors.sky,
+                    ClipRRect(
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(24),
+                      ),
+                      child: SizedBox(
+                        height: 220,
+                        width: double.infinity,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            _projectImage(p),
+                            Positioned(
+                              top: 16,
+                              left: 16,
+                              child: FrostedPill(
+                                label: p.isFlagship
+                                    ? 'FLAGSHIP • ${p.category}'
+                                    : p.category,
+                                color: AppColors.accent,
+                                darkOverlay: true,
+                              ),
+                            ),
+                            Positioned(
+                              top: 12,
+                              right: 12,
+                              child: IconButton.filled(
+                                style: IconButton.styleFrom(
+                                  backgroundColor: AppColors.background
+                                      .withValues(alpha: 0.72),
+                                ),
+                                onPressed: () => Navigator.pop(ctx),
+                                icon: const Icon(Icons.close_rounded,
+                                    color: AppColors.textPrimary),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
-                    const SizedBox(height: 18),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        _MetaPill('Role', caseStudy.role),
-                        _MetaPill('Duration', caseStudy.duration),
-                        _MetaPill('Category', p.category),
-                      ],
                     ),
-                    const SizedBox(height: 18),
-                    Text(p.description, style: Theme.of(ctx).textTheme.bodyLarge),
-                    const SizedBox(height: 16),
-                    _CaseBlock('Challenge', caseStudy.challenge, AppColors.warmHighlight),
-                    const SizedBox(height: 12),
-                    _CaseBlock('Impact', caseStudy.impact, AppColors.success),
-                    if (p.highlights.isNotEmpty) ...[
-                      const SizedBox(height: 16),
-                      ...p.highlights.map(
-                        (h) => Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(
-                                Icons.check_circle_outline_rounded,
-                                size: 17,
-                                color: AppColors.success,
+                    Padding(
+                      padding: const EdgeInsets.all(28),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(p.title,
+                              style: Theme.of(ctx).textTheme.headlineMedium),
+                          if (p.tagline.isNotEmpty) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              p.tagline,
+                              style: AppTheme.mono(
+                                fontSize: 13,
+                                color: AppColors.accent,
                               ),
-                              const SizedBox(width: 8),
-                              Expanded(child: Text(h)),
+                            ),
+                          ],
+                          const SizedBox(height: 18),
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              _MetaBlock('Role', meta.role),
+                              _MetaBlock('Duration', meta.duration),
+                              _MetaBlock('Domain', p.category),
                             ],
                           ),
-                        ),
+                          const SizedBox(height: 18),
+                          Text(p.description,
+                              style: Theme.of(ctx).textTheme.bodyLarge),
+                          const SizedBox(height: 16),
+                          _InsightPanel(
+                            'Challenge',
+                            meta.challenge,
+                            AppColors.warning,
+                          ),
+                          const SizedBox(height: 12),
+                          _InsightPanel(
+                            'Impact',
+                            meta.impact,
+                            AppColors.success,
+                          ),
+                          const SizedBox(height: 18),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: p.techStack
+                                .map((t) => FrostedPill(label: t))
+                                .toList(),
+                          ),
+                          const SizedBox(height: 24),
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              if (p.githubUrl.isNotEmpty)
+                                MagneticButton(
+                                  label: 'View on GitHub',
+                                  iconWidget: const GitHubIcon(
+                                    size: 16,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                  onPressed: () =>
+                                      launchExternalUrl(p.githubUrl),
+                                ),
+                              if (p.liveUrl.isNotEmpty)
+                                MagneticButton(
+                                  label: 'Live Demo',
+                                  icon: Icons.open_in_new_rounded,
+                                  secondary: true,
+                                  onPressed: () => launchExternalUrl(p.liveUrl),
+                                ),
+                            ],
+                          ),
+                        ],
                       ),
-                    ],
-                    const SizedBox(height: 18),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children:
-                          p.techStack.map((t) => TechBadge(label: t)).toList(),
-                    ),
-                    const SizedBox(height: 24),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        if (p.githubUrl.isNotEmpty)
-                          GradientButton(
-                            label: 'View on GitHub',
-                            icon: Icons.code_rounded,
-                            onPressed: () => launchExternalUrl(p.githubUrl),
-                          ),
-                        if (p.liveUrl.isNotEmpty)
-                          GradientButton(
-                            label: 'Live Demo',
-                            icon: Icons.open_in_new_rounded,
-                            outlined: true,
-                            onPressed: () => launchExternalUrl(p.liveUrl),
-                          ),
-                      ],
                     ),
                   ],
                 ),
@@ -288,174 +339,101 @@ class _ProjectsSectionState extends State<ProjectsSection> {
     );
   }
 
-  _CaseStudyMeta _caseStudyMeta(ProjectItem p) {
+  static Widget _projectImage(ProjectItem p) {
+    if (p.imageUrl.isNotEmpty) {
+      return Image.network(
+        p.imageUrl,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Image.asset(
+          'assets/images/projects/${p.slug}.jpg',
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) =>
+              Container(color: AppColors.surface),
+        ),
+      );
+    }
+    return Image.asset(
+      'assets/images/projects/${p.slug}.jpg',
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => Container(color: AppColors.surface),
+    );
+  }
+
+  _CaseMeta _caseStudyMeta(ProjectItem p) {
     if (p.slug.contains('weed')) {
-      return const _CaseStudyMeta(
+      return const _CaseMeta(
         role: 'Lead Mobile & AI Engineer',
         duration: '2025 – Present',
         challenge:
-            'Accurate real-time crop vs. weed distinction across variable field lighting on mobile devices.',
+            'Distinguishing crops from weeds accurately under varied outdoor field lighting on mobile hardware.',
         impact:
-            'Enables targeted spot-treatment recommendations, reducing unnecessary herbicide usage.',
+            'Delivers instant spot-treatment insights that minimize unnecessary herbicide application.',
       );
     }
     if (p.slug.contains('hydro')) {
-      return const _CaseStudyMeta(
+      return const _CaseMeta(
         role: 'Full-Stack & Telemetry Architect',
         duration: '2025 – Present',
         challenge:
-            'Detecting subtle water-usage anomalies and presenting actionable conservation telemetry in real time.',
+            'Surfacing real-time consumption anomalies and leak alerts cleanly across mobile and web.',
         impact:
-            'Centralizes usage analytics and automated leak alerts in a responsive Flutter + cloud dashboard.',
+            'Centralizes IoT telemetry and conservation intelligence in one unified cloud dashboard.',
       );
     }
-    if (p.slug.contains('phish')) {
-      return const _CaseStudyMeta(
-        role: 'Security Engineer',
-        duration: '2025',
-        challenge:
-            'Evaluating deceptive URLs and obfuscated redirects quickly on mobile.',
-        impact:
-            'Surfaces phishing risk indicators before users open malicious links.',
-      );
-    }
-    return _CaseStudyMeta(
-      role: 'Creator & Full-Stack Engineer',
+    return _CaseMeta(
+      role: 'Creator & Software Engineer',
       duration: '2025 – 2026',
       challenge:
-          'Designing a fast, maintainable architecture with clean UX across devices.',
+          'Delivering clean, maintainable architecture with snappy UX across devices.',
       impact:
-          'Shipped as open-source on GitHub with modular ${p.category} components.',
+          'Published openly on GitHub with modular ${p.category} engineering patterns.',
     );
   }
 }
 
-class _CaseStudyMeta {
-  final String role;
-  final String duration;
-  final String challenge;
-  final String impact;
-
-  const _CaseStudyMeta({
-    required this.role,
-    required this.duration,
-    required this.challenge,
-    required this.impact,
-  });
-}
-
-class _MetaPill extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _MetaPill(this.label, this.value);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.glassBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: AppTheme.mono(fontSize: 10.5, color: AppColors.textMuted)),
-          const SizedBox(height: 2),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-        ],
-      ),
-    );
-  }
-}
-
-class _CaseBlock extends StatelessWidget {
-  final String title;
-  final String body;
-  final Color color;
-
-  const _CaseBlock(this.title, this.body, this.color);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: AppTheme.mono(fontSize: 11.5, color: color)),
-          const SizedBox(height: 4),
-          Text(body, style: Theme.of(context).textTheme.bodyMedium),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProjectCard extends StatelessWidget {
+class _AppleFlagshipRow extends StatefulWidget {
   final ProjectItem project;
-  final bool isFlagship;
-  final VoidCallback onTap;
+  final bool reverse;
+  final bool isWide;
+  final VoidCallback onCaseStudy;
 
-  const _ProjectCard({
+  const _AppleFlagshipRow({
     required this.project,
-    required this.isFlagship,
-    required this.onTap,
+    required this.reverse,
+    required this.isWide,
+    required this.onCaseStudy,
   });
 
   @override
+  State<_AppleFlagshipRow> createState() => _AppleFlagshipRowState();
+}
+
+class _AppleFlagshipRowState extends State<_AppleFlagshipRow> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    final accent = _accentForCategory(project.category, project.slug);
-    return GlassHoverCard(
-      enableTilt: true,
-      glowColor: accent,
-      onTap: onTap,
-      padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Animated mockup header
-          Container(
-            height: isFlagship ? 162 : 118,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  accent.withValues(alpha: 0.34),
-                  AppColors.secondary.withValues(alpha: 0.24),
-                  AppColors.surface,
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
+    final p = widget.project;
+    final accent =
+        p.slug.contains('hydro') ? AppColors.accent : AppColors.success;
+
+    final mediaBlock = MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onCaseStudy,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(28),
+          child: AspectRatio(
+            aspectRatio: 16 / 10,
             child: Stack(
+              fit: StackFit.expand,
               children: [
-                Positioned.fill(
-                  child: project.imageUrl.isNotEmpty
-                      ? Image.network(
-                          project.imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Image.asset(
-                            'assets/images/projects/${project.slug}.jpg',
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) =>
-                                const SizedBox.shrink(),
-                          ),
-                        )
-                      : Image.asset(
-                          'assets/images/projects/${project.slug}.jpg',
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                        ),
+                AnimatedScale(
+                  scale: _hovered ? 1.05 : 1.0,
+                  duration: const Duration(milliseconds: 420),
+                  curve: Curves.easeOutCubic,
+                  child: _ProjectsSectionImageHelper.build(p),
                 ),
                 Positioned.fill(
                   child: DecoratedBox(
@@ -464,119 +442,287 @@ class _ProjectCard extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.black.withValues(alpha: 0.10),
-                          AppColors.card.withValues(alpha: 0.45),
+                          Colors.transparent,
+                          AppColors.background.withValues(alpha: 0.45),
                         ],
                       ),
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: AppColors.background.withValues(alpha: 0.78),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: accent.withValues(alpha: 0.45),
-                          ),
-                        ),
-                        child: Icon(
-                          _iconForProject(project.slug, project.category),
-                          color: accent,
-                          size: 20,
-                        ),
-                      ),
-                      const Spacer(),
-                      TechBadge(
-                        label: isFlagship ? 'FLAGSHIP' : project.category,
-                        color: accent,
-                      ),
-                    ],
+                Positioned(
+                  top: 20,
+                  left: 20,
+                  child: FrostedPill(
+                    label: 'FLAGSHIP',
+                    color: accent,
+                    darkOverlay: true,
                   ),
                 ),
               ],
             ),
           ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    project.title,
-                    style: Theme.of(context).textTheme.titleLarge,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (isFlagship && project.tagline.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      project.tagline,
-                      style: AppTheme.mono(fontSize: 11.5, color: accent),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    );
+
+    final infoBlock = GlassSurface(
+      glowColor: accent,
+      fillOpacity: 0.56,
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            p.title,
+            style: AppTheme.heading(
+              fontSize: widget.isWide ? 36 : 26,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            p.tagline,
+            style: AppTheme.mono(fontSize: 12.5, color: accent),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            p.description,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          if (p.highlights.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            ...p.highlights.map(
+              (h) => Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.check_rounded, size: 17, color: accent),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        h,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
+                      ),
                     ),
                   ],
-                  const SizedBox(height: 8),
-                  Text(
-                    project.description,
-                    maxLines: isFlagship ? 3 : 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  const Spacer(),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: project.techStack
-                        .take(isFlagship ? 4 : 3)
-                        .map((t) => TechBadge(label: t))
-                        .toList(),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      if (project.githubUrl.isNotEmpty)
-                        _CardActionLink(
-                          iconWidget: GitHubIcon(
-                            size: 14,
-                            color: AppColors.sky,
-                          ),
-                          label: 'GitHub',
-                          onTap: () => launchExternalUrl(project.githubUrl),
-                        ),
-                      if (project.liveUrl.isNotEmpty) ...[
-                        const SizedBox(width: 12),
-                        _CardActionLink(
-                          icon: Icons.open_in_new_rounded,
-                          label: 'Live Preview',
-                          onTap: () => launchExternalUrl(project.liveUrl),
-                        ),
-                      ],
-                      const Spacer(),
-                      Text(
-                        'Case Study →',
-                        style: AppTheme.mono(fontSize: 11.5, color: accent),
-                      ),
-                    ],
-                  ),
-                ],
+                ),
               ),
             ),
+          ],
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: p.techStack
+                .map((t) => FrostedPill(label: t, color: accent))
+                .toList(),
+          ),
+          const SizedBox(height: 26),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              MagneticButton(
+                label: 'Case Study',
+                icon: Icons.north_east_rounded,
+                compact: true,
+                onPressed: widget.onCaseStudy,
+              ),
+              if (p.githubUrl.isNotEmpty)
+                MagneticButton(
+                  label: 'GitHub',
+                  iconWidget: const GitHubIcon(
+                    size: 15,
+                    color: AppColors.textPrimary,
+                  ),
+                  secondary: true,
+                  compact: true,
+                  onPressed: () => launchExternalUrl(p.githubUrl),
+                ),
+            ],
           ),
         ],
       ),
     );
+
+    if (!widget.isWide) {
+      return Column(
+        children: [
+          mediaBlock,
+          const SizedBox(height: 18),
+          infoBlock,
+        ],
+      );
+    }
+
+    return Row(
+      children: widget.reverse
+          ? [
+              Expanded(flex: 5, child: infoBlock),
+              const SizedBox(width: 32),
+              Expanded(flex: 7, child: mediaBlock),
+            ]
+          : [
+              Expanded(flex: 7, child: mediaBlock),
+              const SizedBox(width: 32),
+              Expanded(flex: 5, child: infoBlock),
+            ],
+    );
+  }
+}
+
+class _GalleryProjectCard extends StatefulWidget {
+  final ProjectItem project;
+  final VoidCallback onTap;
+
+  const _GalleryProjectCard({required this.project, required this.onTap});
+
+  @override
+  State<_GalleryProjectCard> createState() => _GalleryProjectCardState();
+}
+
+class _GalleryProjectCardState extends State<_GalleryProjectCard> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.project;
+    final accent = _accent(p.category, p.slug);
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GlassSurface(
+        enableTilt: true,
+        glowColor: accent,
+        fillOpacity: 0.46,
+        onTap: widget.onTap,
+        padding: EdgeInsets.zero,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 146,
+              width: double.infinity,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(24),
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    AnimatedScale(
+                      scale: _hovered ? 1.07 : 1.0,
+                      duration: const Duration(milliseconds: 360),
+                      curve: Curves.easeOutCubic,
+                      child: _ProjectsSectionImageHelper.build(p),
+                    ),
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.black.withValues(alpha: 0.08),
+                              AppColors.background.withValues(alpha: 0.48),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 12,
+                      right: 12,
+                      child: FrostedPill(
+                        label: p.category,
+                        color: accent,
+                        darkOverlay: true,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      p.title,
+                      style: Theme.of(context).textTheme.titleLarge,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      p.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const Spacer(),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: p.techStack
+                          .take(3)
+                          .map((t) => FrostedPill(label: t, color: accent))
+                          .toList(),
+                    ),
+                    const SizedBox(height: 14),
+                    Row(
+                      children: [
+                        if (p.githubUrl.isNotEmpty)
+                          InkWell(
+                            borderRadius: BorderRadius.circular(8),
+                            onTap: () => launchExternalUrl(p.githubUrl),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                GitHubIcon(
+                                  size: 14,
+                                  color: Theme.of(context).brightness ==
+                                          Brightness.dark
+                                      ? AppColors.textPrimary
+                                      : AppColors.lightTextPrimary,
+                                ),
+                                const SizedBox(width: 6),
+                                const Text(
+                                  'GitHub',
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        const Spacer(),
+                        Text(
+                          'Case Study →',
+                          style: AppTheme.mono(fontSize: 11.5, color: accent),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
-  Color _accentForCategory(String category, String slug) {
-    if (slug.contains('hydro')) return AppColors.sky;
+  Color _accent(String category, String slug) {
+    if (slug.contains('hydro')) return AppColors.accent;
     if (slug.contains('weed')) return AppColors.success;
     switch (category.toLowerCase()) {
       case 'cybersecurity':
@@ -584,56 +730,105 @@ class _ProjectCard extends StatelessWidget {
       case 'ai':
         return AppColors.secondary;
       case 'python':
-        return AppColors.accent;
+        return AppColors.sky;
       default:
         return AppColors.primary;
     }
   }
+}
 
-  IconData _iconForProject(String slug, String category) {
-    if (slug.contains('hydro')) return Icons.water_drop_outlined;
-    if (slug.contains('weed')) return Icons.eco_outlined;
-    if (category.toLowerCase() == 'cybersecurity') return Icons.security_rounded;
-    if (category.toLowerCase() == 'python') return Icons.terminal_rounded;
-    return Icons.layers_outlined;
+class _ProjectsSectionImageHelper {
+  static Widget build(ProjectItem p) {
+    if (p.imageUrl.isNotEmpty) {
+      return Image.network(
+        p.imageUrl,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Image.asset(
+          'assets/images/projects/${p.slug}.jpg',
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => Container(color: AppColors.surface),
+        ),
+      );
+    }
+    return Image.asset(
+      'assets/images/projects/${p.slug}.jpg',
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => Container(color: AppColors.surface),
+    );
   }
 }
 
-class _CardActionLink extends StatelessWidget {
-  final IconData? icon;
-  final Widget? iconWidget;
-  final String label;
-  final VoidCallback onTap;
+class _CaseMeta {
+  final String role;
+  final String duration;
+  final String challenge;
+  final String impact;
 
-  const _CardActionLink({
-    this.icon,
-    this.iconWidget,
-    required this.label,
-    required this.onTap,
+  const _CaseMeta({
+    required this.role,
+    required this.duration,
+    required this.challenge,
+    required this.impact,
   });
+}
+
+class _MetaBlock extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _MetaBlock(this.label, this.value);
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            iconWidget ?? Icon(icon, size: 14, color: AppColors.sky),
-            const SizedBox(width: 5),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: AppColors.sky,
-              ),
-            ),
-          ],
-        ),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surface.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: AppTheme.mono(fontSize: 10.5, color: AppColors.textMuted),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InsightPanel extends StatelessWidget {
+  final String title;
+  final String body;
+  final Color color;
+
+  const _InsightPanel(this.title, this.body, this.color);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withValues(alpha: 0.30)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: AppTheme.mono(fontSize: 11.5, color: color)),
+          const SizedBox(height: 4),
+          Text(body, style: Theme.of(context).textTheme.bodyMedium),
+        ],
       ),
     );
   }

@@ -9,12 +9,15 @@ class NavSectionItem {
   const NavSectionItem({required this.id, required this.label});
 }
 
+/// Transparent floating glass navbar that hides while scrolling down, reveals on scroll up,
+/// morphs the logo scale subtly, and displays a hairline progress bar.
 class FloatingNavbar extends StatelessWidget {
   final String handle;
   final List<NavSectionItem> items;
   final String activeSection;
   final double scrollProgress;
   final bool isScrolled;
+  final bool isVisible;
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
   final ValueChanged<String> onSelectSection;
@@ -27,6 +30,7 @@ class FloatingNavbar extends StatelessWidget {
     required this.activeSection,
     required this.scrollProgress,
     required this.isScrolled,
+    required this.isVisible,
     required this.isDarkMode,
     required this.onToggleTheme,
     required this.onSelectSection,
@@ -36,140 +40,161 @@ class FloatingNavbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isWide = MediaQuery.of(context).size.width >= 960;
+    final fg = isDarkMode ? AppColors.textPrimary : AppColors.lightTextPrimary;
 
-    return SafeArea(
-      bottom: false,
-      child: ClipRect(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: (isDarkMode
-                      ? AppColors.background
-                      : AppColors.lightSurface)
-                  .withValues(alpha: isScrolled ? 0.88 : 0.68),
-              border: Border(
-                bottom: BorderSide(
-                  color: isDarkMode
-                      ? AppColors.glassBorder
-                      : AppColors.lightBorder,
-                  width: 1,
-                ),
+    return AnimatedSlide(
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+      offset: isVisible ? Offset.zero : const Offset(0, -1.1),
+      child: AnimatedOpacity(
+        duration: const Duration(milliseconds: 240),
+        opacity: isVisible ? 1.0 : 0.0,
+        child: SafeArea(
+          bottom: false,
+          child: ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(
+                sigmaX: isScrolled ? 22 : 12,
+                sigmaY: isScrolled ? 22 : 12,
               ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnimatedPadding(
-                  duration: const Duration(milliseconds: 220),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isWide ? 36 : 18,
-                    vertical: isScrolled ? 8 : 13,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 260),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: (isDarkMode
+                          ? AppColors.background
+                          : AppColors.lightSurface)
+                      .withValues(alpha: isScrolled ? 0.72 : 0.28),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: isScrolled
+                          ? (isDarkMode
+                              ? AppColors.glassBorder
+                              : AppColors.lightBorder)
+                          : Colors.transparent,
+                      width: 1,
+                    ),
                   ),
-                  child: Row(
-                    children: [
-                      Semantics(
-                        label: 'Portfolio Home',
-                        child: InkWell(
-                          onTap: () => onSelectSection('hero'),
-                          borderRadius: BorderRadius.circular(12),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(11),
-                                child: Image.asset(
-                                  'assets/images/logo.png',
-                                  width: isScrolled ? 40 : 46,
-                                  height: isScrolled ? 40 : 46,
-                                  fit: BoxFit.cover,
-                                ),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedPadding(
+                      duration: const Duration(milliseconds: 240),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isWide ? 40 : 18,
+                        vertical: isScrolled ? 10 : 16,
+                      ),
+                      child: Row(
+                        children: [
+                          Semantics(
+                            label: 'Portfolio Home',
+                            child: InkWell(
+                              onTap: () => onSelectSection('hero'),
+                              borderRadius: BorderRadius.circular(12),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  AnimatedScale(
+                                    scale: isScrolled ? 0.88 : 1.0,
+                                    duration: const Duration(milliseconds: 260),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(11),
+                                      child: Image.asset(
+                                        'assets/images/logo.png',
+                                        width: 44,
+                                        height: 44,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    handle,
+                                    style: AppTheme.display(
+                                      fontSize: isScrolled ? 19 : 21,
+                                      fontWeight: FontWeight.w700,
+                                      color: fg,
+                                      letterSpacing: -0.5,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 12),
-                              Text(
-                                handle,
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: -0.4,
-                                  color: isDarkMode
-                                      ? AppColors.textPrimary
-                                      : AppColors.lightTextPrimary,
-                                ),
+                            ),
+                          ),
+                          const Spacer(),
+                          if (isWide) ...[
+                            ...items.map(
+                              (item) => _MagneticNavLink(
+                                label: item.label,
+                                isActive: activeSection == item.id,
+                                isDarkMode: isDarkMode,
+                                onTap: () => onSelectSection(item.id),
                               ),
-                            ],
+                            ),
+                            const SizedBox(width: 12),
+                            IconButton(
+                              tooltip: isDarkMode
+                                  ? 'Switch to Light Theme'
+                                  : 'Switch to Dark Theme',
+                              onPressed: onToggleTheme,
+                              icon: Icon(
+                                isDarkMode
+                                    ? Icons.light_mode_rounded
+                                    : Icons.dark_mode_rounded,
+                                size: 19,
+                                color: isDarkMode
+                                    ? AppColors.accent
+                                    : AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            _AdminPill(
+                              isDarkMode: isDarkMode,
+                              onTap: onAdminTap,
+                            ),
+                          ] else ...[
+                            IconButton(
+                              tooltip: isDarkMode
+                                  ? 'Switch to Light Theme'
+                                  : 'Switch to Dark Theme',
+                              onPressed: onToggleTheme,
+                              icon: Icon(
+                                isDarkMode
+                                    ? Icons.light_mode_rounded
+                                    : Icons.dark_mode_rounded,
+                                size: 19,
+                                color: fg,
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'Open Menu',
+                              icon: Icon(Icons.menu_rounded, color: fg),
+                              onPressed: () => _openMobileSheet(context),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    // Hairline animated progress bar
+                    SizedBox(
+                      height: 2,
+                      width: double.infinity,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: FractionallySizedBox(
+                          widthFactor: scrollProgress.clamp(0.0, 1.0),
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              gradient: AppGradients.brand,
+                            ),
                           ),
                         ),
                       ),
-                      const Spacer(),
-                      if (isWide) ...[
-                        ...items.map(
-                          (item) => _NavLink(
-                            label: item.label,
-                            isActive: activeSection == item.id,
-                            isDarkMode: isDarkMode,
-                            onTap: () => onSelectSection(item.id),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton(
-                          tooltip: isDarkMode
-                              ? 'Switch to Light Theme'
-                              : 'Switch to Dark Theme',
-                          onPressed: onToggleTheme,
-                          icon: Icon(
-                            isDarkMode
-                                ? Icons.light_mode_rounded
-                                : Icons.dark_mode_rounded,
-                            size: 20,
-                            color: isDarkMode
-                                ? AppColors.sky
-                                : AppColors.primary,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        _AdminButton(
-                          isDarkMode: isDarkMode,
-                          onTap: onAdminTap,
-                        ),
-                      ] else ...[
-                        IconButton(
-                          tooltip: isDarkMode
-                              ? 'Switch to Light Theme'
-                              : 'Switch to Dark Theme',
-                          onPressed: onToggleTheme,
-                          icon: Icon(
-                            isDarkMode
-                                ? Icons.light_mode_rounded
-                                : Icons.dark_mode_rounded,
-                            size: 20,
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: 'Open Navigation Menu',
-                          icon: Icon(
-                            Icons.menu_rounded,
-                            color: isDarkMode
-                                ? AppColors.textPrimary
-                                : AppColors.lightTextPrimary,
-                          ),
-                          onPressed: () => _openMobileMenu(context),
-                        ),
-                      ],
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                LinearProgressIndicator(
-                  value: scrollProgress.clamp(0.0, 1.0),
-                  minHeight: 2.5,
-                  backgroundColor: Colors.transparent,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                    AppColors.accent,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -177,21 +202,21 @@ class FloatingNavbar extends StatelessWidget {
     );
   }
 
-  void _openMobileMenu(BuildContext context) {
+  void _openMobileSheet(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
       builder: (ctx) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
           child: Container(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 30),
             decoration: BoxDecoration(
-              color: (isDarkMode ? AppColors.card : AppColors.lightSurface)
+              color: (isDarkMode ? AppColors.surface : AppColors.lightSurface)
                   .withValues(alpha: 0.94),
               borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(24)),
+                  const BorderRadius.vertical(top: Radius.circular(28)),
               border: Border(
                 top: BorderSide(
                   color: isDarkMode
@@ -204,6 +229,17 @@ class FloatingNavbar extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    margin: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: AppColors.textMuted.withValues(alpha: 0.4),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
                 ...items.map(
                   (item) => ListTile(
                     title: Text(
@@ -230,8 +266,8 @@ class FloatingNavbar extends StatelessWidget {
                 const Divider(),
                 ListTile(
                   leading: const Icon(
-                    Icons.admin_panel_settings_outlined,
-                    color: AppColors.secondary,
+                    Icons.lock_outline_rounded,
+                    color: AppColors.primary,
                   ),
                   title: const Text('Admin Portal'),
                   onTap: () {
@@ -248,13 +284,13 @@ class FloatingNavbar extends StatelessWidget {
   }
 }
 
-class _NavLink extends StatefulWidget {
+class _MagneticNavLink extends StatefulWidget {
   final String label;
   final bool isActive;
   final bool isDarkMode;
   final VoidCallback onTap;
 
-  const _NavLink({
+  const _MagneticNavLink({
     required this.label,
     required this.isActive,
     required this.isDarkMode,
@@ -262,47 +298,63 @@ class _NavLink extends StatefulWidget {
   });
 
   @override
-  State<_NavLink> createState() => _NavLinkState();
+  State<_MagneticNavLink> createState() => _MagneticNavLinkState();
 }
 
-class _NavLinkState extends State<_NavLink> {
+class _MagneticNavLinkState extends State<_MagneticNavLink> {
   bool _hovered = false;
+  Offset _pull = Offset.zero;
 
   @override
   Widget build(BuildContext context) {
-    final highlighted = widget.isActive || _hovered;
-    final activeText =
+    final activeColor =
         widget.isDarkMode ? AppColors.textPrimary : AppColors.lightTextPrimary;
-    final mutedText =
-        widget.isDarkMode ? AppColors.textMuted : AppColors.lightTextMuted;
+    final mutedColor =
+        widget.isDarkMode ? AppColors.textSecondary : AppColors.lightTextMuted;
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
+      onExit: (_) => setState(() {
+        _hovered = false;
+        _pull = Offset.zero;
+      }),
+      onHover: (e) {
+        final box = context.findRenderObject() as RenderBox?;
+        if (box != null && box.size.width > 0) {
+          setState(() {
+            _pull = Offset(
+              (e.localPosition.dx / box.size.width - 0.5) * 4,
+              (e.localPosition.dy / box.size.height - 0.5) * 2,
+            );
+          });
+        }
+      },
       child: GestureDetector(
         onTap: widget.onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          transform: Matrix4.translationValues(_pull.dx, _pull.dy, 0),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 widget.label,
                 style: TextStyle(
-                  color: highlighted ? activeText : mutedText,
+                  color: widget.isActive || _hovered ? activeColor : mutedColor,
+                  fontSize: 13.5,
                   fontWeight:
                       widget.isActive ? FontWeight.w700 : FontWeight.w500,
-                  fontSize: 14,
                 ),
               ),
               const SizedBox(height: 4),
               AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
                 height: 2,
-                width: widget.isActive ? 22 : (_hovered ? 14 : 0),
+                width: widget.isActive ? 20 : (_hovered ? 12 : 0),
                 decoration: BoxDecoration(
-                  gradient: AppGradients.button,
+                  gradient: AppGradients.brand,
                   borderRadius: BorderRadius.circular(999),
                 ),
               ),
@@ -314,64 +366,66 @@ class _NavLinkState extends State<_NavLink> {
   }
 }
 
-class _AdminButton extends StatefulWidget {
+class _AdminPill extends StatefulWidget {
   final bool isDarkMode;
   final VoidCallback onTap;
 
-  const _AdminButton({
-    required this.isDarkMode,
-    required this.onTap,
-  });
+  const _AdminPill({required this.isDarkMode, required this.onTap});
 
   @override
-  State<_AdminButton> createState() => _AdminButtonState();
+  State<_AdminPill> createState() => _AdminPillState();
 }
 
-class _AdminButtonState extends State<_AdminButton> {
+class _AdminPillState extends State<_AdminPill> {
   bool _hovered = false;
 
   @override
   Widget build(BuildContext context) {
-    final textColor = _hovered || widget.isDarkMode
-        ? Colors.white
-        : AppColors.lightTextPrimary;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: InkWell(
         onTap: widget.onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(999),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
           decoration: BoxDecoration(
             gradient: _hovered ? AppGradients.button : null,
             color: _hovered
                 ? null
                 : (widget.isDarkMode
-                    ? AppColors.surface.withValues(alpha: 0.8)
-                    : Colors.white),
-            borderRadius: BorderRadius.circular(12),
+                    ? AppColors.surface.withValues(alpha: 0.55)
+                    : Colors.white.withValues(alpha: 0.9)),
+            borderRadius: BorderRadius.circular(999),
             border: Border.all(
               color: _hovered
-                  ? AppColors.secondary
+                  ? AppColors.accent.withValues(alpha: 0.65)
                   : (widget.isDarkMode
-                      ? AppColors.glassBorder
+                      ? AppColors.glassHighlight
                       : AppColors.lightBorder),
             ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.lock_outline, size: 15, color: textColor),
-              const SizedBox(width: 6),
+              Icon(
+                Icons.lock_outline_rounded,
+                size: 14,
+                color: _hovered || widget.isDarkMode
+                    ? AppColors.textPrimary
+                    : AppColors.lightTextPrimary,
+              ),
+              const SizedBox(width: 7),
               Text(
                 'Admin',
                 style: TextStyle(
-                  fontSize: 13.5,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: textColor,
+                  color: _hovered || widget.isDarkMode
+                      ? AppColors.textPrimary
+                      : AppColors.lightTextPrimary,
                 ),
               ),
             ],
