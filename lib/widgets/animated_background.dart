@@ -2,133 +2,184 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// Ambient starfield, aurora rays, and interactive cursor spotlight layered above section scenery.
-class AmbientAtmosphereLayer extends StatefulWidget {
+/// Ultra-light precision CAD atmosphere overlay: pointer-following hairline
+/// crosshair, localized drafting dot illumination, and micro scroll-linked edge
+/// ruler ticks. Repaints strictly on pointer, scroll, or theme changes (zero
+/// idle CPU spin, zero neon orbs).
+class DraftingAtmosphereLayer extends StatelessWidget {
   final Offset pointerPosition;
   final double scrollOffset;
+  final bool showCrosshair;
+  final bool showDotIllumination;
+  final bool showMarginRuler;
 
-  const AmbientAtmosphereLayer({
+  const DraftingAtmosphereLayer({
     super.key,
     required this.pointerPosition,
     required this.scrollOffset,
+    this.showCrosshair = true,
+    this.showDotIllumination = true,
+    this.showMarginRuler = true,
   });
 
   @override
-  State<AmbientAtmosphereLayer> createState() => _AmbientAtmosphereLayerState();
-}
-
-class _AmbientAtmosphereLayerState extends State<AmbientAtmosphereLayer>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 28),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = AppColors.isDark(context);
     return RepaintBoundary(
       child: IgnorePointer(
-        child: AnimatedBuilder(
-          animation: _ctrl,
-          builder: (_, __) => CustomPaint(
-            painter: _AtmospherePainter(
-              progress: _ctrl.value,
-              pointer: widget.pointerPosition,
-              scrollOffset: widget.scrollOffset,
-              isDark: isDark,
-            ),
-            size: Size.infinite,
+        child: CustomPaint(
+          painter: _DraftingAtmospherePainter(
+            pointer: pointerPosition,
+            scrollOffset: scrollOffset,
+            isDark: isDark,
+            showCrosshair: showCrosshair,
+            showDotIllumination: showDotIllumination,
+            showMarginRuler: showMarginRuler,
           ),
+          size: Size.infinite,
         ),
       ),
     );
   }
 }
 
-class _AtmospherePainter extends CustomPainter {
-  final double progress;
+class _DraftingAtmospherePainter extends CustomPainter {
   final Offset pointer;
   final double scrollOffset;
   final bool isDark;
+  final bool showCrosshair;
+  final bool showDotIllumination;
+  final bool showMarginRuler;
 
-  const _AtmospherePainter({
-    required this.progress,
+  const _DraftingAtmospherePainter({
     required this.pointer,
     required this.scrollOffset,
     required this.isDark,
+    required this.showCrosshair,
+    required this.showDotIllumination,
+    required this.showMarginRuler,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
-    final angle = progress * 2 * math.pi;
+    final hasPointer = pointer != Offset.zero &&
+        pointer.dx >= 0 &&
+        pointer.dy >= 0 &&
+        pointer.dx <= size.width &&
+        pointer.dy <= size.height;
 
-    // Interactive mouse-follow spotlight
-    if (pointer != Offset.zero) {
-      _glow(
-        canvas,
-        pointer,
-        290,
-        AppColors.accent.withValues(alpha: isDark ? 0.11 : 0.06),
-      );
-      _glow(
-        canvas,
-        pointer,
-        140,
-        AppColors.primary.withValues(alpha: isDark ? 0.08 : 0.04),
-      );
+    if (showMarginRuler && size.width >= 960) {
+      _paintMarginRuler(canvas, size);
     }
 
-    // Subtle floating starlight particles
-    final p = Paint()..style = PaintingStyle.fill;
-    for (int i = 0; i < 32; i++) {
-      final s = i * 1.6180339;
-      final x = ((math.sin(s * 9.7) * 0.5 + 0.5) * size.width +
-              math.cos(angle + s) * 16) %
-          size.width;
-      final y = ((math.cos(s * 5.3) * 0.5 + 0.5) * size.height +
-              math.sin(angle + s) * 20 -
-              (scrollOffset * 0.04)) %
-          size.height;
-      final alpha = (isDark ? 0.20 : 0.10) +
-          0.26 * (0.5 + 0.5 * math.sin(angle * 2.2 + s));
-      p.color = (i % 3 == 0
-              ? AppColors.accent
-              : i % 2 == 0
-                  ? AppColors.primary
-                  : AppColors.secondary)
-          .withValues(alpha: alpha);
-      canvas.drawCircle(Offset(x, y), (i % 3) * 0.6 + 0.9, p);
+    if (!hasPointer) return;
+
+    if (showDotIllumination) {
+      _paintLocalDots(canvas, size);
+    }
+
+    if (showCrosshair) {
+      _paintPointerCrosshair(canvas, size);
     }
   }
 
-  void _glow(Canvas canvas, Offset center, double radius, Color color) {
-    canvas.drawCircle(
-      center,
-      radius,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [color, color.withValues(alpha: 0.0)],
-        ).createShader(Rect.fromCircle(center: center, radius: radius)),
-    );
+  void _paintLocalDots(Canvas canvas, Size size) {
+    const step = 48.0;
+    const radius = 156.0;
+    final shiftY = (scrollOffset * 0.05) % step;
+
+    final startX = (((pointer.dx - radius) / step).floor() * step) + step * 0.5;
+    final endX = math.min(size.width, pointer.dx + radius);
+    final startY =
+        (((pointer.dy - radius + shiftY) / step).floor() * step) +
+            step * 0.5 -
+            shiftY;
+    final endY = math.min(size.height, pointer.dy + radius);
+
+    final paint = Paint()..style = PaintingStyle.fill;
+    for (double x = math.max(0.0, startX); x <= endX; x += step) {
+      for (double y = math.max(0.0, startY); y <= endY; y += step) {
+        final dist = (Offset(x, y) - pointer).distance;
+        if (dist > radius) continue;
+        final t = 1.0 - (dist / radius);
+        final alpha = t * t * (isDark ? 0.34 : 0.28);
+        paint.color = AppColors.primary.withValues(alpha: alpha);
+        final s = 1.5 + t * 1.3;
+        canvas.drawRect(
+          Rect.fromCenter(center: Offset(x, y), width: s, height: s),
+          paint,
+        );
+      }
+    }
+  }
+
+  void _paintPointerCrosshair(Canvas canvas, Size size) {
+    final px = pointer.dx.floorToDouble() + 0.5;
+    final py = pointer.dy.floorToDouble() + 0.5;
+    final guideColor = (isDark ? AppColors.textMuted : AppColors.lightTextMuted)
+        .withValues(alpha: isDark ? 0.08 : 0.07);
+    final linePaint = Paint()
+      ..color = guideColor
+      ..strokeWidth = 1.0;
+
+    // Faint full-axis guides with a short reticle gap at cursor
+    const gap = 14.0;
+    if (px > gap) {
+      canvas.drawLine(Offset(0, py), Offset(px - gap, py), linePaint);
+    }
+    if (px + gap < size.width) {
+      canvas.drawLine(Offset(px + gap, py), Offset(size.width, py), linePaint);
+    }
+    if (py > gap) {
+      canvas.drawLine(Offset(px, 0), Offset(px, py - gap), linePaint);
+    }
+    if (py + gap < size.height) {
+      canvas.drawLine(Offset(px, py + gap), Offset(px, size.height), linePaint);
+    }
+
+    // Subtle precision reticle ticks in Signal Orange
+    final reticlePaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: isDark ? 0.32 : 0.28)
+      ..strokeWidth = 1.0;
+    const arm = 7.0;
+    canvas.drawLine(Offset(px - arm, py), Offset(px + arm, py), reticlePaint);
+    canvas.drawLine(Offset(px, py - arm), Offset(px, py + arm), reticlePaint);
+  }
+
+  void _paintMarginRuler(Canvas canvas, Size size) {
+    const tickSpacing = 24.0;
+    final offsetY = (scrollOffset * 0.18) % tickSpacing;
+    final baseColor = (isDark ? AppColors.textMuted : AppColors.lightTextMuted)
+        .withValues(alpha: isDark ? 0.22 : 0.26);
+    final tickPaint = Paint()
+      ..color = baseColor
+      ..strokeWidth = 1.0;
+
+    int idx = ((scrollOffset * 0.18) / tickSpacing).floor();
+    for (double y = -offsetY; y <= size.height; y += tickSpacing) {
+      if (y >= 0) {
+        final py = y.floorToDouble() + 0.5;
+        final isMajor = idx % 5 == 0;
+        final len = isMajor ? 10.0 : 4.5;
+        // Left margin vernier tick
+        canvas.drawLine(Offset(0, py), Offset(len, py), tickPaint);
+        // Right margin vernier tick
+        canvas.drawLine(
+          Offset(size.width - len, py),
+          Offset(size.width, py),
+          tickPaint,
+        );
+      }
+      idx++;
+    }
   }
 
   @override
-  bool shouldRepaint(covariant _AtmospherePainter old) =>
-      old.progress != progress ||
+  bool shouldRepaint(covariant _DraftingAtmospherePainter old) =>
       old.pointer != pointer ||
-      old.scrollOffset != scrollOffset ||
-      old.isDark != isDark;
+      (old.scrollOffset - scrollOffset).abs() > 0.5 ||
+      old.isDark != isDark ||
+      old.showCrosshair != showCrosshair ||
+      old.showDotIllumination != showDotIllumination ||
+      old.showMarginRuler != showMarginRuler;
 }

@@ -28,7 +28,7 @@ class NithriumPortfolioApp extends StatefulWidget {
 }
 
 class _NithriumPortfolioAppState extends State<NithriumPortfolioApp> {
-  ThemeMode _themeMode = ThemeMode.dark;
+  ThemeMode _themeMode = ThemeMode.light;
 
   void _toggleTheme() {
     setState(() {
