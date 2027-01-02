@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'portfolio_widgets.dart';
@@ -25,8 +24,10 @@ class CertificateItem {
   });
 }
 
-/// Luxury Credentials & Recognition section with an animated horizontal timeline rail
-/// on desktop (vertical on mobile), glass tilt cards, and interactive preview folio.
+/// Architectural Engineering Lab Credentials & Specification Ledger:
+/// - Horizontal milestone ledger track on desktop (`>= 980px`).
+/// - Crisp vertical spine track on tablet/mobile (zero `Spacer()` inside `IntrinsicHeight`).
+/// - Viewport-safe Credential Folio Preview modal with pinned header/footer.
 class CertificatesSection extends StatefulWidget {
   final double scrollOffset;
 
@@ -39,10 +40,7 @@ class CertificatesSection extends StatefulWidget {
   State<CertificatesSection> createState() => _CertificatesSectionState();
 }
 
-class _CertificatesSectionState extends State<CertificatesSection>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulseCtrl;
-
+class _CertificatesSectionState extends State<CertificatesSection> {
   static const List<CertificateItem> _items = [
     CertificateItem(
       title: 'Flutter & Dart Cross-Platform Engineering',
@@ -80,85 +78,29 @@ class _CertificatesSectionState extends State<CertificatesSection>
   ];
 
   @override
-  void initState() {
-    super.initState();
-    _pulseCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _pulseCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final width = MediaQuery.of(context).size.width;
     final isWide = width >= 980;
-    final bg = isDark ? AppColors.background : AppColors.lightBackground;
+    final hPad = isWide ? 48.0 : 20.0;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            bg,
-            isDark ? const Color(0xFF0B1630) : const Color(0xFFE6EEFB),
-            isDark ? const Color(0xFF09142B) : const Color(0xFFEBF1FC),
-            bg,
-          ],
-        ),
-      ),
-      child: Stack(
+    return DraftingCanvas(
+      scrollOffset: widget.scrollOffset,
+      showGrid: false,
+      showDots: true,
+      showCrosshairs: false,
+      child: Column(
         children: [
-          // Soft ambient light orbs for depth without repeating photography
-          Positioned(
-            top: 40,
-            left: -120,
-            child: IgnorePointer(
-              child: Container(
-                width: 420,
-                height: 420,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      AppColors.secondary.withValues(alpha: isDark ? 0.14 : 0.08),
-                      AppColors.secondary.withValues(alpha: 0.0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: 20,
-            right: -100,
-            child: IgnorePointer(
-              child: Container(
-                width: 380,
-                height: 380,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      AppColors.accent.withValues(alpha: isDark ? 0.11 : 0.06),
-                      AppColors.accent.withValues(alpha: 0.0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          SectionRule(
+            label: 'Credentials',
+            maxWidth: 1360,
+            padding: EdgeInsets.symmetric(horizontal: hPad),
           ),
           Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: isWide ? 48 : 22,
-              vertical: isWide ? 112 : 76,
+            padding: EdgeInsets.fromLTRB(
+              hPad,
+              isWide ? 84 : 56,
+              hPad,
+              isWide ? 104 : 68,
             ),
             child: Center(
               child: ConstrainedBox(
@@ -166,17 +108,26 @@ class _CertificatesSectionState extends State<CertificatesSection>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const EditorialHeader(
-                      eyebrow: 'Certificates & Recognition',
-                      title: 'Verified milestones across security, AI, and engineering.',
+                    BlueprintHeader(
+                      eyebrow: 'Credentials',
+                      indexLabel: '05',
+                      title:
+                          'Verified milestones across security, AI, and engineering.',
                       subtitle:
-                          'Select any credential to inspect skills covered and track details.',
+                          'Select any credential folio to inspect skills covered, track focus, and issue metadata.',
+                      trailing: SpecTag(
+                        label:
+                            '${_items.length.toString().padLeft(2, '0')} VERIFIED TRACKS',
+                        color: AppColors.success,
+                        showDot: true,
+                        uppercase: true,
+                      ),
                     ),
-                    const SizedBox(height: 52),
+                    SizedBox(height: isWide ? 48 : 32),
                     if (isWide)
-                      _buildHorizontalTimeline(context)
+                      _buildHorizontalLedger(context)
                     else
-                      _buildVerticalTimeline(context),
+                      _buildVerticalSpine(context),
                   ],
                 ),
               ),
@@ -187,73 +138,66 @@ class _CertificatesSectionState extends State<CertificatesSection>
     );
   }
 
-  Widget _buildHorizontalTimeline(BuildContext context) {
+  Widget _buildHorizontalLedger(BuildContext context) {
+    final border = AppColors.borderOf(context);
+    final bg = AppColors.bgOf(context);
+
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Animated horizontal milestone rail
+        // Crisp architectural milestone rail with year markers and stem ticks
         SizedBox(
-          height: 36,
+          height: 52,
           child: Stack(
-            alignment: Alignment.center,
             children: [
-              Positioned.fill(
-                child: Align(
-                  alignment: Alignment.center,
-                  child: Container(
-                    height: 2,
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Color(0x004F8CFF),
-                          AppColors.primary,
-                          AppColors.secondary,
-                          AppColors.success,
-                          Color(0x0014D27D),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 26,
+                child: Container(height: 1, color: border),
+              ),
+              Row(
+                children: [
+                  for (int i = 0; i < _items.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 22),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            '0${i + 1} · ${_items[i].date}',
+                            style: AppTheme.mono(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textMutedOf(context),
+                              letterSpacing: 0.9,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Container(
+                            width: 12,
+                            height: 12,
+                            decoration: BoxDecoration(
+                              color: _items[i].color,
+                              borderRadius: BorderRadius.circular(2.5),
+                              border: Border.all(color: bg, width: 2),
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              width: 1,
+                              color: border,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                ),
-              ),
-              Row(
-                children: _items
-                    .map(
-                      (cert) => Expanded(
-                        child: Center(
-                          child: AnimatedBuilder(
-                            animation: _pulseCtrl,
-                            builder: (_, __) {
-                              final glow = 0.25 + 0.3 * _pulseCtrl.value;
-                              return Container(
-                                width: 16,
-                                height: 16,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: cert.color,
-                                  border: Border.all(
-                                    color: AppColors.textPrimary,
-                                    width: 2.5,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: cert.color.withValues(alpha: glow),
-                                      blurRadius: 18,
-                                      spreadRadius: 3,
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    )
-                    .toList(),
+                  ],
+                ],
               ),
             ],
           ),
         ),
-        const SizedBox(height: 24),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -262,10 +206,13 @@ class _CertificatesSectionState extends State<CertificatesSection>
                 if (i > 0) const SizedBox(width: 22),
                 Expanded(
                   child: StaggerReveal(
-                    delayMs: i * 110,
-                    child: _CertificateCard(
+                    delayMs: i * 90,
+                    child: _CertificateLedgerCard(
                       cert: _items[i],
-                      onTap: () => _showCertificatePopup(context, _items[i]),
+                      indexNumber: i + 1,
+                      stretchHeight: true,
+                      onTap: () =>
+                          _showCertificatePopup(context, _items[i], i + 1),
                     ),
                   ),
                 ),
@@ -277,8 +224,12 @@ class _CertificatesSectionState extends State<CertificatesSection>
     );
   }
 
-  Widget _buildVerticalTimeline(BuildContext context) {
+  Widget _buildVerticalSpine(BuildContext context) {
+    final border = AppColors.borderOf(context);
+    final bg = AppColors.bgOf(context);
+
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int i = 0; i < _items.length; i++)
           IntrinsicHeight(
@@ -286,57 +237,46 @@ class _CertificatesSectionState extends State<CertificatesSection>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
-                  width: 28,
-                  child: Column(
+                  width: 24,
+                  child: Stack(
+                    alignment: Alignment.topCenter,
                     children: [
-                      const SizedBox(height: 28),
-                      Container(
-                        width: 14,
-                        height: 14,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: _items[i].color,
-                          border: Border.all(
-                            color: AppColors.textPrimary,
-                            width: 2,
+                      // Continuous spine segment (uses Positioned, no Expanded inside IntrinsicHeight)
+                      Positioned(
+                        top: i == 0 ? 30 : 0,
+                        bottom: i == _items.length - 1 ? null : 0,
+                        height: i == _items.length - 1 ? 30 : null,
+                        child: Container(width: 1, color: border),
+                      ),
+                      Positioned(
+                        top: 24,
+                        child: Container(
+                          width: 12,
+                          height: 12,
+                          decoration: BoxDecoration(
+                            color: _items[i].color,
+                            borderRadius: BorderRadius.circular(2.5),
+                            border: Border.all(color: bg, width: 2),
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: _items[i].color.withValues(alpha: 0.45),
-                              blurRadius: 12,
-                            ),
-                          ],
                         ),
                       ),
-                      if (i < _items.length - 1)
-                        Expanded(
-                          child: Container(
-                            width: 2,
-                            margin: const EdgeInsets.symmetric(vertical: 6),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  _items[i].color.withValues(alpha: 0.65),
-                                  _items[i + 1].color.withValues(alpha: 0.35),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(bottom: 18),
+                    padding: EdgeInsets.only(
+                      bottom: i < _items.length - 1 ? 18 : 0,
+                    ),
                     child: StaggerReveal(
-                      delayMs: i * 90,
-                      child: _CertificateCard(
+                      delayMs: i * 80,
+                      child: _CertificateLedgerCard(
                         cert: _items[i],
-                        onTap: () => _showCertificatePopup(context, _items[i]),
+                        indexNumber: i + 1,
+                        stretchHeight: false,
+                        onTap: () =>
+                            _showCertificatePopup(context, _items[i], i + 1),
                       ),
                     ),
                   ),
@@ -348,193 +288,342 @@ class _CertificatesSectionState extends State<CertificatesSection>
     );
   }
 
-  void _showCertificatePopup(BuildContext context, CertificateItem cert) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+  void _showCertificatePopup(
+    BuildContext context,
+    CertificateItem cert,
+    int indexNumber,
+  ) {
+    final idxLabel = indexNumber.toString().padLeft(2, '0');
+
     showGeneralDialog<void>(
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Certificate Preview',
-      barrierColor: AppColors.background.withValues(alpha: 0.72),
-      transitionDuration: const Duration(milliseconds: 260),
-      pageBuilder: (ctx, _, __) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Material(
-            color: Colors.transparent,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 580),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(28),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
-                  child: Container(
-                    padding: const EdgeInsets.all(32),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(28),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: isDark
-                            ? [
-                                AppColors.card.withValues(alpha: 0.94),
-                                AppColors.surface.withValues(alpha: 0.96),
-                              ]
-                            : [
-                                AppColors.lightSurface.withValues(alpha: 0.98),
-                                AppColors.lightCard.withValues(alpha: 0.96),
-                              ],
-                      ),
-                      border: Border.all(
-                        color: cert.color.withValues(alpha: 0.45),
-                        width: 1.2,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: cert.color.withValues(alpha: 0.24),
-                          blurRadius: 56,
-                          offset: const Offset(0, 20),
+      barrierColor: Colors.black.withValues(
+        alpha: AppColors.isDark(context) ? 0.74 : 0.45,
+      ),
+      transitionDuration: const Duration(milliseconds: 220),
+      pageBuilder: (ctx, _, _) {
+        final screenWidth = MediaQuery.of(ctx).size.width;
+        final screenHeight = MediaQuery.of(ctx).size.height;
+        final isCompactModal = screenWidth < 500;
+        final surface = AppColors.surfaceOf(ctx);
+        final recessed = AppColors.recessedOf(ctx);
+        final border = AppColors.borderOf(ctx);
+        final strongBorder = AppColors.strongBorderOf(ctx);
+        final accentInk = _certAccentInkOf(ctx, cert.color);
+
+        final bannerContent = isCompactModal
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _CertEmblem(cert: cert, size: 54, iconSize: 26),
+                  const SizedBox(height: 14),
+                  SpecTag(
+                    label: cert.credentialType,
+                    color: cert.color,
+                    uppercase: true,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Issued ${cert.date}',
+                    style: AppTheme.mono(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimaryOf(ctx),
+                    ),
+                  ),
+                  Text(
+                    'Nitin Mahadev · nithrium',
+                    style: AppTheme.mono(
+                      fontSize: 11,
+                      color: AppColors.textMutedOf(ctx),
+                    ),
+                  ),
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  _CertEmblem(cert: cert, size: 64, iconSize: 30),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SpecTag(
+                          label: cert.credentialType,
+                          color: cert.color,
+                          uppercase: true,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'Issued ${cert.date}',
+                          style: AppTheme.mono(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimaryOf(ctx),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Nitin Mahadev · nithrium',
+                          style: AppTheme.mono(
+                            fontSize: 11.5,
+                            color: AppColors.textMutedOf(ctx),
+                          ),
                         ),
                       ],
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Luxury credential folio banner
-                        Container(
-                          height: 148,
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(22),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                cert.color.withValues(alpha: 0.26),
-                                AppColors.background.withValues(alpha: 0.65),
-                              ],
-                            ),
-                            border: Border.all(
-                              color: cert.color.withValues(alpha: 0.38),
-                            ),
+                  ),
+                ],
+              );
+
+        return SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Material(
+                color: Colors.transparent,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: 600,
+                    maxHeight: screenHeight * 0.86,
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: strongBorder, width: 1),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(
+                            alpha: AppColors.isDark(ctx) ? 0.55 : 0.16,
                           ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 74,
-                                height: 74,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: cert.color.withValues(alpha: 0.16),
-                                  border: Border.all(
-                                    color: cert.color.withValues(alpha: 0.55),
-                                    width: 1.5,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: cert.color.withValues(alpha: 0.32),
-                                      blurRadius: 24,
-                                    ),
-                                  ],
-                                ),
-                                child: Icon(
-                                  cert.icon,
-                                  size: 36,
-                                  color: cert.color,
-                                ),
-                              ),
-                              const SizedBox(width: 20),
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    FrostedPill(
-                                      label: cert.credentialType.toUpperCase(),
-                                      color: cert.color,
-                                      darkOverlay: true,
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Text(
-                                      'Issued ${cert.date}',
-                                      style: AppTheme.mono(
-                                        fontSize: 12.5,
-                                        color: AppColors.textPrimary,
-                                      ),
-                                    ),
-                                    Text(
-                                      'Nitin Mahadev • nithrium',
-                                      style: AppTheme.mono(
-                                        fontSize: 11.5,
-                                        color: AppColors.textSecondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 22),
-                        Text(
-                          cert.title,
-                          style: AppTheme.heading(
-                            fontSize: 22,
-                            color: isDark
-                                ? AppColors.textPrimary
-                                : AppColors.lightTextPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          cert.organization,
-                          style: AppTheme.mono(
-                            fontSize: 12.5,
-                            color: cert.color,
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        Text(
-                          cert.summary,
-                          style: Theme.of(ctx).textTheme.bodyLarge,
-                        ),
-                        const SizedBox(height: 18),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: cert.skills
-                              .map(
-                                (skill) => FrostedPill(
-                                  label: skill,
-                                  color: cert.color,
-                                ),
-                              )
-                              .toList(),
-                        ),
-                        const SizedBox(height: 26),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: MagneticButton(
-                            label: 'Close Preview',
-                            icon: Icons.check_rounded,
-                            compact: true,
-                            onPressed: () => Navigator.pop(ctx),
-                          ),
+                          blurRadius: 32,
+                          offset: const Offset(0, 14),
                         ),
                       ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(13),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Pinned folio header
+                          Container(
+                            padding: EdgeInsets.fromLTRB(
+                              isCompactModal ? 18 : 24,
+                              14,
+                              14,
+                              14,
+                            ),
+                            decoration: BoxDecoration(
+                              color: surface,
+                              border: Border(
+                                bottom: BorderSide(color: border, width: 1),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 4,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    Container(
+                                      width: 7,
+                                      height: 7,
+                                      decoration: BoxDecoration(
+                                        color: cert.color,
+                                        borderRadius:
+                                            BorderRadius.circular(1.5),
+                                      ),
+                                    ),
+                                    Text(
+                                      'CREDENTIAL FOLIO // $idxLabel',
+                                      style: AppTheme.mono(
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.textMutedOf(ctx),
+                                        letterSpacing: 0.9,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  width: 34,
+                                  height: 34,
+                                  child: IconButton(
+                                    padding: EdgeInsets.zero,
+                                    tooltip: 'Close preview',
+                                    style: IconButton.styleFrom(
+                                      backgroundColor: recessed,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                        side: BorderSide(
+                                          color: border,
+                                          width: 1,
+                                        ),
+                                      ),
+                                    ),
+                                    onPressed: () => Navigator.pop(ctx),
+                                    icon: Icon(
+                                      Icons.close_rounded,
+                                      size: 17,
+                                      color: AppColors.textPrimaryOf(ctx),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // Scrollable body
+                          Flexible(
+                            child: SingleChildScrollView(
+                              padding: EdgeInsets.all(isCompactModal ? 18 : 24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Architectural credential masthead
+                                  Container(
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      color: recessed,
+                                      borderRadius: BorderRadius.circular(10),
+                                      border:
+                                          Border.all(color: border, width: 1),
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(9),
+                                      child: IntrinsicHeight(
+                                        child: Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            Container(
+                                              width: 4,
+                                              color: cert.color,
+                                            ),
+                                            Expanded(
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(18),
+                                                child: bannerContent,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  Text(
+                                    cert.title,
+                                    style: AppTheme.heading(
+                                      fontSize: isCompactModal ? 20 : 23,
+                                      color: AppColors.textPrimaryOf(ctx),
+                                      letterSpacing: -0.6,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    cert.organization,
+                                    style: AppTheme.mono(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w500,
+                                      color: accentInk,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Divider(height: 1, color: border),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    'TRACK SUMMARY',
+                                    style: AppTheme.mono(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.textMutedOf(ctx),
+                                      letterSpacing: 1.0,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    cert.summary,
+                                    style: Theme.of(ctx)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.copyWith(
+                                          color: AppColors.textSecondaryOf(ctx),
+                                        ),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  Text(
+                                    'COMPETENCIES COVERED',
+                                    style: AppTheme.mono(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.textMutedOf(ctx),
+                                      letterSpacing: 1.0,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: cert.skills
+                                        .map(
+                                          (skill) => SpecTag(
+                                            label: skill,
+                                            color: cert.color,
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          // Pinned bottom action bar
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isCompactModal ? 18 : 24,
+                              vertical: 14,
+                            ),
+                            decoration: BoxDecoration(
+                              color: recessed,
+                              border: Border(
+                                top: BorderSide(color: border, width: 1),
+                              ),
+                            ),
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: TacticalButton(
+                                label: 'Close Preview',
+                                icon: Icons.check_rounded,
+                                compact: true,
+                                onPressed: () => Navigator.pop(ctx),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
       transitionBuilder: (ctx, anim, _, child) => FadeTransition(
         opacity: CurvedAnimation(parent: anim, curve: Curves.easeOut),
         child: ScaleTransition(
-          scale: Tween<double>(begin: 0.92, end: 1.0).animate(
+          scale: Tween<double>(begin: 0.96, end: 1.0).animate(
             CurvedAnimation(parent: anim, curve: Curves.easeOutCubic),
           ),
           child: child,
@@ -544,116 +633,184 @@ class _CertificatesSectionState extends State<CertificatesSection>
   }
 }
 
-class _CertificateCard extends StatelessWidget {
-  final CertificateItem cert;
-  final VoidCallback onTap;
+Color _certAccentInkOf(BuildContext context, Color accent) {
+  return AppColors.isDark(context)
+      ? Color.lerp(accent, const Color(0xFFFFFFFF), 0.22)!
+      : Color.lerp(accent, AppColors.lightTextPrimary, 0.14)!;
+}
 
-  const _CertificateCard({
+class _CertEmblem extends StatelessWidget {
+  final CertificateItem cert;
+  final double size;
+  final double iconSize;
+
+  const _CertEmblem({
     required this.cert,
-    required this.onTap,
+    required this.size,
+    required this.iconSize,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return GlassSurface(
-      enableTilt: true,
-      glowColor: cert.color,
-      fillOpacity: 0.48,
-      borderRadius: 24,
-      padding: const EdgeInsets.all(26),
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 54,
-                    height: 54,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          cert.color.withValues(alpha: 0.28),
-                          cert.color.withValues(alpha: 0.08),
-                        ],
-                      ),
-                      border: Border.all(
-                        color: cert.color.withValues(alpha: 0.48),
-                      ),
-                    ),
-                    child: Icon(cert.icon, color: cert.color, size: 26),
-                  ),
-                  const Spacer(),
-                  FrostedPill(label: cert.date, color: cert.color),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Text(
-                cert.organization.toUpperCase(),
-                style: AppTheme.mono(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w600,
-                  color: cert.color,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                cert.title,
-                style: AppTheme.display(
-                  fontSize: 20,
-                  letterSpacing: -0.4,
-                  color: isDark
-                      ? AppColors.textPrimary
-                      : AppColors.lightTextPrimary,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                cert.summary,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: cert.skills
-                    .take(3)
-                    .map((s) => FrostedPill(label: s, color: cert.color))
-                    .toList(),
-              ),
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  Text(
-                    'Inspect Credential',
-                    style: TextStyle(
+    final isDark = AppColors.isDark(context);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: cert.color.withValues(alpha: isDark ? 0.14 : 0.08),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: cert.color.withValues(alpha: isDark ? 0.42 : 0.3),
+          width: 1,
+        ),
+      ),
+      child: Icon(
+        cert.icon,
+        color: _certAccentInkOf(context, cert.color),
+        size: iconSize,
+      ),
+    );
+  }
+}
+
+class _CertificateLedgerCard extends StatefulWidget {
+  final CertificateItem cert;
+  final int indexNumber;
+  final bool stretchHeight;
+  final VoidCallback onTap;
+
+  const _CertificateLedgerCard({
+    required this.cert,
+    required this.indexNumber,
+    required this.stretchHeight,
+    required this.onTap,
+  });
+
+  @override
+  State<_CertificateLedgerCard> createState() => _CertificateLedgerCardState();
+}
+
+class _CertificateLedgerCardState extends State<_CertificateLedgerCard> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final cert = widget.cert;
+    final border = AppColors.borderOf(context);
+    final accentInk = _certAccentInkOf(context, cert.color);
+    final idxLabel = widget.indexNumber.toString().padLeft(2, '0');
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: SheetCard(
+        accentColor: cert.color,
+        showTopAccentBar: false,
+        showCornerTicks: true,
+        padding: const EdgeInsets.all(24),
+        onTap: widget.onTap,
+        child: Column(
+          mainAxisSize:
+              widget.stretchHeight ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _CertEmblem(cert: cert, size: 46, iconSize: 22),
+                    SpecTag(
+                      label: cert.date,
                       color: cert.color,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
                     ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  '$idxLabel // ${cert.credentialType.toUpperCase()}',
+                  style: AppTheme.mono(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                    color: accentInk,
+                    letterSpacing: 0.9,
                   ),
-                  const SizedBox(width: 6),
-                  Icon(Icons.arrow_outward_rounded,
-                      size: 15, color: cert.color),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  cert.title,
+                  style: AppTheme.display(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.45,
+                    height: 1.18,
+                    color: AppColors.textPrimaryOf(context),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  cert.organization,
+                  style: AppTheme.mono(
+                    fontSize: 11.5,
+                    color: AppColors.textMutedOf(context),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  cert.summary,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColors.textSecondaryOf(context),
+                      ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: cert.skills
+                        .map((s) => SpecTag(label: s, color: cert.color))
+                        .toList(),
+                  ),
+                  const SizedBox(height: 16),
+                  Divider(height: 1, color: border),
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Inspect Folio',
+                        style: AppTheme.mono(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: _hovered
+                              ? accentInk
+                              : AppColors.textPrimaryOf(context),
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_outward_rounded,
+                        size: 15,
+                        color: _hovered
+                            ? accentInk
+                            : AppColors.textMutedOf(context),
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
