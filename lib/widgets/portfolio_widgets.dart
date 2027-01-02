@@ -68,13 +68,14 @@ class DraftingCanvas extends StatelessWidget {
                           )
                         : null,
                   ),
-                  child: showGrid
+                  child: (showGrid || showDots || showCrosshairs)
                       ? CustomPaint(
                           painter: _DraftingGridPainter(
                             isDark: isDark,
                             scrollOffset: scrollOffset,
                             gridSpacing: gridSpacing,
                             parallaxFactor: parallaxFactor,
+                            showLines: showGrid,
                             showDots: showDots,
                             showCrosshairs: showCrosshairs,
                             accentColor: tint ?? AppColors.primary,
@@ -97,6 +98,7 @@ class _DraftingGridPainter extends CustomPainter {
   final double scrollOffset;
   final double gridSpacing;
   final double parallaxFactor;
+  final bool showLines;
   final bool showDots;
   final bool showCrosshairs;
   final Color accentColor;
@@ -106,6 +108,7 @@ class _DraftingGridPainter extends CustomPainter {
     required this.scrollOffset,
     required this.gridSpacing,
     required this.parallaxFactor,
+    required this.showLines,
     required this.showDots,
     required this.showCrosshairs,
     required this.accentColor,
@@ -118,20 +121,22 @@ class _DraftingGridPainter extends CustomPainter {
     final majorStep = step * 4;
     final majorShiftY = (scrollOffset * parallaxFactor * 1.15) % majorStep;
 
-    final linePaint = Paint()
-      ..color = (isDark ? AppColors.cardBorder : AppColors.lightBorder)
-          .withValues(alpha: isDark ? 0.42 : 0.45)
-      ..strokeWidth = 1.0;
-
     // Very faint architectural drafting rules (every major cell for restraint)
-    for (double x = 0; x <= size.width; x += majorStep) {
-      final px = x.floorToDouble() + 0.5;
-      canvas.drawLine(Offset(px, 0), Offset(px, size.height), linePaint);
-    }
-    for (double y = -majorShiftY; y <= size.height; y += majorStep) {
-      if (y < 0) continue;
-      final py = y.floorToDouble() + 0.5;
-      canvas.drawLine(Offset(0, py), Offset(size.width, py), linePaint);
+    if (showLines) {
+      final linePaint = Paint()
+        ..color = (isDark ? AppColors.cardBorder : AppColors.lightBorder)
+            .withValues(alpha: isDark ? 0.42 : 0.45)
+        ..strokeWidth = 1.0;
+
+      for (double x = 0; x <= size.width; x += majorStep) {
+        final px = x.floorToDouble() + 0.5;
+        canvas.drawLine(Offset(px, 0), Offset(px, size.height), linePaint);
+      }
+      for (double y = -majorShiftY; y <= size.height; y += majorStep) {
+        if (y < 0) continue;
+        final py = y.floorToDouble() + 0.5;
+        canvas.drawLine(Offset(0, py), Offset(size.width, py), linePaint);
+      }
     }
 
     // Fine drafting dot matrix at grid intersections
@@ -183,6 +188,7 @@ class _DraftingGridPainter extends CustomPainter {
       old.isDark != isDark ||
       (old.scrollOffset - scrollOffset).abs() > 0.5 ||
       old.gridSpacing != gridSpacing ||
+      old.showLines != showLines ||
       old.showDots != showDots ||
       old.showCrosshairs != showCrosshairs ||
       old.accentColor != accentColor;
