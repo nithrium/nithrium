@@ -1065,18 +1065,10 @@ class _ForwardTypewriterState extends State<ForwardTypewriter> {
       spacing: 12,
       children: [
         paintText(value),
-        Text(
-          '👋',
-          style: TextStyle(
-            fontSize: fontSize * 0.88,
-            height: 1.08,
-            fontFamily: 'Segoe UI Emoji',
-            fontFamilyFallback: const [
-              'Apple Color Emoji',
-              'Noto Color Emoji',
-              'sans-serif',
-            ],
-          ),
+        Icon(
+          Icons.waving_hand_rounded,
+          size: fontSize * 0.76,
+          color: const Color(0xFFF59E0B),
         ),
       ],
     );
