@@ -96352,7 +96352,7 @@ k=l?"Saving...":"Save Profile"
 j=l?f:B.JA
 i=l?B.nl:f
 h=t.p
-return A.acH(A.b([A.bU(new A.c0(B.EA,A.aw(A.b([B.E5,B.bw,B.jz,B.bw,A.ed(B.t,12,A.aw(A.b([b,B.aQ,s,B.aQ,r,B.aQ,q,B.aQ,p,B.aQ,o,B.aQ,n,B.aQ,m,B.bw,A.dR(!1,!1,j,i,k,l?f:g.gao7(),!1,!1)],h),B.G,B.i,B.p),!1,f,f,new A.a_(c,c,c,c),!0,!0)],h),B.S,B.i,B.p),f),f,f)],h),new A.a_(d,28,d,28))}}
+return A.acH(A.b([A.bU(new A.c0(B.EA,A.aw(A.b([B.E6,B.bw,B.jz,B.bw,A.ed(B.t,12,A.aw(A.b([b,B.aQ,s,B.aQ,r,B.aQ,q,B.aQ,p,B.aQ,o,B.aQ,n,B.aQ,m,B.bw,A.dR(!1,!1,j,i,k,l?f:g.gao7(),!1,!1)],h),B.G,B.i,B.p),!1,f,f,new A.a_(c,c,c,c),!0,!0)],h),B.S,B.i,B.p),f),f,f)],h),new A.a_(d,28,d,28))}}
 A.ayb.prototype={
 $0(){return this.a.Q=!0},
 $S:0}
@@ -96946,7 +96946,7 @@ else s=j<520?18:28
 r=i?104:68
 q=A.bL(k,i?48:34,k)
 p=t.p
-q=A.b([B.TG,q,B.E6,A.bL(k,i?48:34,k)],p)
+q=A.b([B.TG,q,B.E5,A.bL(k,i?48:34,k)],p)
 o=this.a
 n=this.b
 if(i)q.push(A.aN(A.b([A.bQ(o.R_(a,!0,n),6),B.VZ,A.bQ(o.R1(a),5)],p),B.G,B.i,B.p))
@@ -97216,11 +97216,11 @@ A.uH.prototype={}
 A.zZ.prototype={
 ac(){return new A.Uy()}}
 A.Uy.prototype={
-I(a){var s=null,r="Credentials",q=A.ba(a,s,t.w).w.a.a>=980,p=q?48:20,o=this.a.c,n=A.aky(r,1360,new A.a_(p,0,p,0)),m=q?84:56,l=q?104:68,k=A.uy(r,"05","Select any credential folio to inspect skills covered, track focus, and issue metadata.","Verified milestones across security, AI, and engineering.",A.d0(B.as,B.d.e5(B.h.k(3),2,"0")+" VERIFIED TRACKS",!0,!1,!0)),j=t.p
-k=A.b([k,A.bL(s,q?48:32,s)],j)
-if(q)k.push(this.abI(a))
-else k.push(this.ac2(a))
-return A.ve(A.aw(A.b([n,new A.aF(new A.a_(p,m,p,l),A.bU(new A.c0(B.ee,A.aw(k,B.G,B.i,B.p),s),s,s),s)],j),B.w,B.i,B.p),48,0.05,o,!1,!1,!0,!1)},
+I(a){var s=null,r=A.ba(a,s,t.w).w.a.a>=980,q=r?48:20,p=this.a.c,o=A.aky("Credentials",1360,new A.a_(q,0,q,0)),n=r?84:56,m=r?104:68,l=A.uy("Certificates","05","Click any card to view the skills and details.","Certificates & Achievements",A.d0(B.as,B.d.e5(B.h.k(3),2,"0")+" VERIFIED TRACKS",!0,!1,!0)),k=t.p
+l=A.b([l,A.bL(s,r?48:32,s)],k)
+if(r)l.push(this.abI(a))
+else l.push(this.ac2(a))
+return A.ve(A.aw(A.b([o,new A.aF(new A.a_(q,n,q,m),A.bU(new A.c0(B.ee,A.aw(l,B.G,B.i,B.p),s),s,s),s)],k),B.w,B.i,B.p),48,0.05,p,!1,!1,!0,!1)},
 abI(a){var s,r,q,p,o,n,m=null,l=A.j(a).ax.a===B.f?B.R:B.Q,k=A.j(a).ax.a===B.f?B.bM:B.bW,j=A.rF(m,A.al(m,m,B.l,l,m,m,m,1,m,m,m,m,m,m),m,m,0,0,26,m),i=t.p,h=A.b([],i)
 for(s=0;s<3;s=q){r=A.b([],i)
 if(s>0)r.push(B.Cx)
@@ -98419,17 +98419,17 @@ acg(a){var s
 if(a==="All")return this.a.c.length
 s=this.a.c
 return new A.aG(s,new A.ayu(a.toLowerCase()),A.W(s).i("aG<1>")).gE(0)},
-I(a1){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f="Flagship Systems",e="Project Archive",d=h.a.c,c=A.W(d).i("aG<1>"),b=A.Z(new A.aG(d,new A.ayD(),c),c.i("E.E")),a=h.abB(),a0=B.c.n(a,h.d)?h.d:"All"
-d=h.a
-if(a0==="All")s=d.c
-else{d=d.c
-c=A.W(d).i("aG<1>")
-s=A.Z(new A.aG(d,new A.ayE(a0),c),c.i("E.E"))}r=A.ba(a1,g,t.w).w.a.a>=960
+I(a0){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f="Project Archive",e=h.a.c,d=A.W(e).i("aG<1>"),c=A.Z(new A.aG(e,new A.ayD(),d),d.i("E.E")),b=h.abB(),a=B.c.n(b,h.d)?h.d:"All"
+e=h.a
+if(a==="All")s=e.c
+else{e=e.c
+d=A.W(e).i("aG<1>")
+s=A.Z(new A.aG(e,new A.ayE(a),d),d.i("E.E"))}r=A.ba(a0,g,t.w).w.a.a>=960
 q=r?48:20
-d=h.a.f
-c=t.p
-p=A.b([A.aky(f,1360,new A.a_(q,0,q,0))],c)
-o=b.length
+e=h.a.f
+d=t.p
+p=A.b([A.aky("Flagship Systems",1360,new A.a_(q,0,q,0))],d)
+o=c.length
 n=h.a
 if(o===0)p.push(new A.bD(0,0,g,n.d))
 else{n=n.d
@@ -98437,20 +98437,20 @@ m=r?84:56
 l=r?56:40
 k=B.d.e5(B.h.k(o),2,"0")
 o=o===1?"FLAGSHIP":"FLAGSHIPS"
-o=A.uy(f,"03","Two flagship systems uniting mobile engineering, computer vision, and real-time cloud telemetry.","Engineered like real products.",A.d0(B.t,k+" "+o,!0,!1,!0))
-o=A.b([o,A.bL(g,r?52:36,g)],c)
-for(j=0;k=b.length,j<k;j=i){if(j<k-1)k=r?52:32
+o=A.uy("Flagship Projects","03","My two main projects combining mobile apps, AI vision, and live cloud data.","Real-world projects.",A.d0(B.t,k+" "+o,!0,!1,!0))
+o=A.b([o,A.bL(g,r?52:36,g)],d)
+for(j=0;k=c.length,j<k;j=i){if(j<k-1)k=r?52:32
 else k=0
 i=j+1
-o.push(new A.aF(new A.a_(0,0,0,k),new A.jU(new A.GY(b[j],i,(j&1)===1,r,new A.ayF(h,b,j),g),j*90,g),g))}p.push(A.al(g,A.bU(new A.c0(B.ee,A.aw(o,B.G,B.i,B.p),g),g,g),B.l,g,g,g,g,g,n,g,new A.a_(q,m,q,l),g,g,1/0))}p.push(A.aky(e,1360,new A.a_(q,0,q,0)))
+o.push(new A.aF(new A.a_(0,0,0,k),new A.jU(new A.GY(c[j],i,(j&1)===1,r,new A.ayF(h,c,j),g),j*90,g),g))}p.push(A.al(g,A.bU(new A.c0(B.ee,A.aw(o,B.G,B.i,B.p),g),g,g),B.l,g,g,g,g,g,n,g,new A.a_(q,m,q,l),g,g,1/0))}p.push(A.aky(f,1360,new A.a_(q,0,q,0)))
 o=h.a
 n=o.e
 m=r?84:56
 l=r?104:68
-o=A.uy(e,"04","Filter by discipline or select any dossier for its challenge, architecture, and impact.","Every shipped repository.",A.d0(g,B.d.e5(B.h.k(s.length),2,"0")+" / "+B.d.e5(B.h.k(o.c.length),2,"0")+" SHOWN",!1,!1,!0))
-k=h.abF(a1,a,a0)
-p.push(A.al(g,A.bU(new A.c0(B.ee,A.aw(A.b([o,B.hs,k,B.hs,A.aKc(s.length===0?h.abE(a1,a0):h.abW(a1,s),B.io,A.aQo(),B.bb,B.po,A.aQp())],c),B.G,B.i,B.p),g),g,g),B.l,g,g,g,g,g,n,g,new A.a_(q,m,q,l),g,g,1/0))
-return A.ve(A.aw(p,B.w,B.i,B.p),48,0.04,d,!1,!0,!0,!0)},
+o=A.uy(f,"04","Filter by discipline or select any dossier for its challenge, architecture, and impact.","Every shipped repository.",A.d0(g,B.d.e5(B.h.k(s.length),2,"0")+" / "+B.d.e5(B.h.k(o.c.length),2,"0")+" SHOWN",!1,!1,!0))
+k=h.abF(a0,b,a)
+p.push(A.al(g,A.bU(new A.c0(B.ee,A.aw(A.b([o,B.hs,k,B.hs,A.aKc(s.length===0?h.abE(a0,a):h.abW(a0,s),B.io,A.aQo(),B.bb,B.po,A.aQp())],d),B.G,B.i,B.p),g),g,g),B.l,g,g,g,g,g,n,g,new A.a_(q,m,q,l),g,g,1/0))
+return A.ve(A.aw(p,B.w,B.i,B.p),48,0.04,e,!1,!0,!0,!0)},
 abF(a,b,c){var s=null,r=A.j(a).ax.a===B.f?B.R:B.Q,q=A.j(a).ax.a===B.f?B.aw:B.n,p=A.j(a).ax.a===B.f?B.aB:B.aA,o=p.aH(A.j(a).ax.a===B.f?0.55:0.7),n=A.ah(10),m=A.cb(r,1),l=A.W(b).i("T<1,ok>")
 l=A.Z(new A.T(b,new A.ayq(this,c,q,r,a),l),l.i("ag.E"))
 return A.al(s,A.cu(B.ai,l,B.be,s,6,6),B.l,s,s,new A.at(o,s,m,n,s,s,B.r),s,s,s,s,B.pZ,s,s,1/0)},
@@ -104779,9 +104779,9 @@ B.E1=new A.ux(12,"plus")
 B.E2=new A.ux(13,"modulate")
 B.bz=new A.ux(3,"srcOver")
 B.E3=new A.ux(5,"srcIn")
-B.E4=new A.q8("Contact & Inquiries","Let's build something extraordinary.","Open to engineering internships, AI collaborations, full-stack product builds, and security research.",null,"06",null)
-B.E5=new A.q8("Identity Spec","Profile Settings","Update identity, contact channels, and public profile copy.",null,"04",null)
-B.E6=new A.q8("About & Journey","Engineering with curiosity, rigor, and restraint.","Applied AI, ethical hacking intuition, and full-stack architecture \u2014 built cleanly from first principles.",null,"01",null)
+B.E4=new A.q8("Contact","Let's work together.","Open to software internships, full-stack roles, AI projects, and security work.",null,"06",null)
+B.E5=new A.q8("About Me","Building useful, reliable software.","I build mobile apps, AI tools, and secure web systems from scratch.",null,"01",null)
+B.E6=new A.q8("Identity Spec","Profile Settings","Update identity, contact channels, and public profile copy.",null,"04",null)
 B.c9=new A.LY(0,"normal")
 B.dY=new A.az(8,8)
 B.oe=new A.co(B.dY,B.dY,B.dY,B.dY)
