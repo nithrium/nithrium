@@ -17,7 +17,7 @@ class HomePage extends StatefulWidget {
 
   const HomePage({
     super.key,
-    this.isDarkMode = true,
+    this.isDarkMode = false,
     this.onToggleTheme = _noop,
   });
 
@@ -30,6 +30,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _service = PortfolioService();
   final _scrollCtrl = ScrollController();
+  final ValueNotifier<Offset> _pointerNotifier = ValueNotifier(Offset.zero);
 
   final _heroKey = GlobalKey();
   final _aboutKey = GlobalKey();
@@ -51,7 +52,6 @@ class _HomePageState extends State<HomePage> {
   double _scrollProgress = 0;
   bool _navbarVisible = true;
   String _activeSection = 'hero';
-  Offset _pointerPosition = Offset.zero;
 
   static const _navItems = [
     NavSectionItem(id: 'about', label: 'About'),
@@ -127,6 +127,7 @@ class _HomePageState extends State<HomePage> {
   void dispose() {
     _scrollCtrl.removeListener(_onScroll);
     _scrollCtrl.dispose();
+    _pointerNotifier.dispose();
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _subjectCtrl.dispose();
@@ -163,7 +164,10 @@ class _HomePageState extends State<HomePage> {
         _messageCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please fill in your name, email, and message.'),
+          content: Text(
+            'Please fill in your name, email, and message.',
+            style: TextStyle(color: Color(0xFFFFFFFF)),
+          ),
           backgroundColor: AppColors.warning,
         ),
       );
@@ -185,7 +189,10 @@ class _HomePageState extends State<HomePage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Message sent! Thanks for reaching out.'),
+            content: Text(
+              'Message sent! Thanks for reaching out.',
+              style: TextStyle(color: Color(0xFFFFFFFF)),
+            ),
             backgroundColor: AppColors.success,
           ),
         );
@@ -196,6 +203,7 @@ class _HomePageState extends State<HomePage> {
           const SnackBar(
             content: Text(
               'Could not send message right now. Please try email directly.',
+              style: TextStyle(color: Color(0xFFFFFFFF)),
             ),
             backgroundColor: AppColors.danger,
           ),
@@ -286,125 +294,140 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.bgOf(context),
       body: MouseRegion(
-        onHover: (event) {
-          if ((event.position - _pointerPosition).distance > 10) {
-            setState(() => _pointerPosition = event.position);
+        onExit: (_) {
+          if (_pointerNotifier.value != Offset.zero) {
+            _pointerNotifier.value = Offset.zero;
           }
         },
-        child: FutureBuilder<PortfolioData>(
-          future: _futureData,
-          builder: (context, snapshot) {
-            final data = _sanitizeForDisplay(
-              snapshot.data ??
-                  PortfolioData(
-                    profile: ProfileSettings.fallback(),
-                    projects: ProjectItem.fallbackList(),
-                    education: EducationItem.fallbackList(),
-                    skills: SkillItem.fallbackList(),
-                  ),
-            );
-
-            return Stack(
-              children: [
-                Positioned.fill(
-                  child: SingleChildScrollView(
-                    controller: _scrollCtrl,
-                    child: Column(
-                      children: [
-                        Container(
-                          key: _heroKey,
-                          child: HeroSection(
-                            profile: data.profile,
-                            projectCount: data.projects.length,
-                            scrollOffset: _scrollOffset,
-                            onExploreTap: () => _scrollToSection('flagship'),
-                            onContactTap: () => _scrollToSection('contact'),
-                          ),
-                        ),
-                        Container(
-                          key: _aboutKey,
-                          child: AboutTimelineSection(
-                            profile: data.profile,
-                            education: data.education,
-                            projectCount: data.projects.length,
-                            scrollOffset: _scrollOffset,
-                          ),
-                        ),
-                        Container(
-                          key: _skillsKey,
-                          child: SkillsSection(
-                            skills: data.skills,
-                            scrollOffset: _scrollOffset,
-                          ),
-                        ),
-                        ProjectsSection(
-                          projects: data.projects,
-                          flagshipKey: _flagshipKey,
-                          projectsKey: _projectsKey,
-                          scrollOffset: _scrollOffset,
-                        ),
-                        Container(
-                          key: _certsKey,
-                          child: CertificatesSection(
-                            scrollOffset: _scrollOffset,
-                          ),
-                        ),
-                        Container(
-                          key: _contactKey,
-                          child: ContactSection(
-                            profile: data.profile,
-                            nameCtrl: _nameCtrl,
-                            emailCtrl: _emailCtrl,
-                            subjectCtrl: _subjectCtrl,
-                            messageCtrl: _messageCtrl,
-                            sending: _sendingMessage,
-                            scrollOffset: _scrollOffset,
-                            onSubmit: _submitContactForm,
-                          ),
-                        ),
-                        PortfolioFooter(
-                          profile: data.profile,
-                          scrollOffset: _scrollOffset,
-                          onBackToTop: () => _scrollToSection('hero'),
-                          onAdminTap: () =>
-                              Navigator.of(context).pushNamed('/admin'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                // Ambient spotlight & subtle starlight particles hovering above scenery
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: AmbientAtmosphereLayer(
-                      pointerPosition: _pointerPosition,
-                      scrollOffset: _scrollOffset,
-                    ),
-                  ),
-                ),
-                // Floating glass navbar (auto-hides on scroll down, reveals on scroll up)
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  child: FloatingNavbar(
-                    handle: data.profile.handle,
-                    items: _navItems,
-                    activeSection: _activeSection,
-                    scrollProgress: _scrollProgress,
-                    isScrolled: _scrollOffset > 28,
-                    isVisible: _navbarVisible,
-                    isDarkMode: widget.isDarkMode,
-                    onToggleTheme: widget.onToggleTheme,
-                    onSelectSection: _scrollToSection,
-                    onAdminTap: () =>
-                        Navigator.of(context).pushNamed('/admin'),
-                  ),
-                ),
-              ],
-            );
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerHover: (event) {
+            if ((event.localPosition - _pointerNotifier.value).distance > 4) {
+              _pointerNotifier.value = event.localPosition;
+            }
           },
+          child: FutureBuilder<PortfolioData>(
+            future: _futureData,
+            builder: (context, snapshot) {
+              final data = _sanitizeForDisplay(
+                snapshot.data ??
+                    PortfolioData(
+                      profile: ProfileSettings.fallback(),
+                      projects: ProjectItem.fallbackList(),
+                      education: EducationItem.fallbackList(),
+                      skills: SkillItem.fallbackList(),
+                    ),
+              );
+
+              return Stack(
+                children: [
+                  Positioned.fill(
+                    child: SingleChildScrollView(
+                      controller: _scrollCtrl,
+                      child: Column(
+                        children: [
+                          Container(
+                            key: _heroKey,
+                            child: HeroSection(
+                              profile: data.profile,
+                              projectCount: data.projects.length,
+                              scrollOffset: _scrollOffset,
+                              onExploreTap: () => _scrollToSection('flagship'),
+                              onContactTap: () => _scrollToSection('contact'),
+                            ),
+                          ),
+                          Container(
+                            key: _aboutKey,
+                            child: AboutTimelineSection(
+                              profile: data.profile,
+                              education: data.education,
+                              projectCount: data.projects.length,
+                              scrollOffset: _scrollOffset,
+                            ),
+                          ),
+                          Container(
+                            key: _skillsKey,
+                            child: SkillsSection(
+                              skills: data.skills,
+                              scrollOffset: _scrollOffset,
+                            ),
+                          ),
+                          ProjectsSection(
+                            projects: data.projects,
+                            flagshipKey: _flagshipKey,
+                            projectsKey: _projectsKey,
+                            scrollOffset: _scrollOffset,
+                          ),
+                          Container(
+                            key: _certsKey,
+                            child: CertificatesSection(
+                              scrollOffset: _scrollOffset,
+                            ),
+                          ),
+                          Container(
+                            key: _contactKey,
+                            child: ContactSection(
+                              profile: data.profile,
+                              nameCtrl: _nameCtrl,
+                              emailCtrl: _emailCtrl,
+                              subjectCtrl: _subjectCtrl,
+                              messageCtrl: _messageCtrl,
+                              sending: _sendingMessage,
+                              scrollOffset: _scrollOffset,
+                              onSubmit: _submitContactForm,
+                            ),
+                          ),
+                          PortfolioFooter(
+                            profile: data.profile,
+                            scrollOffset: _scrollOffset,
+                            onBackToTop: () => _scrollToSection('hero'),
+                            onAdminTap: () =>
+                                Navigator.of(context).pushNamed('/admin'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // Isolated CAD crosshair & localized dot illumination layer
+                  // (only this layer rebuilds on pointer hover).
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: ValueListenableBuilder<Offset>(
+                        valueListenable: _pointerNotifier,
+                        builder: (context, pointer, _) {
+                          return DraftingAtmosphereLayer(
+                            pointerPosition: pointer,
+                            scrollOffset: _scrollOffset,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  // Architectural floating navbar (auto-hides on scroll down, reveals on scroll up)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: FloatingNavbar(
+                      handle: data.profile.handle,
+                      items: _navItems,
+                      activeSection: _activeSection,
+                      scrollProgress: _scrollProgress,
+                      isScrolled: _scrollOffset > 28,
+                      isVisible: _navbarVisible,
+                      isDarkMode: widget.isDarkMode,
+                      onToggleTheme: widget.onToggleTheme,
+                      onSelectSection: _scrollToSection,
+                      onAdminTap: () =>
+                          Navigator.of(context).pushNamed('/admin'),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
