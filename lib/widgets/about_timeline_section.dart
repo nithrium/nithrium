@@ -519,8 +519,31 @@ class AboutTimelineSection extends StatelessWidget {
               // Crisp 1px vertical drafting spine with sharp icon node
               SizedBox(
                 width: isWide ? 40 : 30,
-                child: Column(
+                child: Stack(
+                  alignment: Alignment.topCenter,
                   children: [
+                    if (!isLast)
+                      Positioned(
+                        top: (isWide ? 34.0 : 28.0) + 4.0,
+                        bottom: 4.0,
+                        left: 0,
+                        right: 0,
+                        child: Center(
+                          child: Container(
+                            width: 1,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  entry.accentColor.withValues(alpha: 0.8),
+                                  border,
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     Container(
                       width: isWide ? 34 : 28,
                       height: isWide ? 34 : 28,
@@ -538,23 +561,6 @@ class AboutTimelineSection extends StatelessWidget {
                         color: readableAccent,
                       ),
                     ),
-                    if (!isLast)
-                      Expanded(
-                        child: Container(
-                          width: 1,
-                          margin: const EdgeInsets.symmetric(vertical: 4),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                entry.accentColor.withValues(alpha: 0.8),
-                                border,
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),

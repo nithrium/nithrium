@@ -63,12 +63,6 @@ flutter:
   assets:
     - assets/images/logo.png
     - assets/images/avatar.png
-    - assets/images/hero_bg.jpg
-    - assets/images/about_bg.jpg
-    - assets/images/skills_bg.jpg
-    - assets/images/projects_bg.jpg
-    - assets/images/contact_bg.jpg
-    - assets/images/footer_bg.jpg
     - assets/images/projects/
 
   # To add assets to your application, add an assets section, like this:
