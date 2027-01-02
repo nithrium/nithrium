@@ -164,7 +164,7 @@ class ContactSection extends StatelessWidget {
                       color: AppColors.success,
                     ),
                     Text(
-                      'DOSSIER // 06-A',
+                      'CHANNELS',
                       style: AppTheme.mono(
                         fontSize: 10.5,
                         color: textMuted,
@@ -402,7 +402,7 @@ class ContactSection extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                'FORM // 06-B',
+                'INQUIRY',
                 style: AppTheme.mono(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w600,

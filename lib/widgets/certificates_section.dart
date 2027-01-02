@@ -444,7 +444,7 @@ class _CertificatesSectionState extends State<CertificatesSection> {
                                       ),
                                     ),
                                     Text(
-                                      'CREDENTIAL FOLIO // $idxLabel',
+                                      'CREDENTIAL $idxLabel',
                                       style: AppTheme.mono(
                                         fontSize: 10.5,
                                         fontWeight: FontWeight.w600,
@@ -732,7 +732,7 @@ class _CertificateLedgerCardState extends State<_CertificateLedgerCard> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  '$idxLabel // ${cert.credentialType.toUpperCase()}',
+                  '$idxLabel · ${cert.credentialType.toUpperCase()}',
                   style: AppTheme.mono(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w600,

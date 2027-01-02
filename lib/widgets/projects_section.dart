@@ -472,7 +472,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                                             WrapCrossAlignment.center,
                                         children: [
                                           Text(
-                                            'DOSSIER // $idxLabel',
+                                            'PROJECT $idxLabel',
                                             style: AppTheme.mono(
                                               fontSize: 10.5,
                                               fontWeight: FontWeight.w600,
@@ -1200,7 +1200,7 @@ class _GalleryProjectCardState extends State<_GalleryProjectCard> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'ARC // $idxLabel',
+                            'PROJECT $idxLabel',
                             style: AppTheme.mono(
                               fontSize: 10.5,
                               color: AppColors.textMutedOf(context),

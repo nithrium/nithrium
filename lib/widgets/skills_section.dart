@@ -578,7 +578,7 @@ class _CapabilityRadarPanel extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'CAPABILITY RADAR // 6-AXIS',
+                    'CAPABILITY RADAR · 6-AXIS',
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.mono(
                       fontSize: 10.5,
@@ -723,7 +723,7 @@ class _CapabilityRadarPanel extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'AXIS // ${activeAxis.label.toUpperCase()}',
+                              'AXIS · ${activeAxis.label.toUpperCase()}',
                               style: AppTheme.mono(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,

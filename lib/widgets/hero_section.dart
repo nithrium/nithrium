@@ -99,7 +99,7 @@ class _HeroSectionState extends State<HeroSection> {
                 ),
                 if (!isCompact)
                   Text(
-                    'DOC // 001',
+                    'PORTFOLIO',
                     style: AppTheme.mono(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w500,
@@ -319,7 +319,7 @@ class _HeroSectionState extends State<HeroSection> {
                 child: Row(
                   children: [
                     Text(
-                      'DOSSIER // NM-01',
+                      'PROFILE',
                       style: AppTheme.mono(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
