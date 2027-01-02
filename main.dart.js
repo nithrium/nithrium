@@ -97282,7 +97282,7 @@ h=A.ah(13)
 g=s?18:24
 f=A.al(a4,a4,B.l,a4,a4,new A.at(n,a4,a4,A.ah(1.5),a4,a4,B.r),a4,7,a4,a4,a4,a4,a4,7)
 e=t.p
-f=A.cu(B.ai,A.b([f,A.U("CREDENTIAL FOLIO // "+this.b,a4,a4,a4,a4,A.aO(A.j(a8).ax.a===B.f?B.I:B.H,10.5,B.C,1.4,0.9),a4,a4)],e),B.bf,a4,4,8)
+f=A.cu(B.ai,A.b([f,A.U("CREDENTIAL "+this.b,a4,a4,a4,a4,A.aO(A.j(a8).ax.a===B.f?B.I:B.H,10.5,B.C,1.4,0.9),a4,a4)],e),B.bf,a4,4,8)
 d=A.Ow(a4,q,a4,a4,a4,a4,a4,a4,a4,a4,a4,a4,a4,a4,new A.cB(A.ah(8),new A.ay(p,1,B.v,-1)),a4,a4,a4)
 g=A.al(a4,A.aN(A.b([f,A.bL(A.aGH(a4,a4,A.cK(B.mb,A.j(a8).ax.a===B.f?B.B:B.z,a4,17),a4,a4,new A.as8(a8),B.a3,d,"Close preview"),34,34)],e),B.w,B.bR,B.p),B.l,a4,a4,new A.at(r,a4,new A.cf(B.q,B.q,new A.ay(p,1,B.v,-1),B.q),a4,a4,a4,B.r),a4,a4,a4,a4,new A.a_(g,14,14,14),a4,a4,a4)
 f=s?18:24
@@ -97331,7 +97331,7 @@ I(a){var s,r,q,p,o,n,m=this,l=null,k=m.a.c,j=A.j(a).ax.a===B.f?B.R:B.Q,i=k.w,h=A
 g=g.e?B.p:B.x
 s=t.p
 r=A.aN(A.b([new A.xF(k,46,22,l),A.d0(i,k.c,!1,!1,!1)],s),B.G,B.bR,B.p)
-q=A.U(f+" // "+k.d.toUpperCase(),l,l,l,l,A.aO(h,10.5,B.C,1.4,0.9),l,l)
+q=A.U(f+" \xb7 "+k.d.toUpperCase(),l,l,l,l,A.aO(h,10.5,B.C,1.4,0.9),l,l)
 p=A.U(k.a,l,l,l,l,A.zy(A.j(a).ax.a===B.f?B.B:B.z,20,B.C,1.18,-0.45),l,l)
 o=A.U(k.b,l,l,l,l,A.aO(A.j(a).ax.a===B.f?B.I:B.H,11.5,B.E,1.4,0.4),l,l)
 n=A.j(a).ok.z
@@ -97376,7 +97376,7 @@ s=n?48:22
 r=n?96:64
 q=t.p
 return A.ve(A.aw(A.b([l,new A.aF(new A.a_(s,r,s,r),A.bU(new A.c0(B.kA,A.aw(A.b([B.E4,B.W4,A.ER(A.ed(o,12,n?new A.hw(A.aN(A.b([A.bQ(p.R0(a,!0),5),A.al(o,o,B.l,m,o,o,o,o,o,o,o,o,o,1),A.bQ(p.R5(a,!0),6)],q),B.S,B.i,B.p),o):A.aw(A.b([p.R0(a,!1),A.al(o,o,B.l,m,o,o,o,1,o,o,o,o,o,1/0),p.R5(a,!1)],q),B.S,B.i,B.p),!0,o,o,B.a3,!0,!1),0)],q),B.G,B.i,B.p),o),o,o),o)],q),B.S,B.i,B.p),48,0.05,p.x,!1,!0,!1,!0)},
-R0(a1,a2){var s,r,q,p,o,n,m,l,k,j=this,i=null,h=A.j(a1).ax.a===B.f?B.R:B.Q,g=A.j(a1).ax.a===B.f?B.B:B.z,f=A.j(a1).ax.a===B.f?B.ax:B.av,e=A.j(a1).ax.a===B.f?B.I:B.H,d=a2?36:24,c=t.p,b=A.bL(A.cu(B.du,A.b([B.WB,A.U("DOSSIER // 06-A",i,i,i,i,A.aO(e,10.5,B.E,1.4,0.7),i,i)],c),B.bf,i,8,10),i,1/0),a=A.U("Start a conversation",i,i,i,i,A.e7(g,a2?28:24,B.X,1.12,-0.7),i,i),a0=A.j(a1).ok.z
+R0(a1,a2){var s,r,q,p,o,n,m,l,k,j=this,i=null,h=A.j(a1).ax.a===B.f?B.R:B.Q,g=A.j(a1).ax.a===B.f?B.B:B.z,f=A.j(a1).ax.a===B.f?B.ax:B.av,e=A.j(a1).ax.a===B.f?B.I:B.H,d=a2?36:24,c=t.p,b=A.bL(A.cu(B.du,A.b([B.WB,A.U("CHANNELS",i,i,i,i,A.aO(e,10.5,B.E,1.4,0.7),i,i)],c),B.bf,i,8,10),i,1/0),a=A.U("Start a conversation",i,i,i,i,A.e7(g,a2?28:24,B.X,1.12,-0.7),i,i),a0=A.j(a1).ok.z
 a0=A.U("Reach out directly through the channels below or dispatch a brief message using the inquiry sheet.",i,i,i,i,a0==null?i:a0.bS(f),i,i)
 s=A.aN(A.b([A.U("DIRECT CHANNELS",i,i,i,i,A.aO(e,10.5,B.C,1.4,0.9),i,i),B.bT,A.bQ(A.al(i,i,B.l,h,i,i,i,1,i,i,i,i,i,i),1)],c),B.w,B.i,B.p)
 r=A.j(a1).ax.a===B.f?B.bM:B.bW
@@ -97398,7 +97398,7 @@ s=A.cb(h,1)
 r=A.j(a1).ax.a===B.f?B.aw:B.n
 q=A.ah(8)
 return new A.aF(new A.a_(d,d,d,d),A.aw(A.b([b,B.hs,A.al(i,A.aN(A.b([A.al(i,B.JY,B.l,i,i,new A.at(r,i,A.cb(h,1),q,i,i,B.r),i,40,i,i,i,i,i,40),B.eZ,A.bQ(A.aw(A.b([A.U("BASE LOCATION",i,i,i,i,A.aO(e,10,B.C,1.4,0.8),i,i),B.e0,A.U(o.r,1,B.ap,i,i,A.cE(i,i,g,i,i,i,i,i,i,i,i,14.5,i,i,B.X,i,i,!0,i,-0.2,i,i,i,i,i,i),i,i),B.nm,A.U("IST (UTC +05:30) \u2022 Remote & On-Site",1,B.ap,i,i,A.aO(f,11,B.E,1.4,0.1),i,i)],c),B.G,B.i,B.p),1)],c),B.w,B.i,B.p),B.l,i,i,new A.at(a,i,s,a0,i,i,B.r),i,i,i,i,B.pS,i,i,i)],c),B.G,B.bR,B.p),i)},
-R5(a,b){var s,r=this,q=null,p="Your Name",o="Jane Doe",n="Your Email",m="jane@example.com",l=A.j(a).ax.a===B.f?B.B:B.z,k=A.j(a).ax.a===B.f?B.ax:B.av,j=A.j(a).ax.a===B.f?B.I:B.H,i=A.j(a).ax.a===B.f?B.R:B.Q,h=b?36:24,g=t.p,f=A.aN(A.b([A.al(q,q,B.l,q,q,new A.at(B.aI,q,q,A.ah(1),q,q,B.r),q,6,q,q,q,q,q,6),B.bp,A.U("FORM // 06-B",q,q,q,q,A.aO(j,10.5,B.C,1.4,0.7),q,q),B.bT,A.bQ(A.al(q,q,B.l,i,q,q,q,1,q,q,q,q,q,q),1)],g),B.w,B.i,B.p),e=A.U("Send a Message",q,q,q,q,A.e7(l,b?24:21,B.X,1.12,-0.5),q,q),d=A.j(a).ok.z
+R5(a,b){var s,r=this,q=null,p="Your Name",o="Jane Doe",n="Your Email",m="jane@example.com",l=A.j(a).ax.a===B.f?B.B:B.z,k=A.j(a).ax.a===B.f?B.ax:B.av,j=A.j(a).ax.a===B.f?B.I:B.H,i=A.j(a).ax.a===B.f?B.R:B.Q,h=b?36:24,g=t.p,f=A.aN(A.b([A.al(q,q,B.l,q,q,new A.at(B.aI,q,q,A.ah(1),q,q,B.r),q,6,q,q,q,q,q,6),B.bp,A.U("INQUIRY",q,q,q,q,A.aO(j,10.5,B.C,1.4,0.7),q,q),B.bT,A.bQ(A.al(q,q,B.l,i,q,q,q,1,q,q,q,q,q,q),1)],g),B.w,B.i,B.p),e=A.U("Send a Message",q,q,q,q,A.e7(l,b?24:21,B.X,1.12,-0.5),q,q),d=A.j(a).ok.z
 f=A.b([f,B.d4,e,B.c5,A.U("Messages go straight to my private inbox.",q,q,q,q,d==null?q:d.bS(k),q,q),B.bw],g)
 e=r.d
 d=r.e
@@ -97793,7 +97793,7 @@ else{h=h>=600?42:33
 r=h}h=t.p
 c=A.b([],h)
 if(d.at){q=A.b([B.WD],h)
-if(!f)q.push(A.U("DOC // 001",j,j,j,j,A.aO(A.j(a0).ax.a===B.f?B.I:B.H,10.5,B.E,1.4,0.8),j,j))
+if(!f)q.push(A.U("PORTFOLIO",j,j,j,j,A.aO(A.j(a0).ax.a===B.f?B.I:B.H,10.5,B.E,1.4,0.8),j,j))
 q=A.cu(B.ai,q,B.bf,j,8,10)
 B.c.K(c,A.b([q,A.bL(j,g?24:20,j)],h))}if(g)q=104
 else q=f?80:88
@@ -97835,7 +97835,7 @@ if(m.d)s=B.t
 else s=A.j(a).ax.a===B.f?B.bA:B.bL
 r=i.aH(k?0.55:0.65)
 q=t.p
-r=A.al(l,A.aN(A.b([A.U("DOSSIER // NM-01",l,l,l,l,A.aO(h,10.5,B.C,1.4,0.9),l,l),B.hv,A.al(l,l,B.l,l,l,new A.at(B.as,l,l,A.ah(1.5),l,l,B.r),l,6,l,l,l,l,l,6),B.cy,A.U("VERIFIED",l,l,l,l,A.aO(B.as,10,B.C,1.4,0.7),l,l)],q),B.w,B.i,B.p),B.l,l,l,new A.at(r,l,new A.cf(B.q,B.q,new A.ay(j,1,B.v,-1),B.q),l,l,l,B.r),l,l,l,l,B.lo,l,l,l)
+r=A.al(l,A.aN(A.b([A.U("PROFILE",l,l,l,l,A.aO(h,10.5,B.C,1.4,0.9),l,l),B.hv,A.al(l,l,B.l,l,l,new A.at(B.as,l,l,A.ah(1.5),l,l,B.r),l,6,l,l,l,l,l,6),B.cy,A.U("VERIFIED",l,l,l,l,A.aO(B.as,10,B.C,1.4,0.7),l,l)],q),B.w,B.i,B.p),B.l,l,l,new A.at(r,l,new A.cf(B.q,B.q,new A.ay(j,1,B.v,-1),B.q),l,l,l,B.r),l,l,l,l,B.lo,l,l,l)
 p=m.d?14:11
 o=A.ah(6)
 n=A.cb(j,1)
@@ -98539,7 +98539,7 @@ q=A.cb(a2,1)
 p=A.b([new A.dh(0,B.c9,B.u.aH(A.j(a3).ax.a===B.f?0.55:0.16),B.xx,32)],t.d)
 o=A.ah(13)
 n=b?18:24
-m=A.U("DOSSIER // "+f.b,e,e,e,e,A.aO(A.j(a3).ax.a===B.f?B.I:B.H,10.5,B.C,1.4,0.8),e,e)
+m=A.U("PROJECT "+f.b,e,e,e,e,A.aO(A.j(a3).ax.a===B.f?B.I:B.H,10.5,B.C,1.4,0.8),e,e)
 l=f.c
 k=l.Q
 j=l.f
@@ -98701,7 +98701,7 @@ r=l.Q
 q=t.p
 k=A.fT(B.c6,A.b([A.aFQ(A.aIv(a,l),B.bb,B.cs,s),A.rF(m,A.d0(j,k,r,!0,!0),m,m,10,m,10,m)],q),B.V,B.CG)
 s=A.nN(h,1,m)
-p=A.b([A.U("ARC // "+f,m,m,m,m,A.aO(A.j(a).ax.a===B.f?B.I:B.H,10.5,B.E,1.4,0.7),m,m)],q)
+p=A.b([A.U("PROJECT "+f,m,m,m,m,A.aO(A.j(a).ax.a===B.f?B.I:B.H,10.5,B.E,1.4,0.7),m,m)],q)
 if(r)p.push(A.U("FLAGSHIP",m,m,m,m,A.aO(i,10,B.C,1.4,0.8),m,m))
 r=A.aN(p,B.w,B.bR,B.p)
 p=A.j(a).ok.r
@@ -98957,14 +98957,14 @@ else{s=new A.T(f,new A.arR(),A.W(f).i("T<1,N>")).nW(0,new A.arS())
 q=f.length
 r=B.e.aN(s/q)
 s=q}p=s===0?l:B.c.nW(f,new A.arT())
-s=A.bQ(A.U("CAPABILITY RADAR // 6-AXIS",l,B.ap,l,l,A.aO(h,10.5,B.C,1.4,0.9),l,l),1)
+s=A.bQ(A.U("CAPABILITY RADAR \xb7 6-AXIS",l,B.ap,l,l,A.aO(h,10.5,B.C,1.4,0.9),l,l),1)
 q=m.e
 o=q==="All"
 q=o?"ALL AXES":A.aQc(q)
 n=t.p
 q=A.al(l,A.aN(A.b([s,B.bp,A.d0(o?l:B.t,q,!1,!1,!0)],n),B.w,B.i,B.p),B.l,l,l,new A.at(i,l,new A.cf(B.q,B.q,new A.ay(j,1,B.v,-1),B.q),l,l,l,B.r),l,l,l,l,B.pU,l,l,l)
 f=A.cu(B.nK,A.Cd(f.length,new A.arU(m,k,a,j,g,h),!0,t.l7),B.be,l,6,6)
-if(e!=null){s=A.U("AXIS // "+e.a.toUpperCase(),l,l,l,l,A.aO(B.t,10,B.C,1.4,0.8),l,l)
+if(e!=null){s=A.U("AXIS \xb7 "+e.a.toUpperCase(),l,l,l,l,A.aO(B.t,10,B.C,1.4,0.8),l,l)
 o=e.d
 o=o.length===0?"Core engineering capability":new A.T(o,new A.arV(),A.W(o).i("T<1,l>")).be(0," \xb7 ")
 s=A.aN(A.b([A.bQ(A.aw(A.b([s,B.e0,A.U(o,1,B.ap,l,l,A.cE(l,l,A.j(a).ax.a===B.f?B.ax:B.av,l,l,l,l,l,l,l,l,12,l,l,l,l,l,!0,l,l,l,l,l,l,l,l),l,l)],n),B.G,B.i,B.x),1),B.cO,A.U(""+B.e.aN(e.b)+"%",l,l,l,l,A.aO(B.t,18,B.X,1.4,0.4),l,l)],n),B.w,B.i,B.p)}else{s=A.bQ(new A.Ic("COMPOSITE",""+r+"%",!1,l),1)
