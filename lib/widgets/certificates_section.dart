@@ -109,12 +109,11 @@ class _CertificatesSectionState extends State<CertificatesSection> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     BlueprintHeader(
-                      eyebrow: 'Credentials',
+                      eyebrow: 'Certificates',
                       indexLabel: '05',
-                      title:
-                          'Verified milestones across security, AI, and engineering.',
+                      title: 'Certificates & Achievements',
                       subtitle:
-                          'Select any credential folio to inspect skills covered, track focus, and issue metadata.',
+                          'Click any card to view the skills and details.',
                       trailing: SpecTag(
                         label:
                             '${_items.length.toString().padLeft(2, '0')} VERIFIED TRACKS',

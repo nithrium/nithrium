@@ -53,11 +53,11 @@ class AboutTimelineSection extends StatelessWidget {
                     const SectionRule(label: 'ABOUT & EDUCATION'),
                     SizedBox(height: isWide ? 48 : 34),
                     const BlueprintHeader(
-                      eyebrow: 'About & Journey',
+                      eyebrow: 'About Me',
                       indexLabel: '01',
-                      title: 'Engineering with curiosity, rigor, and restraint.',
+                      title: 'Building useful, reliable software.',
                       subtitle:
-                          'Applied AI, ethical hacking intuition, and full-stack architecture — built cleanly from first principles.',
+                          'I build mobile apps, AI tools, and secure web systems from scratch.',
                     ),
                     SizedBox(height: isWide ? 48 : 34),
                     if (isWide)

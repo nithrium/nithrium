@@ -71,11 +71,11 @@ class ContactSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const BlueprintHeader(
-                      eyebrow: 'Contact & Inquiries',
+                      eyebrow: 'Contact',
                       indexLabel: '06',
-                      title: "Let's build something extraordinary.",
+                      title: "Let's work together.",
                       subtitle:
-                          'Open to engineering internships, AI collaborations, full-stack product builds, and security research.',
+                          'Open to software internships, full-stack roles, AI projects, and security work.',
                     ),
                     const SizedBox(height: 40),
                     StaggerReveal(

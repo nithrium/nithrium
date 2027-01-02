@@ -105,11 +105,11 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       BlueprintHeader(
-                        eyebrow: 'Flagship Systems',
+                        eyebrow: 'Flagship Projects',
                         indexLabel: '03',
-                        title: 'Engineered like real products.',
+                        title: 'Real-world projects.',
                         subtitle:
-                            'Two flagship systems uniting mobile engineering, computer vision, and real-time cloud telemetry.',
+                            'My two main projects combining mobile apps, AI vision, and live cloud data.',
                         trailing: SpecTag(
                           label:
                               '${flagship.length.toString().padLeft(2, '0')} ${flagship.length == 1 ? 'FLAGSHIP' : 'FLAGSHIPS'}',
