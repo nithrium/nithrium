@@ -114,10 +114,10 @@ class _HeroSectionState extends State<HeroSection> {
           ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: isWide
-                  ? 138
+                  ? 104
                   : isCompact
-                      ? 112
-                      : 124,
+                      ? 80
+                      : 88,
             ),
             child: Align(
               alignment: Alignment.topLeft,

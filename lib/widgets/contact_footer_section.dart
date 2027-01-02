@@ -274,7 +274,9 @@ class ContactSection extends StatelessWidget {
                       icon: Icons.public_rounded,
                       accent: AppColors.secondary,
                       label: 'WEBSITE',
-                      value: profile.websiteUrl,
+                      value: profile.websiteUrl
+                          .replaceFirst(RegExp(r'^https?://'), '')
+                          .replaceAll(RegExp(r'/$'), ''),
                       onTap: () => launchExternalUrl(profile.websiteUrl),
                     ),
                     Container(height: 1, color: borderColor),
